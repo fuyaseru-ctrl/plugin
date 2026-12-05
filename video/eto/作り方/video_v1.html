@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フヤセルAI【干支銘柄】でできること v1（説明動画の絵）</title>
+<!-- v1（2026-12-04）＝モック_v1（19コマ・12/4 本人の決めで OK）の部品と並びを、上ヒゲの video_v2.html の動き（render(t)）で動く絵にした
+     render(t) で t 秒目の絵を作る（時間で決まる）。時間割＝timeline_v1.json（build_timeline_v1.py が作る・声 Satomi＝声_Satomi_案2＋差し替え_v1 の5つの文）
+     ★字幕は全体の最高位の決まり（2026-11-26・CLAUDE.md の🎬）＝字幕の帯の下の端は画面の下から18%以上（bottom:195px）。
+       字幕の帯の上の端は 777 ＝ 絵（ChatGPT の画面・大きなカード・右のカード）は 760 より上に収める
+     ★毎年使える形＝特定の年・干支を出さない（〇〇年・〇（〇〇）・十二支の輪は1つを光らせず、真ん中に「来年の干支」）
+     ★値は見本（〇〇〇〇・〇月〇日）か灰色の帯・銘柄と証券会社とサイトの名前は出さない・判断の言葉と値・利益確定の目標・上昇の見込み・100株の資金は出さない・隅に「画面はイメージです」
+     ★中身は本人の ChatGPT で［＋］から文なし5回・銘柄2回・続き1回（試し_5回\5回の共通の表.md）＝答えの並びは eto_plus_1・eto_stock_1 をなぞった
+     ★モックから足した所＝スマホで選んだ後の入力欄の上の札（上ヒゲと同じ）／番号の「1」を送った後の続き（上ヒゲと同じ形・中身は灰色の行＝続きの中身は値と目標ばかりだったので描かない） -->
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#e9e6e3}
+*{box-sizing:border-box}
+body{font-family:"BIZ UDPGothic","Yu Gothic",sans-serif;color:#222;-webkit-font-smoothing:antialiased}
+.L{position:absolute;opacity:0;will-change:opacity,transform}
+.min{font-family:"BIZ UDPMincho","Yu Mincho",serif}
+#lab{left:60px;top:30px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:bold}
+#lab .pill{background:#c41818;color:#fff;border-radius:8px;padding:6px 16px;font-size:26px}
+#sub{left:0;right:0;bottom:195px;text-align:center}/* ★字幕の帯の下の端は画面の下から18%以上（CLAUDE.md の🎬） */
+#sub span{display:inline-block;background:#fff;border-radius:16px;padding:12px 44px;font-size:62px;font-weight:bold;line-height:1.35;box-shadow:0 6px 22px rgba(0,0,0,.13);letter-spacing:.02em;white-space:nowrap}
+/* はじめに */
+#introCard{left:240px;top:120px;width:1440px;height:504px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);text-align:center;padding-top:56px}
+#introCard img{width:120px;height:120px;border-radius:24px}
+#introCard .t1{font-size:78px;font-weight:bold;margin-top:44px;white-space:nowrap}
+#introCard .t2{font-size:54px;margin-top:34px}
+#introCard .bar{width:90px;height:6px;background:#c41818;margin:44px auto 0;border-radius:3px}
+.qc{left:160px;top:110px;width:1600px;height:440px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10)}
+.qc svg{position:absolute;left:70px;top:112px}
+.qc .k{position:absolute;left:320px;top:56px;font-size:40px;color:#c41818;font-weight:bold;opacity:0}
+.qc .q{position:absolute;left:320px;font-size:60px;font-weight:bold;line-height:1.38;white-space:nowrap;opacity:0}
+#q1{top:136px}#q2{top:252px}
+#sq{top:170px;font-size:72px}
+.pillA{left:0;right:0;top:600px;text-align:center}
+.pillA span{display:inline-flex;align-items:center;gap:22px;background:#0d0d0d;color:#fff;border-radius:70px;padding:18px 56px 18px 26px;font-size:54px;font-weight:bold;white-space:nowrap}
+.pillA i{display:block;width:70px;height:70px;border-radius:50%;background:#fff;position:relative}
+.pillA i:after{content:"";position:absolute;left:17px;top:17px;width:36px;height:36px;border:7px solid #0d0d0d;border-radius:50%;box-sizing:border-box}
+/* パソコンの画面の絵（下の端 756＝字幕の帯の上の端 777 より上） */
+#br{left:100px;top:96px;width:1110px;height:660px;background:#fff;border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.14);overflow:hidden}
+#br .top{position:relative;height:58px;background:#e8e4e0;display:flex;align-items:flex-end;padding:0 18px 0 22px;gap:10px;border-bottom:1px solid #e2dfdc}
+#br .dot{width:15px;height:15px;border-radius:50%;background:#cfcac5;margin-bottom:21px}
+.tab{height:50px;width:300px;margin-left:16px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;font-size:21px;background:#fff;color:#222;font-weight:bold}
+.tab .ti{width:26px;height:26px;border-radius:50%;background:#222;flex:none}
+.tab .tn{flex:1}
+#br .body{position:absolute;left:0;top:58px;width:1110px;height:602px;overflow:hidden}
+.scr{position:absolute;inset:0;opacity:0;overflow:hidden;background:#fcfcfc}
+.gside{position:absolute;left:0;top:0;bottom:0;width:240px;background:#f7f7f8;border-right:1px solid #e6e6e6;padding:24px 14px}
+.gside .ttl{font-size:27px;font-weight:bold;margin:0 0 20px 10px}
+.gside .it{display:flex;align-items:center;gap:10px;font-size:23px;padding:11px 12px;border-radius:12px;color:#222}
+.gside .it svg{display:block;flex:none}
+.gside .rl{font-size:19px;color:#999;margin:26px 0 6px 12px}
+.gside i{display:block;height:12px;border-radius:6px;background:#e4e4e4;margin:17px 12px}
+.gmain{position:absolute;left:240px;right:0;top:0;bottom:0;overflow:hidden}
+.gtog{position:absolute;left:295px;top:24px;width:280px;height:58px;border-radius:29px;background:#efefef;display:flex;padding:4px}
+.gtog div{flex:1;border-radius:25px;text-align:center;font-size:24px;line-height:50px;color:#666}
+.gtog .on{background:#fff;color:#111;font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ghead{position:absolute;left:0;right:0;text-align:center;font-size:38px}
+.gpill{position:absolute;height:92px;border:1px solid #e3e3e3;border-radius:46px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 16px 0 30px;gap:18px}
+.gpill .tx{flex:1;font-size:30px;color:#222;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.gpill .pl{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;color:#333;flex:none;margin-left:-14px}
+.send{width:62px;height:62px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.send svg{display:block}
+.caret{display:inline-block;width:3px;height:36px;background:#222;vertical-align:middle;margin-left:2px}
+#gInN{left:40px;top:250px;width:790px}
+#gInA{left:40px;top:500px;width:790px}
+.pmenu{position:absolute;left:40px;width:790px;border:1px solid #e3e3e3;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:10px;opacity:0}
+#pMenuN{top:352px}
+.pmi{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:12px;font-size:25px;color:#222;white-space:nowrap}
+.pmi svg{display:block;flex:none}
+.pmi .d{font-size:20px;color:#8a8a8a}
+.pmi .ic{width:28px;height:28px;border-radius:6px;background:#31be2d;color:#fff;font-size:17px;text-align:center;line-height:28px;font-weight:bold;flex:none}
+.chip3{display:inline-flex;align-items:center;gap:10px;color:#3d63d6;font-weight:bold;vertical-align:middle}
+.chip3 b{width:36px;height:36px;border-radius:8px;background:#31be2d;color:#fff;font-size:20px;text-align:center;line-height:36px;flex:none}
+.gfoot{position:absolute;left:0;right:0;top:480px;bottom:0;background:linear-gradient(to bottom,rgba(252,252,252,0),#fcfcfc 22px)}
+#imgNote{position:absolute;right:22px;bottom:15px;font-size:19px;color:#6b6460;opacity:0}
+/* 会話＝上から順に積む（モックと同じ・出す時刻まで透明） */
+.cv{position:absolute;left:40px;top:0;width:790px;padding-top:24px}
+.cv>*{opacity:0}
+.ub{display:flex;width:fit-content;margin:0 0 22px auto;background:#ece5fb;border-radius:26px;align-items:center;gap:12px;font-size:30px;padding:12px 28px;white-space:nowrap}
+.at{font-size:28px;line-height:1.5;margin-bottom:16px}
+.ah{font-size:28px;font-weight:bold;margin-bottom:8px;white-space:nowrap}
+.gl{margin-bottom:12px}
+.gl i{display:block;height:22px;border-radius:11px;background:#e6e6e6;margin-bottom:16px;width:0}
+.gb{display:inline-block;width:170px;height:18px;border-radius:9px;background:#d8d8d8;vertical-align:middle;margin:0 8px}
+#ansA1,#ansC1{white-space:nowrap}
+/* 表 */
+.tb{border:1px solid #dedede;border-radius:14px;overflow:hidden;background:#fff}
+.tb .th{background:#f3f3f3;font-size:24px;font-weight:bold;height:44px;padding:0 18px;display:flex;align-items:center;white-space:nowrap}
+.tb .tbr{display:grid;grid-template-columns:330px 1fr;height:44px;align-items:center;border-top:1px solid #ececec;font-size:25px;padding:0 18px;white-space:nowrap}
+.tb .tbr span{font-weight:bold;color:#444}
+.tb .tbr i{display:block;height:16px;border-radius:8px;background:#e2e2e2}
+.tb .tbr i.g{background:#d0d0d0}
+.tb .tbr em{font-style:normal;font-weight:bold;color:#222}
+.tb .tbr .dt{font-weight:bold;color:#222}
+.tbE .tbr{grid-template-columns:150px 1fr 150px}
+.tbE .tbr.hd{background:#f3f3f3;border-top:none}
+.tbE .tbr.hd span{color:#666;font-size:22px}
+.tbS .tbr{grid-template-columns:300px 1fr}
+.tg{font-style:normal;display:inline-block;font-size:21px;font-weight:bold;border-radius:16px;padding:0 16px;line-height:30px}
+.tgS{background:#c41818;color:#fff}
+.tgP{background:#efe7dc;color:#7a5a34}
+/* 銘柄のカード（数字の札） */
+.crd2{border:1px solid #dedede;border-radius:16px;background:#fff;padding:14px 22px}
+.crd2 .row1{font-size:22px;color:#666;font-weight:bold;white-space:nowrap}
+.crd2 .nm{font-size:34px;font-weight:bold;line-height:1.3;white-space:nowrap}
+.crd2 .h1{font-size:28px;font-weight:bold;white-space:nowrap;height:40px}
+.pr{display:flex;align-items:baseline;gap:14px;white-space:nowrap;margin-top:2px}
+.pr b{font-size:40px}
+.pr span{font-size:22px;color:#777}
+.crd2 .row{height:44px;display:flex;align-items:center;font-size:25px;white-space:nowrap}
+.crd2 .lb,.lb2{font-weight:bold;color:#444;margin-right:4px}
+.tiles{display:flex;gap:16px;margin-top:10px}
+.tile{width:240px;border:1px solid #dedede;border-radius:14px;padding:10px 18px 12px;background:#fff}
+.tile .lb{font-size:22px;color:#666;font-weight:bold;white-space:nowrap}
+.tile i{display:block;height:24px;width:150px;border-radius:12px;background:#d8d8d8;margin-top:10px}
+.uk{display:inline-block;font-size:22px;font-weight:bold;color:#7a6f66;background:#efebe6;border-radius:8px;padding:2px 12px;margin-left:8px}
+.tile .uk{margin:7px 0 0}
+#jC{height:44px;display:flex;align-items:center;white-space:nowrap;font-size:25px}
+.nq{display:flex;align-items:center;gap:16px;font-size:27px;height:58px;white-space:nowrap}
+.nq b{width:44px;height:44px;border-radius:50%;background:#c41818;color:#fff;font-size:24px;text-align:center;line-height:44px;flex:none}
+.nqf{font-size:24px;color:#555;margin-top:20px;white-space:nowrap}
+#numE{margin-top:10px}
+/* 大きなカード（下の端 750） */
+.big{left:310px;top:36px;width:1300px;height:714px;background:#fff;border-radius:30px;box-shadow:0 18px 50px rgba(0,0,0,.10);padding:34px 90px}
+.big .k{font-size:34px;color:#c41818;font-weight:bold;text-align:center}
+.big .t{font-size:62px;text-align:center;margin-top:14px;white-space:nowrap}
+.big .bar{width:90px;height:6px;background:#c41818;margin:16px auto 24px;border-radius:3px}
+.big .note{position:absolute;right:30px;bottom:16px;font-size:20px;color:#8a817a}
+.big svg{position:absolute}
+.mk{background:linear-gradient(transparent 55%,#ffe27a 55%)}
+/* 干支銘柄とは（十二支の輪 → 社名で・商品で） */
+#etoRing{left:70px;top:196px}
+#etoLn{left:0;top:0}
+#etoRing g,#etoLn g{opacity:0}
+.etp{position:absolute;left:700px;width:520px;height:216px;border:3px solid #e3ddd6;border-radius:22px;background:#fbf8f4;padding:16px 26px;opacity:0}
+#etpA{top:214px}#etpB{top:450px}
+#etoCard .note{right:auto;left:30px}/* v1 の最初は「商品で」を囲む赤い枠の角が右下の「図はイメージです」にかかった＝左下へ */
+.etp .w{font-size:38px;font-weight:bold;color:#c41818;white-space:nowrap}
+.etp .cc{display:flex;align-items:center;gap:16px;margin-top:10px;background:#fff;border:1px solid #e0d9d1;border-radius:14px;padding:8px 16px;width:fit-content}
+.etp .cc svg{position:static;display:block;flex:none}
+.etp .nm{font-size:34px;font-weight:bold;white-space:nowrap}
+.etp .c{font-size:28px;color:#555;margin-top:10px;white-space:nowrap}
+/* 言い伝え */
+#denSvg{left:90px;top:196px}
+#denSvg g{opacity:0}
+.cr{position:absolute;left:90px;width:1120px;height:84px;display:flex;align-items:center;gap:26px;opacity:0}
+.cr .n{width:68px;height:68px;border-radius:50%;background:#c41818;color:#fff;font-size:38px;font-weight:bold;line-height:68px;text-align:center;flex:none}
+.cr .d{font-size:44px;font-weight:bold;white-space:nowrap}
+.cr .d2{font-size:36px;color:#555;white-space:nowrap}
+#dr1{top:512px}#dr2{top:600px}
+#denCard .cr{width:fit-content;padding-right:24px}/* v1 の最初は「降りる日」を囲む赤い枠が右下の「図はイメージです」にかかった＝枠を字の幅に */
+/* 買う時期と降りる日（暦に旗） */
+#calSvg{left:90px;top:196px}
+#calSvg g{opacity:0}
+/* 損切りの目安 */
+#lossSvg{left:90px;top:220px}
+#lossSvg g{opacity:0}
+.lossTxt{position:absolute;left:840px;top:250px;width:380px;text-align:center}
+.lossTxt>div{opacity:0}
+.lossTxt .a{font-size:40px;font-weight:bold;color:#444;white-space:nowrap}
+.lossTxt .b{font-size:112px;font-weight:bold;color:#c41818;line-height:1.15;white-space:nowrap}
+.lossTxt .s{font-size:28px;color:#777;margin-top:22px;white-space:nowrap}
+/* 右の説明のカード */
+.co{left:1262px;top:230px;width:590px;background:#fff;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.10);border-left:12px solid #c41818;padding:30px 34px}
+.co .k{font-size:28px;color:#c41818;font-weight:bold;margin-bottom:6px}
+.co .b{font-size:50px;font-weight:bold;line-height:1.4;white-space:nowrap}
+.co .s{font-size:30px;color:#555;margin-top:12px;line-height:1.5;white-space:nowrap}
+/* スマホの画面（上ヒゲの video_v2.html の部品・右に出す。下の端 756＝字幕の帯より上） */
+#ph{left:1522px;top:92px;width:360px;height:664px;background:#1b1b1b;border-radius:48px;padding:12px;box-shadow:0 22px 60px rgba(0,0,0,.22)}
+#ph .scrn{position:relative;width:100%;height:100%;background:#fcfcfc;border-radius:38px;overflow:hidden}
+.pnotch{position:absolute;left:50%;top:10px;width:90px;height:22px;margin-left:-45px;background:#1b1b1b;border-radius:11px}
+.phd{position:absolute;left:0;right:0;top:46px;text-align:center;font-size:24px;font-weight:bold}
+.pnote{position:absolute;right:18px;top:84px;font-size:14px;color:#6b6460}
+.pmid{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:24px;color:#333}
+.ppill{position:absolute;left:12px;right:12px;bottom:20px;height:62px;border:1px solid #e3e3e3;border-radius:31px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 9px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ppl{width:44px;height:44px;border-radius:50%;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:30px;color:#333;flex:none}
+.ptx{flex:1;font-size:18px;color:#aaa;white-space:nowrap;overflow:hidden}
+.psend{width:42px;height:42px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;flex:none}
+#pChip{position:absolute;left:14px;bottom:94px;display:flex;align-items:center;gap:8px;background:#eef3ff;color:#3d63d6;font-weight:bold;font-size:17px;border-radius:16px;padding:6px 12px;white-space:nowrap;opacity:0}
+.psheet{position:absolute;left:0;right:0;bottom:0;height:330px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.14);padding:14px 16px;opacity:0}
+.phandle{width:56px;height:6px;border-radius:3px;background:#ddd;margin:0 auto}
+.pv{position:absolute;left:14px;right:14px;top:38px}
+.prow{display:flex;align-items:center;gap:12px;height:56px;padding:0 10px;border-radius:12px;font-size:21px;white-space:nowrap}
+.pic{display:block;width:30px;height:30px;border-radius:8px;background:#e6e6e6;flex:none}
+.pbar{display:block;height:16px;border-radius:8px;background:#e4e4e4}
+.pgt{margin-left:auto;font-size:28px;color:#999}
+.ptl{font-size:22px;font-weight:bold;margin:0 0 6px 10px;height:34px}
+#pV2{opacity:0}
+#pV2 .prow{font-size:18px;gap:10px}
+#ph .ic,#pChip b{width:28px;height:28px;border-radius:7px;background:#31be2d;color:#fff;font-size:17px;text-align:center;line-height:28px;font-weight:bold;flex:none}
+#ripP{left:0;top:0;width:70px;height:70px;border-radius:50%;border:5px solid #c41818}
+/* スマホの順番を大きな字で（スマホで動画を見ると、スマホの絵の中の字は小さすぎるため）＝押す所に合わせて赤くなる */
+#pSteps{left:1228px;top:236px;width:280px}
+.psr{display:flex;align-items:center;gap:14px;height:76px;font-size:40px;font-weight:bold;color:#b9b0a8;white-space:nowrap}
+.psr b{width:56px;height:56px;border-radius:50%;background:#d3cbc3;color:#fff;font-size:30px;line-height:56px;text-align:center;flex:none}
+.psr.cur{color:#c41818}.psr.cur b{background:#c41818}
+.psr.done{color:#333}.psr.done b{background:#333}
+.psa{height:34px;padding-left:16px}
+/* 赤い枠・指 */
+#ring{left:0;top:0;border:7px solid #c41818;border-radius:24px;box-shadow:0 0 0 8px rgba(196,24,24,.18)}
+#cur{left:0;top:0;width:54px;height:54px}
+#rip{left:0;top:0;width:90px;height:90px;border-radius:50%;border:6px solid #c41818}
+/* まとめ・終わり */
+#end{left:0;top:0;width:1920px;height:1080px;background:#e9e6e3;text-align:center}
+#end img{width:150px;height:150px;border-radius:30px;margin-top:220px}
+#end .t{font-size:84px;font-weight:bold;margin-top:30px;white-space:nowrap}
+#end .s{font-size:44px;color:#555;margin-top:18px}
+</style>
+</head>
+<body>
+<!-- はじめに -->
+<div class="L" id="introCard"><img src="assets/huya.png" alt=""><div class="t1">フヤセルAI【干支銘柄】</div><div class="t2">で、できること</div><div class="bar"></div></div>
+<div class="L qc" id="qCard">
+  <svg class="qic" width="200" height="210" viewBox="0 0 200 210"></svg>
+  <div class="k" id="qK">そんな疑問、ありませんか</div>
+  <div class="q" id="q1">「来年の干支にちなんだ銘柄は？」</div>
+  <div class="q" id="q2">「いつ買って、いつ降りる？」</div>
+</div>
+<div class="L pillA" id="ansPill"><span><i></i>干支銘柄の考え方で、ChatGPTが答えます</span></div>
+
+<!-- パソコンの画面の絵 -->
+<div class="L" id="br">
+  <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="tab"><span class="ti"></span><span class="tn">ChatGPT</span></div><div id="imgNote">画面はイメージです</div></div>
+  <div class="body">
+    <!-- 新しいチャット：＋から選んで、何も打たずに送る -->
+    <div class="scr" id="sNew">
+      <div class="gside"><div class="ttl">ChatGPT</div>
+        <div class="it"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 21 L4 17 L16 5 L20 9 L8 21 Z M14 7 L18 11" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></svg><span>新しいチャット</span></div>
+        <div class="rl">最近</div><i style="width:80%"></i><i style="width:62%"></i><i style="width:74%"></i><i style="width:55%"></i></div>
+      <div class="gmain">
+        <div class="gtog"><div class="on">Chat</div><div>Work</div></div>
+        <div class="ghead" style="top:150px">準備ができたらどうぞ。</div>
+        <div class="gpill" id="gInN"><span class="pl" id="gPlusN">＋</span><span class="tx" id="inN"></span><span class="send" id="gSendN"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="pmenu" id="pMenuN">
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M17 8 L9.5 15.5 a2.5 2.5 0 0 0 3.5 3.5 L20.5 11.5 a5 5 0 0 0 -7 -7 L6 12 a7 7 0 0 0 10 10 L22 16" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg><span>写真やファイルを追加</span><span class="d">コンピューターからアップロード</span></div>
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="5" fill="#5ab0f0"/><circle cx="17" cy="9" r="3.5" fill="#ffd34d"/><path d="M2 20 L10 12 L18 20 L24 15 L24 24 L2 24 Z" fill="#3a8fd6"/></svg><span>画像を作成</span><span class="d">何でも視覚化</span></div>
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#22a6d8" stroke-width="2.2"/><ellipse cx="13" cy="13" rx="4.5" ry="10" fill="none" stroke="#22a6d8" stroke-width="2"/><path d="M3 13 H23" stroke="#22a6d8" stroke-width="2"/></svg><span>ウェブ検索</span><span class="d">リアルタイムのニュースや情報を検索</span></div>
+          <div class="pmi"><span class="ic">フ</span><span>フヤセルAI【PRO】</span></div>
+          <div class="pmi" id="pItemN"><span class="ic">フ</span><span>フヤセルAI【干支銘柄】</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- 会話：干支の1文 → 一覧の表 → 注目の銘柄 → 売買スケジュール → 確かめた所 → 次に聞くと良いこと → 銘柄を送る → 銘柄の答え → 番号で続き -->
+    <div class="scr" id="sConv">
+      <div class="gside"><div class="ttl">ChatGPT</div>
+        <div class="it"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 21 L4 17 L16 5 L20 9 L8 21 Z M14 7 L18 11" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></svg><span>新しいチャット</span></div>
+        <div class="rl">最近</div><i style="width:70%"></i><i style="width:80%"></i><i style="width:62%"></i><i style="width:74%"></i></div>
+      <div class="gmain">
+        <div class="cv" id="cvA">
+          <div class="ub" id="ubA1"><span class="chip3"><b>フ</b>フヤセルAI【干支銘柄】</span></div>
+          <div class="at" id="ansA1"><b>〇〇年は「〇（〇〇）年」です。</b></div>
+          <div class="gl" id="glA"><i data-w="94"></i></div>
+          <div class="at" id="tblE"><div class="ah">〇〇年の干支銘柄一覧</div>
+            <div class="tb tbE">
+              <div class="tbr hd"><span>コード</span><span>銘柄名</span><span>つながり</span></div>
+              <div id="rowsSha">
+                <div class="tbr"><span>〇〇〇〇</span><span>〇〇〇〇</span><span><em class="tg tgS">社名</em></span></div>
+                <div class="tbr"><span>〇〇〇〇</span><span>〇〇</span><span><em class="tg tgS">社名</em></span></div>
+              </div>
+              <div id="rowsPro">
+                <div class="tbr"><span>〇〇〇〇</span><span>〇〇〇〇〇〇</span><span><em class="tg tgP">商品</em></span></div>
+                <div class="tbr"><span>〇〇〇〇</span><span>〇〇〇〇</span><span><em class="tg tgP">商品</em></span></div>
+                <div class="tbr"><span>〇〇〇〇</span><span>〇〇〇〇〇</span><span><em class="tg tgP">商品</em></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="at" id="stkE"><div class="ah">注目の銘柄</div>
+            <div class="crd2" id="crdE">
+              <div class="row1">本命　〇〇〇〇　東証〇〇</div>
+              <div class="nm">〇〇〇〇</div>
+              <div id="numE"><div class="pr"><b>〇,〇〇〇円</b><span>〇月〇日 終値</span></div>
+                <div class="tiles"><div class="tile"><div class="lb">時価総額</div><i></i></div><div class="tile"><div class="lb">25日線</div><span class="uk" id="ukE">未確認</span></div><div class="tile"><div class="lb">出来高の倍率</div><i></i></div></div></div>
+              <div class="row" id="jE"><span class="lb">判断：</span><span class="gb" style="width:340px"></span></div>
+              <div class="row"><span class="lb">損切り：</span><span class="gb" style="width:260px"></span></div>
+            </div>
+          </div>
+          <div class="at" id="schE"><div class="ah">売買スケジュール</div>
+            <div class="tb tbS" id="schT">
+              <div class="tbr" id="sch1"><span>〇月〇日〜〇日</span><em>仕込みの時期</em></div>
+              <div class="tbr" id="sch2"><span>〇月〇日〜〇日</span><em>12月の山</em></div>
+              <div class="tbr" id="sch3"><span>〇〇年〇月〇日（〇）</span><em>大発会で、手仕舞い</em></div>
+            </div>
+          </div>
+          <div class="at" id="kakE"><div class="ah">確かめた所</div><div class="gl"><i data-w="92"></i><i data-w="66"></i></div></div>
+          <div class="at" id="nextE"><div class="ah">次に聞くと良いこと</div>
+            <div class="nq"><b>1</b>いちばん注目の1銘柄に、絞る</div>
+            <div class="nq"><b>2</b>過去の干支銘柄の、上がり方</div>
+            <div class="nq"><b>3</b>10万円で買える、干支銘柄</div>
+            <div class="nqf">番号を送るか、ボタンをタップで続きを答えます</div></div>
+          <div class="ub" id="ubA2">〇〇〇〇</div>
+          <div class="at" id="ansC1"><b>〇〇年の干支は「〇（〇〇）」です。</b><br>〇〇〇〇は、〇〇が主力の干支銘柄です。</div>
+          <div class="at" id="stkC"><div class="crd2"><div class="h1">【〇〇〇〇】〇〇〇〇（東証〇〇）</div>
+            <div class="pr"><b>〇,〇〇〇円</b><span>前日比</span><span class="gb" style="width:120px"></span></div></div></div>
+          <div class="at" id="tblC"><div class="tb"><div class="th">分析項目</div>
+            <div class="tbr"><span>25日移動平均線</span><i style="width:200px"></i></div>
+            <div class="tbr"><span>予想配当利回り</span><i style="width:140px"></i></div>
+            <div class="tbr"><span>経常利益の進捗率</span><i style="width:160px"></i></div></div></div>
+          <div class="at" id="jC"><span class="lb2">判断：</span><span class="gb" style="width:340px"></span></div>
+          <div class="gl" id="glC"><i data-w="90"></i><i data-w="70"></i></div>
+          <div class="at" id="trC"><div class="tb"><div class="th">具体的な売買戦略</div>
+            <div class="tbr"><span>仕込み価格</span><i class="g" style="width:260px"></i></div>
+            <div class="tbr"><span>損切り（買値の約1割下）</span><i class="g" style="width:200px"></i></div>
+            <div class="tbr"><span>最終手仕舞い日</span><b class="dt">〇〇年〇月〇日（〇）</b></div></div></div>
+          <div class="gl" id="glC2"><i data-w="86"></i><i data-w="58"></i></div>
+          <div class="at" id="nextD"><div class="ah">次に聞くと良いこと</div>
+            <div id="nqsD">
+              <div class="nq"><b>1</b>買いの時期を、くわしく</div>
+              <div class="nq"><b>2</b>過去の干支相場を、確かめる</div>
+              <div class="nq"><b>3</b>買い注文と逆指値の、設定</div></div>
+            <div class="nqf">番号を送るか、ボタンをタップで続きを答えます</div></div>
+          <div class="ub" id="ubA4">1</div>
+          <div class="at" id="ansE"><div class="ah">買いの時期を、くわしく</div><div class="gl"><i data-w="95"></i><i data-w="87"></i><i data-w="66"></i></div></div>
+        </div>
+        <div class="gfoot"></div>
+        <div class="gpill" id="gInA"><span class="pl">＋</span><span class="tx" id="inA"></span><span class="md" style="font-size:24px;color:#999">Medium ⌄</span><span class="send" id="gSendA"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 右の説明（data-a〜data-b＝出している字幕の番号・0から） -->
+<div class="L co" data-a="8" data-b="9"><div class="k">使い方</div><div class="b">「＋」から選んで</div><div class="s">何も打たずに、<br>送信の↑を押すだけ</div></div>
+<div class="L co" data-a="12" data-b="13"><div class="k">答えるのは</div><div class="b">来年の<br>干支銘柄</div><div class="s">一覧の表で</div></div>
+<div class="L co" data-a="21" data-b="23"><div class="k">一覧の表は</div><div class="b">社名で<br>つながる会社が先</div><div class="s">商品で<br>つながる会社も</div></div>
+<div class="L co" data-a="24" data-b="24"><div class="k">注目の銘柄は</div><div class="b">数字の札で</div><div class="s">株価や、時価総額</div></div>
+<div class="L co" data-a="25" data-b="26"><div class="k">判断は</div><div class="b">3つの段階</div><div class="s">確かめられない所は<br>「未確認」と書く</div></div>
+<div class="L co" data-a="27" data-b="28"><div class="k">いちばん大事な</div><div class="b">日程の表</div><div class="s">仕込みから、<br>降りる日まで</div></div>
+<div class="L co" data-a="33" data-b="34"><div class="k">銘柄も聞ける</div><div class="b">銘柄名か<br>コードを送る</div><div class="s">打って送るだけ</div></div>
+<div class="L co" data-a="35" data-b="35"><div class="k">答えるのは</div><div class="b">干支との<br>つながり</div><div class="s">配当や決算など、<br>ほかの材料も</div></div>
+<div class="L co" data-a="36" data-b="37"><div class="k">答えるのは</div><div class="b">買う時期と<br>降りる日の表</div><div class="s">損切りの目安まで</div></div>
+<div class="L co" data-a="38" data-b="39"><div class="k">続きは番号で</div><div class="b">番号を<br>送るだけ</div><div class="s">答えの最後の<br>3つから</div></div>
+
+<!-- 干支銘柄とは -->
+<div class="L big" id="etoCard"><div class="k">干支銘柄とは</div><div class="t min"><span id="etoTT">来年の干支に、つながる会社</span></div><div class="bar"></div>
+  <svg id="etoLn" width="1300" height="714" viewBox="0 0 1300 714"></svg>
+  <svg id="etoRing" width="560" height="480" viewBox="0 0 560 480"></svg>
+  <div class="etp" id="etpA"><div class="w">社名で</div>
+    <div class="cc"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="10" y="8" width="36" height="44" rx="3" fill="#fff" stroke="#7a6f66" stroke-width="3"/><path d="M18 18 h6 M32 18 h6 M18 28 h6 M32 28 h6 M18 38 h6 M32 38 h6" stroke="#7a6f66" stroke-width="3"/><path d="M4 52 H52" stroke="#7a6f66" stroke-width="3"/></svg><span class="nm">〇〇〇〇（株）</span></div>
+    <div class="c">社名に、干支の動物や字</div></div>
+  <div class="etp" id="etpB"><div class="w">商品で</div>
+    <div class="cc"><svg width="56" height="56" viewBox="0 0 56 56"><path d="M8 18 L28 8 L48 18 L48 42 L28 52 L8 42 Z" fill="#fff" stroke="#7a6f66" stroke-width="3" stroke-linejoin="round"/><path d="M8 18 L28 28 L48 18 M28 28 V52" fill="none" stroke="#7a6f66" stroke-width="3" stroke-linejoin="round"/></svg><span class="nm">〇〇〇〇</span></div>
+    <div class="c">商品や事業が、干支にちなむ</div></div>
+  <div class="note">図はイメージです</div>
+</div>
+<!-- 言い伝え -->
+<div class="L big" id="denCard"><div class="k">干支銘柄の言い伝え</div><div class="t min"><span id="denTT">年末に買われ、年明けに売られやすい</span></div><div class="bar"></div>
+  <svg id="denSvg" width="1120" height="296" viewBox="0 0 1120 296"></svg>
+  <div class="cr" id="dr1"><div class="n">1</div><div class="d">先回り</div><div class="d2">年末の前に、仕込む</div></div>
+  <div class="cr" id="dr2"><div class="n">2</div><div class="d">降りる日</div><div class="d2">年が明けたら、手仕舞う</div></div>
+  <div class="note">図はイメージです</div>
+</div>
+<!-- 買う時期と降りる日（暦に旗） -->
+<div class="L big" id="calCard"><div class="k">買う時期と降りる日</div><div class="t min"><span id="calTT">仕込みから、大発会で降りる日まで</span></div><div class="bar"></div>
+  <svg id="calSvg" width="1120" height="480" viewBox="0 0 1120 480"></svg>
+  <div class="note">日付は答えのたびに出ます・図はイメージです</div>
+</div>
+<!-- 損切りの目安 -->
+<div class="L big" id="lossCard"><div class="k">損切りの目安</div><div class="t min"><span id="lossTT">買う前に、決めておく</span></div><div class="bar"></div>
+  <svg id="lossSvg" width="720" height="440" viewBox="0 0 720 440"></svg>
+  <div class="lossTxt"><div class="a" id="lsA">損切りの線は</div><div class="b" id="lsB">買値の<br>1割下</div><div class="s" id="lsS">値は、答えのたびに出ます</div></div>
+  <div class="note">図はイメージです</div>
+</div>
+
+<!-- まとめ -->
+<div class="L qc" id="sumCard">
+  <svg class="qic" width="200" height="210" viewBox="0 0 200 210"></svg>
+  <div class="k" id="sK">まとめ</div>
+  <div class="q" id="sq">いつ買って、いつ降りるか。</div>
+</div>
+<div class="L pillA" id="sumPill"><span><i></i>その段取りを、ChatGPTと一緒に</span></div>
+<div class="L" id="end"><img src="assets/huya.png" alt=""><div class="t">フヤセルAI【干支銘柄】</div><div class="s">年末の相場の味方に</div></div>
+
+<!-- スマホの画面：＋ → プラグイン → 干支銘柄 -->
+<div class="L" id="ph"><div class="scrn">
+  <div class="pnotch"></div><div class="phd">ChatGPT</div><div class="pnote">画面はイメージです</div>
+  <div class="pmid">準備ができたらどうぞ。</div>
+  <div id="pChip"><b>フ</b>フヤセルAI【干支銘柄】</div>
+  <div class="ppill"><span class="ppl" id="pPlus">＋</span><span class="ptx">質問してみましょう</span><span class="psend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  <div class="psheet" id="pSheet"><div class="phandle"></div>
+    <div class="pv" id="pV1">
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:120px"></b></div>
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:92px"></b></div>
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:140px"></b></div>
+      <div class="prow" id="pRowPlug"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 9 h6 a3 3 0 1 1 6 0 h6 v6 a3 3 0 1 0 0 6 v6 h-18 Z" fill="none" stroke="#444" stroke-width="2.2" stroke-linejoin="round"/></svg><span>プラグイン</span><span class="pgt">›</span></div>
+    </div>
+    <div class="pv" id="pV2">
+      <div class="ptl">プラグイン</div>
+      <div class="prow"><span class="ic">フ</span><span>フヤセルAI【PRO】</span></div>
+      <div class="prow" id="pRowU"><span class="ic">フ</span><span>フヤセルAI【干支銘柄】</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="L" id="ripP"></div>
+<div class="L" id="pSteps">
+  <div class="psr" id="ps1"><b>1</b>「＋」</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps2"><b>2</b>プラグイン</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps3"><b>3</b>干支銘柄</div>
+</div>
+
+<div class="L" id="ring"></div>
+<div class="L" id="rip"></div>
+<div class="L" id="cur"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M8 4 L8 44 L18 34 L26 50 L34 46 L26 31 L41 31 Z" fill="#111" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+<div class="L" id="lab"><span class="pill">フヤセルAI【干支銘柄】</span><span id="labT"></span></div>
+<div class="L" id="sub"><span id="subT"></span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const win = (t, a, b, fi = .35, fo = .35) => Math.max(0, Math.min(eo((t - a) / fi), eo((b - t) / fo)));
+function S(el, o, x = 0, y = 0, s = 1) { el.style.opacity = o.toFixed(3); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; }
+function up(sel, a, d = 14, dur = .35) { const k = eo((T0 - a) / dur); S($(sel), k, 0, (1 - k) * d); return k; }
+// SVG の中の部品＝透け具合だけ（transform は SVG の属性と混ぜない）
+function fade(sel, a, dur = .35) { const k = eo((T0 - a) / dur); $(sel).style.opacity = k.toFixed(3); return k; }
+// 線を引く（pathLength=1 の線を、a から dur 秒かけて描く）
+function drawLine(sel, a, dur) { const k = eio((T0 - a) / dur); const e = $(sel); e.style.strokeDashoffset = (1 - k).toFixed(4); e.style.opacity = k > 0 ? 1 : 0; }
+// 灰色の行が伸びる（書いている所）
+function grow(sel, a, step = .45, dur = .8) { $$(sel + ' i').forEach((e, i) => { const w = +e.dataset.w; e.style.width = (w * eio((T0 - a - i * step) / dur)).toFixed(1) + '%'; }); }
+let TL, CAP, CH, M, T0 = 0;
+const cs = i => CAP[i].start, ce = i => CAP[i].end;
+function rectOf(sel) { const r = $(sel).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }
+// 会話の中の部品の、会話の頭からの高さ（送る位置を部品の位置から決める＝絵を直しても送る先がずれない）
+function Y(sel, m = 24) { return Math.round($(sel).getBoundingClientRect().top - $('#cvA').getBoundingClientRect().top - m); }
+let RINGS, INRINGS, CURP, CURV, CLICKS, T, SCRA, P, CARD;
+const N0 = 'はじめに', N1 = '使い方', N2 = '干支銘柄とは', N3 = '答えの中身', N4 = '買う時期と降りる日', N5 = '銘柄も聞ける', N6 = 'まとめ';
+const RED = '#c41818', BLUE = '#2c5aa0', ORA = '#e08a1e', GR = '#8a817a';
+const FG = 'font-family="BIZ UDPGothic,Yu Gothic,sans-serif"', FM = 'font-family="BIZ UDPMincho,Yu Mincho,serif"';
+function draw() {
+  // 問いのカードの絵＝暦（干支の字）＋「？」（モックと同じ）
+  const qi = `<rect x="8" y="8" width="184" height="190" rx="18" fill="#fbf8f4" stroke="#d9cfc4" stroke-width="5"/>` +
+    `<rect x="92" y="38" width="88" height="104" rx="10" fill="#fff" stroke="#c9bfb4" stroke-width="4"/><rect x="92" y="38" width="88" height="26" rx="10" fill="${RED}"/><rect x="92" y="54" width="88" height="10" fill="${RED}"/>` +
+    `<path d="M112 30 V46 M160 30 V46" stroke="#7a6f66" stroke-width="5" stroke-linecap="round"/>` +
+    `<text x="136" y="118" text-anchor="middle" font-size="36" font-weight="bold" fill="#444" ${FM}>干支</text>` +
+    `<text x="26" y="150" font-size="80" font-weight="bold" fill="${BLUE}" ${FG}>?</text>`;
+  $$('.qic').forEach(e => { e.innerHTML = qi; });
+  // 十二支の輪（1つを光らせない＝毎年使える）・真ん中に「来年の干支」＝1つずつ出る
+  const ETO = '子丑寅卯辰巳午未申酉戌亥';
+  let r = `<g id="eBg"><circle cx="280" cy="240" r="190" fill="none" stroke="#e4ddd5" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/></g>`;
+  for (let i = 0; i < 12; i++) {
+    const a = (-90 + i * 30) * Math.PI / 180, x = 280 + 190 * Math.cos(a), y = 240 + 190 * Math.sin(a);
+    r += `<g id="e${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="38" fill="#fbf8f4" stroke="#d9cfc4" stroke-width="3"/>` +
+      `<text x="${x.toFixed(1)}" y="${(y + 13).toFixed(1)}" text-anchor="middle" font-size="36" font-weight="bold" fill="#6b625b" ${FM}>${ETO[i]}</text></g>`;
+  }
+  r += `<g id="eCtr"><circle cx="280" cy="240" r="104" fill="${RED}"/>` +
+    `<text x="280" y="222" text-anchor="middle" font-size="34" font-weight="bold" fill="#fff" ${FG}>来年の</text>` +
+    `<text x="280" y="286" text-anchor="middle" font-size="62" font-weight="bold" fill="#fff" ${FM}>干支</text></g>`;
+  $('#etoRing').innerHTML = r;
+  // 輪から「社名で」「商品で」へ2本の線（カードの中の位置）
+  const arw = (x, y) => `<path d="M${x - 16} ${y - 12} L${x} ${y} L${x - 16} ${y + 12}" stroke="${RED}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  $('#etoLn').innerHTML =
+    `<g id="lnA"><path d="M592 396 C 630 360, 640 322, 690 322" stroke="${RED}" stroke-width="6" fill="none" stroke-linecap="round"/>${arw(692, 322)}</g>` +
+    `<g id="lnB"><path d="M592 476 C 630 512, 640 558, 690 558" stroke="${RED}" stroke-width="6" fill="none" stroke-linecap="round"/>${arw(692, 558)}</g>`;
+  // 言い伝え＝11月・12月に上がり、年が明けると下がる（形だけ・値は無し）＝上がる線・下がる線を言葉に合わせて引く
+  let d = '<g id="dBg">';
+  [['11月', 0], ['12月', 373], ['1月', 746]].forEach(([m, x], i) => {
+    d += `<rect x="${x}" y="0" width="${i === 2 ? 374 : 373}" height="250" fill="${i === 1 ? '#f8efe6' : '#fbf8f4'}"/>`;
+    d += `<text x="${x + 186}" y="288" text-anchor="middle" font-size="32" font-weight="bold" fill="${GR}" ${FG}>${m}</text>`;
+  });
+  d += '</g>';
+  d += `<g id="dNY"><path d="M746 0 V250" stroke="#c9bfb4" stroke-width="3" stroke-dasharray="10 8"/><text x="758" y="238" font-size="24" fill="${GR}" ${FG}>年明け</text></g>`;
+  d += `<g id="dLines" style="opacity:1"><path id="dUp" d="M30 226 C 200 214, 380 170, 540 112 S 700 52, 744 50" pathLength="1" stroke="#444" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>` +
+    `<path id="dDn" d="M744 50 C 800 52, 880 120, 1090 196" pathLength="1" stroke="#444" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></g>`;
+  d += `<g id="dGs"><rect x="430" y="10" width="140" height="48" rx="24" fill="#efe7dc"/><text x="500" y="44" text-anchor="middle" font-size="28" font-weight="bold" fill="#7a5a34" ${FG}>ご祝儀</text></g>`;
+  d += `<g id="dBuy"><text x="40" y="84" font-size="38" font-weight="bold" fill="${RED}" ${FG}>↑ 買われやすい</text></g>`;
+  d += `<g id="dSell"><text x="1100" y="70" text-anchor="end" font-size="38" font-weight="bold" fill="${BLUE}" ${FG}>売られやすい ↓</text></g>`;
+  $('#denSvg').innerHTML = d;
+  // 買う時期と降りる日＝11月・12月・1月の暦に「仕込み」「12月の山」と、大発会の旗（日付は〇）
+  let c = '';
+  [['11月', 0], ['12月', 373], ['1月', 746]].forEach(([m, x], i) => {
+    c += `<g id="cM${i}"><rect x="${x + 4}" y="250" width="366" height="140" rx="16" fill="${i === 1 ? '#f8efe6' : '#fbf8f4'}" stroke="#e3ddd6" stroke-width="3"/>`;
+    c += `<text x="${x + 187}" y="336" text-anchor="middle" font-size="44" font-weight="bold" fill="${GR}" ${FG}>${m}</text></g>`;
+  });
+  c += `<g id="cSk"><path d="M392 246 V226 H522 V246" stroke="${RED}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  c += `<text x="457" y="206" text-anchor="middle" font-size="36" font-weight="bold" fill="${RED}" ${FG}>仕込み</text></g>`;
+  c += `<g id="cYm"><path d="M542 246 V226 H730 V246" stroke="${ORA}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  c += `<text x="636" y="206" text-anchor="middle" font-size="36" font-weight="bold" fill="${ORA}" ${FG}>12月の山</text></g>`;
+  c += `<g id="cFl"><path d="M762 390 V40" stroke="#333" stroke-width="7" stroke-linecap="round"/><path d="M766 40 H1030 L1006 74 L1030 108 H766 Z" fill="${RED}"/>`;
+  c += `<text x="886" y="87" text-anchor="middle" font-size="34" font-weight="bold" fill="#fff" ${FG}>大発会で降りる</text></g>`;
+  c += `<g id="cFs"><text x="776" y="150" font-size="26" fill="#555" ${FG}>年明け最初の取引の日</text></g>`;
+  c += `<g id="cD0"><text x="457" y="436" text-anchor="middle" font-size="28" fill="${GR}" ${FG}>〇日〜〇日</text></g>`;
+  c += `<g id="cD1"><text x="636" y="436" text-anchor="middle" font-size="28" fill="${GR}" ${FG}>〇日〜〇日</text></g>`;
+  c += `<g id="cD2"><text x="776" y="436" font-size="28" fill="${GR}" ${FG}>〇月〇日（〇）</text></g>`;
+  $('#calSvg').innerHTML = c;
+  // 損切りの目安＝買値の線と、1割下の線（値は無し）
+  $('#lossSvg').innerHTML =
+    `<g id="lsBuy"><path d="M40 120 H660" stroke="#555" stroke-width="6"/>` +
+    `<text x="40" y="102" font-size="32" font-weight="bold" fill="#555" ${FG}>買値</text>` +
+    `<path d="M120 120 L170 96 L220 134 L270 104 L320 150 L370 128 L420 176" stroke="${BLUE}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+    `<g id="lsCut"><path d="M40 310 H660" stroke="${RED}" stroke-width="6" stroke-dasharray="18 12"/>` +
+    `<text x="40" y="358" font-size="32" font-weight="bold" fill="${RED}" ${FG}>損切りの線</text></g>` +
+    `<g id="lsArr"><path d="M610 132 V296" stroke="${RED}" stroke-width="6" stroke-linecap="round"/><path d="M596 280 L610 298 L624 280" stroke="${RED}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<rect x="456" y="186" width="132" height="58" rx="29" fill="${RED}"/><text x="522" y="226" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff" ${FG}>1割下</text></g>`;
+}
+function setup() {
+  CAP = {}; TL.captions.forEach(c => CAP[c.i] = c);
+  CH = {}; TL.chapters.forEach(c => CH[c.name] = c);
+  M = TL.marks;
+  const c2 = CH[N2], c3 = CH[N3], c4 = CH[N4], c5 = CH[N5];
+  // 押す時刻
+  T = { plus: M.plus + .25, pick: M.pick + .45, push: M.push + .1, typeC: cs(34) - .1, sendC: M.okuru + .3, type1: M.bango - .1, send1: M.okureba + .35 };
+  // スマホの画面＝出す・消す・＋を押す・プラグインを押す・干支銘柄を押す
+  P = { a: cs(10) + .2, b: cs(12) - .25, plus: M.plus2 + .15, plug: M.plugin + .45, pick: M.erabi + .35 };
+  if (!(T.push + .5 < P.a && P.a < P.plus && P.plus < P.plug && P.plug < P.pick && P.pick + .6 < P.b)) throw new Error('スマホの画面の時刻の順が崩れている ' + JSON.stringify(P));
+  // 大きなカード＝[部品, 出す, 消す]（前のカードが消えるのと同時に次が出る）
+  CARD = { eto: [c2.gap_start + .2, cs(16) - .25], den: [cs(16) - .25, c3.gap_start + .35], cal: [cs(29) - .25, cs(31) - .2], loss: [cs(31) - .2, c5.gap_start + .35] };
+  // [部品, 出す, 消す, 会話の中の部品＝見えている所で切る, 余白（無ければ16・[横, 縦]も可）]
+  RINGS = [['#gInN', cs(8) - .2, M.plus - .3], ['#gPlusN', M.plus - .35, T.plus + .3], ['#pItemN', T.plus + .3, T.pick + .15, 0, [12, 2]],
+           ['#gInN', M.nani - .1, M.arrow - .2], ['#gSendN', M.arrow - .1, T.push + .1],
+           ['#pPlus', P.a + .35, P.plus + .25, 0, [8, 8]], ['#pRowPlug', P.plus + .45, P.plug + .15, 0, [6, 4]], ['#pRowU', P.plug + .35, P.pick + .15, 0, [6, 4]], ['#pChip', P.pick + .45, P.b, 0, [8, 6]],
+           ['#tblE', M.meigara0 - .4, ce(13), 1, [10, 6]],
+           ['#ansA1', cs(20) + .1, M.sha2 - .35, 1, [16, 4]], ['#rowsSha', M.sha2 - .3, M.sho2 - .35, 1, [10, 4]], ['#rowsPro', M.sho2 - .3, cs(23) - .1, 1, [10, 4]],
+           ['#tblE', cs(23) - .05, cs(24) - .35, 1, [10, 6]], ['#crdE', M.chumoku - .3, M.kabuka - .35, 1, [10, 6]], ['#numE', M.kabuka - .3, cs(25) - .35, 1, [10, 4]],
+           ['#jE', M.handan - .3, M.tashika - .35, 1, [14, 2]], ['#ukE', M.tashika - .3, ce(26), 1, [10, 6]],
+           ['#schT', M.nittei - .4, M.shikomi - .35, 1, [10, 6]], ['#sch1', M.shikomi - .3, M.yama - .35, 1, [10, 2]], ['#sch2', M.yama - .3, cs(29) - .1, 1, [10, 2]],
+           ['#gInA', cs(33) + .2, T.sendC - .3], ['#gSendA', T.sendC - .35, T.sendC + .35],
+           ['#ansC1', M.tsunagari - .5, M.zairyo - .35, 1, [12, 4]], ['#tblC', M.zairyo - .3, cs(36) - .2, 1, [10, 6]], ['#trC', M.kaujiki - .4, ce(37), 1, [10, 6]],
+           ['#nqsD', cs(38) - .2, T.type1 - .15, 1, [22, 6]], ['#gInA', T.type1 - .1, T.send1 - .3], ['#gSendA', T.send1 - .35, T.send1 + .35],
+           ['#ansE', T.send1 + .7, ce(39), 1, [22, 12]]];
+  // 大きなカードの中の枠＝[カード, 部品, 出す, 消す, 横の余白, 縦の余白]
+  // ★下書き v1 の最初は、枠が中身より先に出て空の枠がちらっと見えた＝中身が出始めてから枠を付ける（中身は言葉の 0.1〜0.2 秒前に出る）
+  INRINGS = [['eto', '#etpA', M.shamei + .1, M.shohin - .3, 12, 12], ['eto', '#etpB', M.shohin + .1, CARD.eto[1], 12, 12],
+             ['den', '#dr1', M.sakimawari - .05, M.oriruhi - .35, 14, 4], ['den', '#dr2', M.oriruhi - .05, c3.gap_start, 14, 4]];
+  CURP = [[cs(8) - .3, [700, 560]], [T.plus - .5, '#gPlusN'], [T.plus + .1, '#gPlusN'], [T.pick - .45, '#pItemN'], [T.pick + .15, '#pItemN'],
+          [M.arrow - .6, '#gSendN'], [T.push + .3, '#gSendN'],
+          [M.okuru - .9, [760, 640]], [T.sendC - .45, '#gSendA'], [T.sendC + .3, '#gSendA'],
+          [T.type1 - .3, [900, 640]], [T.send1 - .45, '#gSendA'], [T.send1 + .3, '#gSendA']];
+  CURV = [[cs(8) - .3, T.push + .15],   // ★押した後すぐ画面が会話に変わる＝枠と指はその時に消す（上ヒゲと同じ）
+          [M.okuru - .9, T.sendC + .6], [T.type1 - .3, T.send1 + .6]];
+  CLICKS = [[T.plus, '#gPlusN'], [T.pick, '#pItemN'], [T.push, '#gSendN'], [T.sendC, '#gSendA'], [T.send1, '#gSendA']];
+  // 会話を上へ送る（その時刻に、その位置へ・かける秒）＝大きなカードが出ている間に動かす所は、かける秒を短く
+  // ★v1 の最初は一覧の表のいちばん下の行が入力欄の下に隠れた＝表が出る時に、干支の1文が上に来るまで送る
+  SCRA = [[cs(12) - .2, Y('#ansA1'), .5], [cs(24) - .5, Y('#stkE'), .55], [c4.gap_start + .15, Y('#schE'), .55],
+          [c5.gap_start + .05, Y('#kakE'), .1], [T.sendC + .1, Y('#ubA2'), .55], [cs(35) - .1, Y('#ansC1'), .5],
+          [cs(36) - .45, Y('#jC'), .55], [cs(38) - .25, Y('#nextD'), .6], [T.send1 + .1, Y('#ubA4'), .55]];
+  // ★送る順は時刻の順・9つ（上ヒゲ 12/1 の踏み上げ＝二重になって絵が前の場面のまま残った）
+  if (SCRA.length !== 9 || SCRA.some((x, i) => i && x[0] <= SCRA[i - 1][0] + SCRA[i - 1][2])) throw new Error('会話を送る順が崩れている ' + JSON.stringify(SCRA));
+  // ★カードで画面が隠れている間に送る所は、カードが出きっている間に終わる
+  for (const [i, k] of [[3, 'loss']]) {
+    const [a, b] = CARD[k], s = SCRA[i];
+    if (!(s[0] > a + .45 && s[0] + s[2] < b - .05)) throw new Error('カードの外で会話を送っている ' + k + ' ' + JSON.stringify(s));
+  }
+}
+function chapterAt(t) { let c = TL.chapters[0]; for (const x of TL.chapters) if (t >= x.gap_start) c = x; return c; }
+function typed(s, t, a, cps = 9) { const n = Math.floor(cl((t - a) * cps, 0, [...s].length)); return [...s].slice(0, n).join(''); }
+const caret = t => (Math.floor(t * 2) % 2 ? '<span class="caret"></span>' : '');
+const ph = t => (caret(t) || '<span style="color:#aaa">質問してみましょう</span>');
+function scroll(list, t) { let y = 0, prev = 0; for (const [a, to, d] of list) { if (t < a) break; y = prev + (to - prev) * eio((t - a) / d); prev = to; } return y; }
+function render(t) {
+  T0 = t;
+  const c1 = CH[N1], c2 = CH[N2], c3 = CH[N3], c4 = CH[N4], c5 = CH[N5], c6 = CH[N6];
+  const now = chapterAt(t);
+  // ---- はじめに
+  const iOut = cs(2) - .55;
+  S($('#introCard'), win(t, .15, iOut + .4, .6, .4), 0, (1 - eo((t - .15) / .7)) * 40 - eo((t - iOut) / .4) * 60);
+  const qa = cs(2) - .12, qb = c1.gap_start + .25;
+  S($('#qCard'), win(t, qa, qb, .45, .4), 0, (1 - eo((t - qa) / .5)) * 40);
+  { const k1 = eo((t - qa - .05) / .4), k2 = eo((t - cs(3) + .1) / .4);
+    S($('#q1'), k1, (1 - k1) * 20, 0); S($('#q2'), k2, (1 - k2) * 20, 0); }
+  $('#qK').style.opacity = eo((t - M.gimon + .1) / .4).toFixed(3);
+  S($('#ansPill'), win(t, cs(5) - .1, qb, .45, .4), 0, (1 - eo((t - cs(5) + .1) / .45)) * 26);
+  // ---- 大きなカード（干支銘柄とは＝2枚つづく・買う時期と降りる日＝2枚つづく。出ている間は後ろの画面を隠す）
+  const cO = {}; for (const k in CARD) cO[k] = win(t, CARD[k][0], CARD[k][1], .45, .3);
+  const jo = Math.max(win(t, CARD.eto[0], CARD.den[1], .45, .35), win(t, CARD.cal[0], CARD.loss[1], .45, .35));
+  // ---- パソコンの画面
+  const brA = c1.gap_start + .15, brB = c6.gap_start + .1;
+  const pO = win(t, P.a, P.b, .4, .35);   // スマホの画面
+  S($('#br'), win(t, brA, brB, .5, .5) * (1 - jo) * (1 - .45 * pO), 0, (1 - eo((t - brA) / .6)) * 30);
+  const sw = T.push + .15;   // 新しいチャット → 会話
+  $('#sNew').style.opacity = (t < sw ? 1 : 1 - eo((t - sw) / .16)).toFixed(3);
+  $('#sConv').style.opacity = (t < sw - .05 ? 0 : eo((t - sw + .05) / .16)).toFixed(3);
+  // 新しいチャット：＋ → 一覧 → 選ぶ → 何も打たずに↑
+  S($('#pMenuN'), win(t, T.plus + .1, T.pick + .15, .25, .2), 0, (1 - eo((t - T.plus - .1) / .25)) * -10);
+  $('#pItemN').style.background = (t >= T.pick - .55 && t < T.pick + .15) ? '#f1f1f1' : 'transparent';
+  $('#inN').innerHTML = (t >= T.pick + .15 && t < T.push + .05) ? '<span class="chip3"><b>フ</b>フヤセルAI【干支銘柄】</span>' + caret(t) : ph(t);
+  // 会話：干支の1文 → 書いている所（灰色の行が伸びる）→ 一覧の表（来年の干支の銘柄を、で出る）
+  up('#ubA1', T.push + .25, 0, .3);
+  up('#ansA1', T.push + .6);
+  up('#glA', T.push + 1.0, 0, .3); grow('#glA', T.push + 1.1, .45, 1.2);
+  up('#tblE', cs(12) - .15);
+  $$('#tblE .tbr').forEach((e, i) => { e.style.opacity = eo((t - cs(12) - i * .12) / .3).toFixed(3); });
+  // 答えの残り（注目の銘柄・売買スケジュール・確かめた所・次に聞くと良いこと）＝カードで画面が隠れている間に出す
+  const swap = c2.gap_start + .8;
+  for (const s of ['#stkE', '#schE', '#kakE', '#nextE']) $(s).style.opacity = t >= swap ? '1' : '0';
+  grow('#kakE', swap, 0, .01);
+  // 銘柄を送る → 答え（干支の1文 → 銘柄の札 → 分析項目 → 判断 → 売買戦略 → 次に聞くと良いこと）
+  up('#ubA2', T.sendC + .2, 0, .3);
+  up('#ansC1', T.sendC + .6);
+  [['#stkC', .8], ['#tblC', 1.0], ['#jC', 1.2], ['#glC', 1.35], ['#trC', 1.5], ['#glC2', 1.7], ['#nextD', 1.9]].forEach(([s, a]) => up(s, T.sendC + a, 10));
+  grow('#glC', T.sendC + 1.4, .3, .6); grow('#glC2', T.sendC + 1.75, .3, .6);
+  // 番号を送る → 続き
+  up('#ubA4', T.send1 + .2, 0, .3);
+  up('#ansE', T.send1 + .55); grow('#ansE', T.send1 + .7, .5, .9);
+  // 入力欄
+  $('#inA').innerHTML = (t >= T.typeC && t < T.sendC + .05) ? typed('〇〇〇〇', t, T.typeC, 6) + caret(t)
+                      : (t >= T.type1 && t < T.send1 + .05) ? typed('1', t, T.type1, 5) + caret(t) : ph(t);
+  $('#cvA').style.transform = `translateY(${(-scroll(SCRA, t)).toFixed(1)}px)`;
+  $('#imgNote').style.opacity = win(t, brA + .3, brB, .3, .3).toFixed(3);
+  // ---- スマホの画面（＋ → 下から一覧 → プラグイン → 干支銘柄 → 入力欄の上に出る）
+  S($('#ph'), pO, (1 - eo((t - P.a) / .5)) * 40, 0);
+  S($('#pSteps'), pO, (1 - eo((t - P.a) / .5)) * 30, 0);
+  { const st = [P.a + .35, P.plus + .45, P.plug + .35, 1e9];
+    [1, 2, 3].forEach(i => { $('#ps' + i).className = 'psr' + (t >= st[i - 1] ? (t < st[i] ? ' cur' : ' done') : ''); });
+    if (t >= P.pick + .2) $('#ps3').className = 'psr cur'; }
+  S($('#pSheet'), win(t, P.plus + .12, P.pick + .2, .25, .2), 0, (1 - eo((t - P.plus - .12) / .3)) * 120);
+  $('#pV1').style.opacity = (t < P.plug + .12 ? 1 : 1 - eo((t - P.plug - .12) / .15)).toFixed(3);
+  $('#pV2').style.opacity = eo((t - P.plug - .12) / .2).toFixed(3);
+  $('#pRowPlug').style.background = (t >= P.plug - .45 && t < P.plug + .12) ? '#f1f1f1' : 'transparent';
+  $('#pRowU').style.background = (t >= P.pick - .45 && t < P.pick + .2) ? '#f1f1f1' : 'transparent';
+  { const k = eo((t - P.pick - .3) / .3); S($('#pChip'), k, 0, (1 - k) * 10); }
+  $('#pPlus').style.filter = (t >= P.plus && t < P.plus + .25) ? 'brightness(.82)' : '';
+  { let rp = -1, at = null; for (const [ct, s] of [[P.plus, '#pPlus'], [P.plug, '#pRowPlug'], [P.pick, '#pRowU']]) { const k = (t - ct) / .5; if (k >= 0 && k <= 1) { rp = k; at = s; } }
+    if (at && pO > 0) { const r = rectOf(at), cx = at === '#pPlus' ? r.cx : r.x + 60; S($('#ripP'), (1 - rp) * pO, cx - 35, r.cy - 35, .3 + rp * 1.1); } else $('#ripP').style.opacity = 0; }
+  // ---- 右の説明
+  for (const el of $$('.co')) {
+    const a = cs(+el.dataset.a) - .05, b = ce(+el.dataset.b) - .05;
+    S(el, win(t, a, b, .35, .3) * (1 - jo), (1 - eo((t - a) / .4)) * 40, 0);
+  }
+  // ---- 干支銘柄とは（十二支が1つずつ → 真ん中に来年の干支 → 社名で・商品で）
+  { const [a] = CARD.eto; S($('#etoCard'), cO.eto, 0, (1 - eo((t - a) / .5)) * 30);
+    fade('#eBg', a + .25, .4);
+    for (let i = 0; i < 12; i++) fade('#e' + i, a + .35 + i * .08, .25);
+    fade('#eCtr', Math.max(a + 1.4, M.doubutsu - .9), .35);
+    fade('#lnA', M.shamei - .25, .3); { const k = eo((t - M.shamei + .1) / .35); S($('#etpA'), k, (1 - k) * 24, 0); }
+    fade('#lnB', M.shohin - .25, .3); { const k = eo((t - M.shohin + .1) / .35); S($('#etpB'), k, (1 - k) * 24, 0); }
+    $('#etoTT').classList.toggle('mk', t >= M.kaisha - .1); }
+  // ---- 言い伝え（11月・12月・1月 → 年末に上がる線・ご祝儀 → 年明けに下がる線 → 言い伝え → 先回り・降りる日）
+  { const [a] = CARD.den; S($('#denCard'), cO.den, 0, (1 - eo((t - a) / .5)) * 30);
+    fade('#dBg', a + .25, .4);
+    drawLine('#dUp', Math.max(a + .5, M.nenmatsu - .1), 1.4);
+    fade('#dGs', M.goshugi - .1); fade('#dBuy', M.goshugi + .3);
+    fade('#dNY', M.akeru - .2); drawLine('#dDn', M.akeru, 1.0); fade('#dSell', M.urare - .1);
+    $('#denTT').classList.toggle('mk', t >= M.iitsutae - .1);
+    [['#dr1', M.sakimawari - .2], ['#dr2', M.oriruhi - .2]].forEach(([s, b]) => { const k = eo((t - b) / .35); S($(s), k, (1 - k) * -24, 0); }); }
+  // ---- 買う時期と降りる日（暦 → 仕込み・12月の山 → 大発会の旗 → 日付）
+  { const [a] = CARD.cal; S($('#calCard'), cO.cal, 0, (1 - eo((t - a) / .5)) * 30);
+    [0, 1, 2].forEach(i => fade('#cM' + i, a + .25 + i * .12, .3));
+    fade('#cSk', a + .65, .3); fade('#cYm', a + .95, .3);
+    fade('#cFl', Math.max(a + 1.2, M.daihakkai - .1), .35); fade('#cFs', Math.max(a + 1.5, M.oriru2 - .1), .35);
+    [0, 1, 2].forEach(i => fade('#cD' + i, M.hizuke - .1 + i * .18, .3));
+    $('#calTT').classList.toggle('mk', t >= M.oriru2 - .1); }
+  // ---- 損切りの目安（買値の線 → 損切りの線は → 1割下 → 買う前に、決めておく）
+  { const [a] = CARD.loss; S($('#lossCard'), cO.loss, 0, (1 - eo((t - a) / .5)) * 30);
+    fade('#lsBuy', a + .3, .4); fade('#lsA', M.songiri - .1);
+    fade('#lsCut', M.ichiwari - .35); fade('#lsArr', M.ichiwari - .1);
+    { const k = eo((t - M.ichiwari + .1) / .35); S($('#lsB'), k, 0, 0, .85 + .15 * k); }
+    fade('#lsS', M.kaumae + .4);
+    $('#lossTT').classList.toggle('mk', t >= M.kaumae - .1); }
+  // ---- 赤い枠
+  let ro = 0, rr = null, rp = [16, 16];
+  for (const [s, a, b, clip, pd] of RINGS) {
+    const o = win(t, a, b, .3, .25);
+    if (o > ro) {
+      let r = rectOf(s);
+      if (clip) {   // 会話の中の部品＝見えている所（画面の絵の中・下のぼかしより上）で切る
+        const bd = $('#br .body').getBoundingClientRect(), top = bd.top + 8, bot = bd.top + 470;
+        const y1 = Math.max(r.y, top), y2 = Math.min(r.y + r.h, bot);
+        if (y2 - y1 < 20) continue;
+        r = { x: r.x, y: y1, w: r.w, h: y2 - y1 };
+      }
+      ro = o; rr = r; rp = Array.isArray(pd) ? pd : [pd ?? 16, pd ?? 16];
+    }
+  }
+  ro *= (1 - jo);
+  if (rr && ro > 0) {
+    const [px, py] = rp, p = 1 + .015 * Math.sin(t * 6);
+    const R = $('#ring'); R.style.width = (rr.w + px * 2) + 'px'; R.style.height = (rr.h + py * 2) + 'px';
+    S(R, ro, rr.x - px, rr.y - py, p);
+  } else $('#ring').style.opacity = 0;
+  // ---- 大きなカードの中の枠
+  for (const [k, s, a, b, px, py] of INRINGS) {
+    if (cO[k] > 0 && t >= a && t < b) {
+      const r = rectOf(s), o = win(t, a, b, .3, .3) * cO[k];
+      const R = $('#ring'); R.style.width = (r.w + px * 2) + 'px'; R.style.height = (r.h + py * 2) + 'px';
+      S(R, o, r.x - px, r.y - py, 1 + .006 * Math.sin(t * 6));
+    }
+  }
+  // ---- 指
+  let cv = 0; for (const [a, b] of CURV) cv = Math.max(cv, win(t, a, b, .25, .25));
+  cv *= (1 - jo);
+  if (cv > 0) {
+    const pts = CURP.map(([tt, at]) => { if (Array.isArray(at)) return [tt, at[0], at[1]]; const r = rectOf(at); return [tt, r.cx - 6, r.cy - 4]; });
+    let x = pts[0][1], y = pts[0][2];
+    for (let i = 0; i < pts.length; i++) {
+      if (t >= pts[i][0]) { x = pts[i][1]; y = pts[i][2]; }
+      if (i + 1 < pts.length && t >= pts[i][0] && t < pts[i + 1][0]) { const k = eio((t - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); x = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k; y = pts[i][2] + (pts[i + 1][2] - pts[i][2]) * k; break; }
+    }
+    S($('#cur'), cv, x, y);
+    let rp2 = 0;
+    for (const [ct] of CLICKS) { const k = (t - ct) / .55; if (k >= 0 && k <= 1) rp2 = k; }
+    if (rp2 > 0) S($('#rip'), (1 - rp2) * cv, x - 45 + 8, y - 45 + 6, .3 + rp2 * 1.2); else $('#rip').style.opacity = 0;
+  } else { $('#cur').style.opacity = 0; $('#rip').style.opacity = 0; }
+  { const pressed = new Set(); for (const [ct, s] of CLICKS) if (t - ct >= 0 && t - ct < .25) pressed.add(s);
+    for (const [, s] of CLICKS) $(s).style.filter = pressed.has(s) ? 'brightness(.82)' : ''; }
+  // ---- まとめ（はじめの問いに戻る → その段取りを ChatGPT と → 終わりの画面）
+  const sa = c6.gap_start + .1, ea = cs(43) - .15;
+  S($('#sumCard'), win(t, sa, ea + .5, .5, .35), 0, (1 - eo((t - sa) / .6)) * 30);
+  $('#sK').style.opacity = eo((t - sa - .2) / .4).toFixed(3);
+  { const k = eo((t - M.itsu + .1) / .45); S($('#sq'), k, (1 - k) * 20, 0); }
+  S($('#sumPill'), win(t, cs(42) - .1, ea + .5, .45, .35), 0, (1 - eo((t - cs(42) + .1) / .45)) * 26);
+  $('#end').style.opacity = eo((t - ea) / .5).toFixed(3);
+  // ---- 上の札
+  const labName = { [N1]: '使い方', [N3]: '答えの中身', [N4]: '買う時期と降りる日', [N5]: '銘柄も聞ける' }[now.name];
+  $('#labT').textContent = labName || '';
+  S($('#lab'), labName ? win(t, now.gap_start + .3, now.end, .3, .2) * (1 - jo) : 0);
+  // ---- 字幕
+  let capT = '';
+  for (const c of TL.captions) { const ch = chapterAt(c.start); const b = Math.min(c.end, ch.end); if (t >= c.start && t < b) capT = c.text; }
+  $('#subT').textContent = capT; $('#sub').style.opacity = capT ? 1 : 0;
+}
+window.render = render;
+(async () => {
+  TL = await (await fetch('timeline_v1.json?v=' + Date.now())).json();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  draw();
+  setup();   // ★字体が読めてから＝会話の部品の位置（送る先）を測る
+  render(0);
+  window.TL = TL; window.READY = true;
+})();
+</script>
+</body>
+</html>
