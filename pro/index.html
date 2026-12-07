@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フヤセルAI【PRO】 プラグイン化</title>
+<style>
+:root{
+  --red:#c41818; --red-dark:#9e1212; --red-soft:#fdeeee;
+  --ink:#222; --sub:#555; --line:#ddd; --bg:#f6f4f2; --card:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  font-size:18px; line-height:1.7;
+  word-break:auto-phrase; line-break:strict;
+}
+.wrap{max-width:860px; margin:0 auto; padding:0 16px 60px}
+header{display:flex; align-items:center; gap:14px; padding:18px 0 10px}
+header img{width:64px; height:64px; border-radius:12px; flex:none}
+h1{font-size:26px; line-height:1.35; margin:0}
+.lead{margin:6px 0 18px; color:var(--sub)}
+.lead span, .gosub span, .which span, h1 span{display:inline-block}
+.which{font-size:21px; font-weight:bold; text-align:center; margin:22px 0 10px}
+.make, .free{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-height:84px; margin:4px 0 0;
+  border-radius:14px; text-decoration:none; font:inherit; cursor:pointer; text-align:center; padding:10px 12px;
+}
+.make{background:var(--red); color:#fff; border:0}
+.make:active{background:var(--red-dark)}
+.free{background:#fff; color:var(--ink); border:3px solid #666; margin-top:22px}
+.free:active{background:#eee}
+.who{font-size:23px; font-weight:bold; line-height:1.4}
+.what{font-size:17px; line-height:1.5; margin-top:2px}
+.make .what{color:#ffe9e9}
+.free .what{color:var(--sub)}
+.gosub{text-align:center; color:var(--sub); font-size:15px; margin:8px 0 0}
+.copied{color:var(--red-dark); font-weight:bold; text-align:center; margin:6px 0 0; font-size:16px}
+.copied:empty{display:none}
+.flow{margin:14px 0 0; padding:14px 16px; background:#fff; border:2px solid var(--line); border-radius:14px}
+.flow .ft{font-weight:bold; font-size:19px; margin:0 0 6px}
+.flow ol{margin:0; padding-left:1.4em}
+.flow li{margin:0 0 8px; line-height:1.6}
+.flow li:last-child{margin-bottom:0}
+.flow b{color:var(--red)}
+.flow .cb{display:inline-block; background:#111; color:#fff; font-weight:bold; border-radius:999px; padding:0 12px; font-size:16px; line-height:1.8}
+.flow span{display:inline-block}
+.order{text-align:center; font-weight:bold; font-size:19px; margin:0 0 8px; color:var(--red-dark)}
+.order span{display:inline-block}
+.pre{display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-height:84px; margin:4px 0 0; border-radius:14px; text-decoration:none; font:inherit; cursor:pointer; text-align:center; padding:10px 12px; background:#1d4f91; color:#fff; border:0}
+.pre:active{background:#163d70}
+.pre .what{color:#e3edff}
+.no{display:inline-flex; align-items:center; justify-content:center; width:1.45em; height:1.45em; border-radius:50%; background:#fff; font-size:0.9em; margin-right:8px; vertical-align:middle}
+.pre .no{color:#1d4f91} .make .no{color:var(--red)}
+#go{margin-top:18px}
+.step1{margin-top:10px}
+.shot{display:block; width:100%; max-width:362px; margin:4px auto 10px; border:2px solid var(--line); border-radius:10px}
+.note{margin:8px 0 0; font-size:16px; color:var(--sub); line-height:1.6}
+.note span{display:inline-block}
+.wrap{zoom:1.1}
+@media (min-width:600px){.wrap{zoom:1.2}}
+@media (min-width:900px){.wrap{zoom:1.35}}
+.flow{padding:18px 18px}
+.flow .ft{margin:0 0 12px}
+.flow li{margin:0 0 14px; line-height:1.9}
+.shot{margin:8px auto 16px}
+.note{margin:12px 0 0; line-height:1.85}
+@media (min-width:600px){
+  .flow{padding:20px 26px}
+  .flow .ft{margin:0 0 12px}
+  .flow li{margin:0 0 14px; line-height:1.95}
+  .shot{margin:10px auto 18px}
+  .note{margin:12px 0 0; line-height:1.85}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAAD6CAIAAAAHjs1qAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADXWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI1LTExLTA1PC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkV4dElkPmQ2MGM4NDc5LTg0NDQtNGNiNi1hMjQwLWRkMTk2ZDM5YjdjMjwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz7jg5Xjg6Tjgrvjg6sgLSAxPC9yZGY6bGk+CiAgIDwvcmRmOkFsdD4KICA8L2RjOnRpdGxlPgogPC9yZGY6RGVzY3JpcHRpb24+CjwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cjw/eHBhY2tldCBlbmQ9J3InPz6bL3+cAAAgAElEQVR4nO2dB3hUZbrH2XuvAqkQSKGEktCRIiygVBEFfBRdddUFV3bBshdRFxEpCyqoV1Tq0hQRFVgURVzcdVUskEwyM+m9kh7Se5v0ZO77fe85M2dmzkwmyQyZOeeb5//kCeHMqb/zfv+vvv1C/fyYmGSifn1+BkxMN00MdyYZieHOJCMx3JlkJIY7k4zEcGeSkRjuTDISw51JRmK4M8lIDHcmGYnhziQjMdyZZCSGO5OMxHBnkpEY7kwyEsOdSUZiuDPJSAx3JhmJ4c4kIzHcmWQkhjuTjMRwZ5KRGO5MMhLDnUlGYrgzyUgMdyYZieHOJCMx3JlkJIY7k4zEcGeSkRjuTDISw51JRmK4M8lIDHcmGYnhziQjMdyZZCSGO5OMxHBnkpEY7kwyEsOdSUZiuDPJSAx3qmHDQErQiBESE15a399hx5C8cQcOhg+HnyHe3orBgxUeHkGurkEDBwYNGCAFubjA5cBFKby8Qn18uIvt83vep5Ir7hDIhw9XDBkSTGkImzgxZsmS5CefzHzllZw9e/IPH3Z6HTqU/cYbGS+/nPj441ELFqgCA/F9Dhk6VEnf8L5/BH0h+eGOoA8apPD0jJg5M23DhpLz5xuSkjoaGrQS/bTV1NRFRxd9/HHK2rXhU6Yo3N3hDVfKMtLLDPfhw0Mgoru7xy5bVvjRR825ucZodHZ2trdLRB0dcDkGF9ferklLy9+/P3LevGA3txBwODKDXja40xobgB4+dWrRJ590NDbq+NaaYCHBD1wjSKvFK20tL8977z3V6NFQxMmqLisP3GllFOJ62rPPNuflcU8dJbeP4PWuT0hIfPRRQryvr0yIlwHu4NQHD1aNHVt0+jSU5uSJY5yT8wc8G70JHc3Nee+/Dz4eqrByMDZSx52yHjF9enVQEHnMcvAtVn86+fKt9OJFCAdyIF7SuCPrM2bUx8eTx0tDO/sYf2iYr/r5Z6W/v+SJly7u1K+rAgKqFQryUK1gvROLeMlYnY4O08YZ8Q+9OWUXL4aAiZe0j5co7vSBQawqvXABH7ylh80bWcl+rLlASvyNI0dCvLwY7k4mqHsFu7ll79pFHmRXrGP862xpqQ0PL/r445zdu9NfeCF13brU9eudV9dfein3rbeKz51rSEzECnoXLVH4Xx0dac89F+zhIdVOKAnijp2mMXfd1VZVpX+Q5kGHzW6cOBG3cqVqzJhgT0+QQhry8ID7oB4/PuGRR0rOn+e6GiwQT+NCY2Zm+LRpIUOGSDLGSxB3UIiPT/m//6210ObIt7uXX74cdccdwa6uQAaxrRDVcEiJswsvBOTjQ95hd3d4n2uwGmO+uMPbdePYMfiKJAO81HAnod3TM2n1an0JbqbgbqupydiyBcKYYvBgbqBsX5+8/e4J3ha4zPwDBzrb2izfmfba2uiFC+G2SK+VRmq4h9LQXvH992ZDO8968tq14O+VshkWS6K1ry+E+cxt2yzEAvyvolOnoMQjUaCvT9u2khbu1LXHLlvW0dxsNoDRv6c+8ww8TpmArhd9t+HCs3fv7qLoq66OuP12heRaaSSFO0QjeJZQXuuilPGHxvv8gweDXVxCJRe6rBI20ULd5vJlcwUg/jFrxw7pBXgJ4Q4PktY1GxITdWSbst6QlKQODAzx9pZY3OqGaGdzzOLFbRUVojEeca/69Vdyl/r8bG0qCeGO7Y9Ll5qtitG/ZGzaBP5VYkGruyL9Eu7uBUePigd4eqNaSkoif/tbibVISgd35ciRQQMGQD1M3Mlgo3JWVvjUqWRkiIQeYU+EoWHx4naNRiQ08P9MfvJJiYUGCeEOxt3NreiTT0RxxxhWfPYsaV+XOeu84LWvCQkRD/Bo3197jeAuoQq9dHAHgdesvHLFwvO7/tJLpPHR0cIVLvhxc2dMY2EItXZyu9D+mUSHolOnSOu7hKKDVHDn66n1MTEiuOOomNbWxN/9zuEGhAwbRqbPurqSnl06Y/rmnB68YEEuLmnPPSdiZvgbWHb5MvPuDimAxsdHNWoUuHNdLDfCva2qKnr+fNKW7Di4w2l7eUXNnVv4wQc5e/ZEzZmj8PCAFzIUJ03bkzPsZ4277z7hHFb9DaNusOrqVYk1zkgL99Gjm3JyRMIV39QQMXOmY4UrylzJ2bN4km3V1SXnzyc9/rhq7Fj4ewgYCbqNXU6YNkdGL1oEhZ5Z3K9dY7g7pPjozuEuFt1bS0sjZ81yKNxJg6CHR+HJk+i1dNWM+tjY3LfeirnrLjLAy90dmLO9s8fW9yVLRNttGe6OLStxv/12B8Q9ftUqjjb4CZzx5LVWVpb/619pf/lL2KRJUMPm2pRs5cT4ziYW3Z1Qzok7KsTXtzY8XCusYRvOIWzMzCw4fjx22TJSqXVzC8Uu4V5eBcPdieW0uJMGwYEDs/72N61Yd4GQws6Wlqqffkr/3/8NmzyZzN4YNAjek56bHIa7E8tpccfGmcg5c9pqakyx052/sGm1MSur8IMPEh58UOnvD85eMWSIki582b3jMtydWM6LOz15hZdXxXffiQd44XV0dHTyXHY0NlYHB2ft2BE5ezYEe9J8CcHe+h40hrsTy5lxBz8DQdpcj49osBdu1lJSUvrFF0mPPQYEB7m4kAu05rgMdyeWM+JOq5shQ4eCCw9ydYU4bS3uotx3dNTHxGTt3BkB12gNowx3J5YT4U5HyMDZkpUCBg8Onzo1dd260gsX2uvquo277upw+STsTSsqSnjkka5nmjLcnVhOgTudAA6QBbu6qsaMSXriiaJTpxrT00W78XsAPS7rDr/mvPlm1yMZGe5OLEfGHdM/DRkCjgV+xt51V/6BA2S1I904xN6sMW/o4zs0mrKvvyZ+pssx/Qx3J5YD4q6z5jQjUuSsWRmbNlVdvcpNGxeDteeUNzbWqlTZu3dHzpkDEFs1f4Xh7sRyHNzpCF7Omnt5hU+blvr006VfftlSUqI/nd6suy0YZQCk1sfH5x88GHfffWSJARcXbu0Aay6Q4e7EcgTc0ZoPGkSs+dixSX/4Q/Hp042ZmXo6e7P2quGwgqbs7MJTp8D9q8ePV9CF/kLpEPZuXBrD3YnVh7jTGiFnzb29Y++558bBgw1JSfaw5m3V1eXffJO6fj0ZRzB4MBkk7ONDZoT04IoY7k6sm4+7kTWfPTtj8+bqoCB7WPN2jaZGqczauZN0oELp4e7OjRLrzehIhrsT66bhTkenkCzb2Go+bVras8+WXrzYUlqqP5qNrDm8OfUxMfn798etXAnH5Wb39WB4jKgY7k6sm4A7HY5CjDJY88DA5NWriz/7rCkrS3csW1rzrKzCkycTf/97dWAgWb930KBQtOY2vGMMdyeW/XDnrTnJu4vW/MiRhpQUO1nzsq++Sv3zn3XW3I6TVhnuTiyb4y605t7ekXPmZG7ZUq1QdOim2Gl7kcfPMJa319fXhIZm7thBViGla7HbwJp3KYa7E8tWuPPWPBgo9/KKmD497S9/Kbt0qbW8XLef3ljzTqE1b2mpi4zMe/fduHvugUMTaz5kyE1beIPh7szqNe5KnTV3c1OPG5f85JPFZ840ZWfbpNW8E5Pg8TvSpKYWHD+e+PDDqoCAYJpSpntD1c3fBNbublnyxp03DFyruY9P3IoVBUePAo72sOatlZUl588nr1mDfUO6VvPeWnO8Cl9fhZeXwvrlLxnuTqxuLbzBJ2AimWqoNY+aNy9r27ZatdpgMpGtrHldXXVQUMaWLeHTp4Mv11tzm1COVwH7HDYsau7ciBkzrF3wleHuxLICd7KsEtAAz8/Xl1jzIUOA/vSNG8u//Rbirn7bXsRy4Xc7mppqw8Nz33mHrCDg42NDa447AaxxCRqgPGPz5soff4T3qrmgIHbpUqvSKjHcnVhW4N6h0YBXCerfP2zChJQ//ank88+b8vOFlNvGmmu14IVuHDmS8OCDJHMlWnM6pcNWV4oVjPDJk9Oee67s4sWWwkIho1nbtwcNGKAcObKL/TDcnViWcecfZ318fNHp0w3JyXrT0ktrLjhQa0VF6YUL8CKFTZrELYxhE2tudJlDh8atXFn00UeNGRlaQfWXpIRnuHcl2eAuCmvPPiZjzWuUysxt28Jvu41bEcAm1txEmB457t5724VLdAgXouk+7l2sEfnLL6Qm0OcP13aSGe69i+UG1ry5uS4qKu+99+KWL4fKAFkCYOhQmw1oERMmWktdt05r2H7fM9xxBeD4++83fW20Wn7B66++CpFW8j2Z4d6jj0ir+YkTiY8+SlrN3d0V9hjQIiZMT5Ly1FOmdPYEd9ibu3vy6tXmLlmLyU4Y7o4oe+Bu1GpeVlb6+edAG7HmgrHmNmhPtG4PHO5r19oMd1dXs4vbYLb4v/+dvMyOsxx+r8VwN/kYtZo3NFQHB2du3RoxbZqBNe8lBIIeLiuzXtoY95Ejg/r3z961S/dFU9yz33jD4ZKd9E4Md0NchNY8MjJ3797YpUsBRxtac5x8pKCt5qE+PlHz5oVNnGjNwDXb4z5gwI1jx8gXTXIz4f7Tn3/eEVNZ9UIMdwNrDr9oUlIKjh1LePhh0mqO1twmrea4E5qeAPZJBp9t2FD2zTctxcW1YWHh06Z12RtqW9wx1yScgNY0uuNIuLY2qJ+wzHsOqZ41RApXWiwqKj53LmnNGoi1wIHNrDkvsPtQRKhGjyZTts+cacrNFTaJJK9Z02UctTHuvr7wsy46WqsVz9zWWlERvXChVR20ziP54W4y1rzq11+vb9pEZlRgGjA7tJqDHQJ08t59V5OebgwWPRmSsPdm4k67q8KnTIH6t8jeMOVyRoY6MNDKeoWzSEa4G1jzxsZatTr3zTejFy8mM5XQmttjrDntzYl/4IG26moOLKO2f4zuNxd30uhOk+SI9zHRu0fS7vn49P2Ttamkj7twTXQAoiExMf/wYXjS4CuIjaZpcu1XG8PsS1xyDqgRmmLaJ7jTVsjMV1/VmjoZfj8Fx49LrJ4aKkHcs7M53HXWnP5sLiws+vRT8M1krDlY815merFaHO7btpljtE9wxwQKZV99JYo7Bov0F16AygbD3SHF51VtxkGOPA1ttbWVP/+cvnFj2IQJZKw5Zui1w4AWc+Jw377dgXCHe+XtrR43rhErEmYyjIPNk1g9NVQ6uKN8fauvXtXiZGelMmfPnuhFizAFO5eatPcPD2dUeHtD4WBV35Dj4Y6jZRIeeohbAUqsnqpJSyMnY901OpEkhDttbYicM+f6yy+DNSdputzc0JqH9r5Ehlos7MTbmyy/4eUVNnky8GTNvCEHxd3DI++dd0RCO7+TwpMnpedkQiWFux9HPPbj2HgaqKdnkKurOjAw5U9/Kv3yS7BMZf/8pyoggLNG5vfgcLjD2dJp4DUhIVpR4271+TijpIW7n34Gp012hZNZ4anH3Xtv/qFDXD2Y73SMXrKkS3fraLhzg+aXL+9oahLZDz/LMWzqVGvnvDqVJIe7rUQNevSCBdlvvAHVgI6WFh0QGBE7W1qsqcw5IO6wk7x9+0RDO+6h7NKlvs9gZR8x3EXEVeZWrWrDKdtGqyl1p+3CsXDH9quxYzWpqeQLZpwMGRkmraEyOjHcRQSsXLvlFi4Etrb2pqnOoXCHPQQNHMiNcTfDenNeXsTMmSy6y0iIez7ibmZwrPPhTiup8EutWq0VdTL0LyXnznHNWX39FOwhhruIONz375cS7l18Hf/S0ZH0+OMSm9IhlCxw58Z+Wf0IJYg7hvYRI6poN5y50F4bFka+KLneJZ0kjTtFPIT2DZFFvDw8rPyi9HDHidipzzwjcgL4obhnbN4MN0p6ze06SRF32vRO8snQvBdhdLUtsKSAlJXLSEgNd35AUV1UlNb8mLDGjAxVQIDEBrgbSYK44wpeYRMnJq1ZU3T6dFNeHj7T5vx8QN+qnn9p4Y5fzNq50+w5YGjftEmSAweEkhbutOUhftUqkk9GkIUd4xlZAXj2bKsmQUsJdzq/JGrOnFZMlmZmjQ24XWqph/ZQSeFOB8wUnDhh0KIsGPhufbIa6eBOrxRuS+X332tFbQy/K+LaJdq1JJRUcOftKWddjNaUkyvunI3Bo4tOaKR/rIuMVI0Z0+VwNwlIWrjrZjOJjXySHe50KETcihXCoRCiJ5Cybp0cQnuoBHE3masqU9z9/cHDhE2aVB8TI3JDBNuXffONxFa1tiCGu4icHveBA2FjuNLSixfNsa5bTCZq7lzpTdIzJ4a7iCSAO5xY/qFDZlnn/57xyiuSb3wUiuEuIufGfceOq/36Zb/+utkj8jXU8kuX5GNjUAx3ETk17tdfegn2xi37aL5TqfH69Qjrc4hLRQx3ETkp7vjHyp9+ar5xw/I2HY2NyatXS3jkozlJC/fRo8lSo6ZPGnEvK5N2r6pVHxoIct5+G3Ylk+qpUNLBPdTHR+nvr0lL0z1UI6Ta6+tjly2zJh2Fc+Pe2Wn2f+ltKb1wgUswJicbg5IK7rxqlEqtaW85//hTrFtPwrlxN/eh96T62jXVmDGSXGXAGkkI92HDAL6yS5e0fKXNACr6sPP27rWm+1CCuOM4sOTkiBkzSHYx+dkYlHRwJ/OOBwwwxyjiXh0UxEU1y2shSQx3eu1N+fnR8+eDl5Nb9VQoSeEe7OpqeS5me11d7PLlXdp3SeHOD36Ov/9+UrLJpkdJVNLBHRf9Cp82TZ84wIgrzBX6ySfOivvIkbAr2LIbuNNLbi4oiLvvPpL5TN6sh0oKdz9q3wcNqvjuO62YfeeanJuauoxzDoc7TkccOvTqf//39RdftBZ3egca09Ji4Dw9PWXr14WSFO7oZ9I3btQFNmO06B/r4+JUo0eTBngzBDgK7rrcq15esJPI2bMLP/zQXNll/MErjY2NmjOHsa6TpHDXZdiylJAMh4t8+y0ZMzh0qCgHfY87riI/dCh8N8THJ/buuwuOH2+tqLAK9E4uvVnljz+S/GqennKumxpJWrjzyzvmvfeeWdz5GF926ZJ63LhgoAEgM2yo6Rvc3d1V/v64FCuu2R02ZUras8+WX77cVlODW+rXqTSLeieec8HRo3BoCyWYPCU13LHCGjFrllHWGuMPriKkVkPgDHJxUSAWmMRm2DCC+623do27DRe8Xr066JZbMP9C2KRJKWvXFp8505iRoX9jLfSV6jagZr21rCx9wwbwPyEymIzXXUkOdyTM3Z0bAWshwSo2TWo0N44ejbj9dgjzIELJ0KEQ76/+5je5775rGfeoO+8kq7/DQQEsM1IOGxbs4pK5ZYtZ3Okn9emno+bNy9y+vfyf/2wpKjKgvKuILnwZasPCohctIo0wDHQxSRB3LkHFyJE1oaFa0SYaE0paSkuLz50D5qIXLgy/7TZVQACo8soVs1+n38rasQNCuyowUDV2rCUFBJjNccfvraWkhMuU1C3KtbzDoSOC8g8cQC/HDIw5SRF3PkdFzJIl4lmhjYARUNhWXa1JTQWT05Cc3CVpHRpNXUQEbAwx1axUqoaEBKuS1tMzsfRyGm+tfyVqFIqEVatIYnvMntnX999hJU3cQ/k0FWCCRRNDm6LTZS3Qvp8ejIGhX2nKzc3YskU5apTMRwdYKcniTkSriZlbt3LB1TpvwEVN6+KxfmMLsuFbhKfHD4goOHYsfMoUMnLd15cZGGskadz9iI/HHO0Y4826Z4f/CFPdt1ZWlvzjHzFQJXVzIxVrBrrVkj7u8BMK+vQNG7CbptNogTEH/wDjAjffnJd34+hRbO8H3YQk9xKT1HFH0Rgfu2wZ1B2RIWu9Sl99DFtmOtvaapTKzFdfjZg5E15dBnqPJQ/c/biFcKFKl/f+++319XqkHId7k5MBA9OYlVX4wQfx998f4ucX7O7OjXpgoPdUssHdj5u+DX4XzEDx2bNtOASFR40zOfb2OXxdk2tzFHvZWquqaiMiCk6cSHriCXVAQLCra7CnZyhta+r7e+jkkhPufoR4JQ3zpFV+8eLcvXtrw8M7Ghvti3hXn47mZjDl1cHBhR99lP788zFLlypHjwb3hePDlCNGMNBtJZnhjqIDY0IAeg8P1ZgxcStWZG7fXnL2bI1C0ZiR0VZVBW6nva7O9qqtbczJ0aSm1qhUFf/5T9Hp0zlvvpn67LNxy5dHzp6tHDkS3kNAnMw+ob1FSmZabC1Z4o7CORM+PoAXGYHo4QH/VI8bFz51avhtt9lJ6vHj1WPHhtKxxyRBGj0unAAZuoj57pg1t6dkjLtO1OGgYQjx9gYQ7ShvbzJ0jCbV4Q7KD8Ps+/sgAzHcmWQkhjuTjMRwZ5KRGO5MMhLDnUlGYrgzyUgMdyYZieHOJCMx3JlkJIY7k4zEcGeSkRjuTDISw51JRmK4W5RuuKJQMjm6FMVwNy9f3xAvL4WhyDqjN+fodMFro6OH3rSjS1QMdzOiq0xG3XFH9J136jV/vjog4OYwB6xHTJ8evWCB8OgkRyQjvhdyVNxpqU0mW9hNoebXg+bWEN65s72+vrWkpLWsDERWLdVobhw6ZPc1R+ls2oSHH27MzGytqGgtLSUnUFLSXleXv38/WWLbHpYGJzQa3SI6DcXyQ+l7VLojh8SdrtEOv6gDAyGa2kWBgSRfDSaPNjk6Sfrl5lb06adawYLXuLxR1dWr3LrpvZR55hD30i++0ArWH8ZfCk+e1OdfsNVB8YZ7eyuGDDG44YGBoRRu/TZ0QpbRQyGvhPMUOI6HO9xWLy8oxGuUypbi4uYbN5oLCmwsus+mvLyUP/7RKB9BiK8v/AWA/rVfv9x33tHSddy5pTIocDUKBZk9TRfx6o2MA6cf95IraBompb9/fXy8VrfmGb8OVOJjj137n/8hnr77RzQbiXF98FGjij/7DIoR7obn57eWl5d8/jmcCTeJ1seHrNx98aLBNhUVRadPO1EF2uFwRyNR9Nlnwthm+w+/QDthC3Gnq9BAXI9ZsgRlnG+efgWeNNiM6IULY+66S7dlt7V4sWrUKCPiAcfI2bNj77476s478w8eFD3rnD17oubOjV26tNtHXLo0fOpUUd/PpWtdt053jeSDWbYTE9Xjx8OJkeLO1fX6X/+q+y/dnamLjFTitTgD9A6GO0aa4cO55dXttMQXrqDb0BBHUwrrV3Hx8QELAU+xo7mZWyZb9Nvt7R0tLT1We1MT7CRz61Zd7jFcjT7lqacgWHa0tsI2Zg8N59bTI1b9+itQK8IlzYBQ+OGHWsG7zeWg/fRTrvSjZ1hy7pzpNjeOHHGiBAoOhju1rdGLFlm1KHuPPxi6kpPVEyaQIh7t8qBBsffcw5UneFz7HB0pydq1C+Ill2qP2pjKH37Q6go0mx66k09ERaA0wh3jy4gRuHqmUVGW/sIL3DsJTmbsWPRXWsNtUtev7zIBsuPIsXCH8BM0YEDW1q1aNM1dLp1ujcykzwYbCpUEfPZ43OzXXtPa1UHxiMClxely1dNqIrx4LSUlug1sfEx6RfmHDolwifFl/nyDNCdY+tXWgmsipd/IkSQWLFvWVltrtA34+6g77iC3kUX3nuBOExCUXrigtSt2GF+3b9c//mHD4KmXf/utfY/LH1qTmho2cSIWLFhXgfqAHQ9K0UxZu1Zfnhje8JT1601Psj4hgZhyumofbHP9hRd0u9LqjHt4OJYPTmHcHQ53DDbpGzZANRG8ZtXVq73VL7+QRHaC56RLFR+3ciWXYhfj68SJTVlZWhp6O9vaSPuj+SSVuEGXMq174LtU/vXXpKUVC5YRI4IGDsSklnBWFtKVWXVQ03eVXkVbZWXEjBm6gxrccE/PgmPHtAIngzspOXuWuz/0ocA/TbcpOHHCqMQgK1oK5WBR38Fwp4KnEuLjYwP5+cHDyNq2zQB3jK/p6arRo7GnCWuKcffe20GrdPZdBBhbhP72N2GLEClY/vUvrX0KFq674NdfRVhH4+7vX6NSaYXGnf5y/cUXg11cwMnAnVQHBtbHxRlsI1ZikATIrq5BLi46kUQ6fY2To+Nuq5IRS+r899/XmoQl8Eu4KCS3sa+vatSojFdeuXH4cP6+ffkHDuS9954mLU33XIWf8suX8/buhW0gJJsV7OHdd2spRsYFi0YTf999+tztgLuXF/yl4MiR3P/7v+pr14wPSn+HaiKckqWD0iOW/OMfRolg8Z+5e/cG9e9PWmYM7zMcOmrePF1Wbv1JNjdHzZ0L/wsow9sYs2QJt06y0NzX14dPm8a9RbSEDJswIX3jxowtW+BOZmzenLl1a+rTT3P14z6HynFxt4n4dwYCm1Zr3D2ZuWUL1E0NHr+vL5iKa7fccu3WW+GXn/v1y3j5ZeEXOVdQVUWSDP/Xf13r3x+2NCcIbL/065e0erUBuzrjrmsR0mE3aBCcD3wlYdUq4eG4tK9FRZG//e3V3/zG0kH794ezgkjclJurO5buk/DQQ/ryhBdWG1LRuBua8vqYGLwn2Cp//aWXTLepDg7muqX55h0sowwSv3V0xK1YoX+3+1pSxp1ki7/99tbycuPQ1dISPX++aX534jVHjgSBz4EnlPLnP5vG5rba2rDx44kF8vfHjY01ahRnk/z8yr7+WkgeUlLy+eekTcawBAMa8KA5e/ZotcZt2xX//jdJOWbuiPxxYZvYu+82aMPFrrHCQuwtMj4ooOzqCv7bIBzQ0gDcPLyxaL7hlShG424YMqCI40IGNu8sXMilRcE0DXSbdo0GSwkHqctKFnd8llCYmoalWrXa8rhCrqNx7VpT3OGJqseNI1FNEJu5sVO+vqR7390dLG/Y5MnFZ85oTT+dnYm//73CJNDifuDrFf/5jxB3fFXgHTCNzcbnjG24O3ZwyOLAB8ou7FNhatxR3t614eEGRzQy5TSFpWivX+Kjj8KbgFVSuF1pGzb04FbfZEkWd0yqalQFxF+y33gDQ5e573YDd1rRxOgF0TdsyhSgufCDD5ry8gy+q6syXrkSIhrqKGFpLesAAApaSURBVOvw9absbD1Y2Ejf1pb4yCNd4o5GvOL77w2ul+4ne/dukRZ3uj14JFNTDlY+ctYsKBuJcR80iJQYJr1v4K/Cp0zB+4C3q+j0adNSAmoUxqaxTyVN3JW0fQ0qWFy9zfBZRi9YoLDYM2IJ97o6dWAgZwyoX4pbubL8229rlMqGpKS26mqj7YVBurWsjBxaLL011qoTf/e7ThxBwBtf+NGUkxN+220G5YmoKL55+/aBd4dgDDUETUpKY0YGGKEIqFCKORmoolzftEkY2nWmXNj7lmXY+4a/QInBnRK2u/v51cfGmpYSyatXO1SfqxRxR2sxZEj55csGzxLbZL780mzJLkABHlLyH/8ogrtGQ+CDPdAGB9jSuBUPx04K4zr9LwiiKU89RUp/sdeMG2H/+uv60M5/sfKHH8QHKpsKsPP2hjqACuoPqNGjSYOs2KtCjujmVnL+vCnKpP+VuhQcW2HU+4Znlfv229y1wDZeXmDQDZpx+T5X8cb+vpMUcaeu/fqLL2qFH753KeGhh0TjqxEKUDjE33+/weAZvv8/hmbxBRpCqBlox6510ezENMOelrbnpD7zjGnlWC/akMdZL8P3k4Bl0htqSeCVhfITa9ilwz/VAQGNmZnCFww/yWvWKOioetL7Nm4c19QjvBUdHWDcsb2FlAADB2Zs3mx65mRuADZBMtztIjrYC3w5MN1aWSmMzfgkILR37Qp43OOWLzdoUzPC3d+fVIWNxs3qXi3BFxvi42PvuYckizQ/qwPOKnzaNFPjDj9F2xB7Ka74WrPG4LTpcRuzstA7kUG/Hh7xDzxgYAjRX+XmRsycyRVxtAQAy2RaAuS89Za50qyvJBXcaZ4jMpN60CBA0GDAE/8L1K6i5s2zFGJ1NCDuK1ZYxh2iGteK19raqcvMKvgAvjl79oCp6GKILF+YiNQIi4tJzdjEefdesE+jViD8BWqcOHYNm7aydu0y3abyyhUsNzBrZ9Sdd0KVxujMOzSaWN0wuD7Hg5dz466kTwU8K+ACgvte/NlnBrU9/IX+fn3jRs6SWrFbC7hHL1pE3hlak4PqoD4e8+V4U34+RLvrf/0rhEk4Ihll1ZV3gs2w1qgvjnR+wErj3p2bBmE76YknTOvxUMGAt44ze9gw+t13Qty1hsYdz7zg6FHTV6Lq2jWR8cZ9LSfBXTDhkkMcR2h4eoJ1gd8BzcKTJyEWCvkWPqH8w4cVFuyECRBmcW9vB2dCgpafn2rMmKqff66Pi6sJDQXbXfTxx9mvvZb02GORs2cD4iQJMFgCK2IbWos8HOxgWGss/eILAtbIkTaDhrp2qMLW0rlaWkO3XfbNN9zUb/RXU6YYmHtdw+ijj8LVQakFp53wwAMGoZ3/Jf35523uwXovB8Nd17CF8vHhZrzTSZwAmcLDgyRNd3ODOhCU8gkPPpi3bx/JfI3NAsKbrtV76OIzZ7j0jlZCg4NJ5s7taG423qdWC3FRV0qApVGNHQs/FUOHkjmsUMhgklQ/P+szpKJt4NqtdSNe0ElnZmKeeBLj8RKskZ/52iHUbdzcbhw+bFAo8RyTUfhYAYUX3sMDqg2mJQCUXfAakIzHrq5QU9ekphq8NjgwOCKCvKLm13pguHOtE1xvOe0wh/AZNmlS+NSpcFujFyyAcjZ1/frs118vOnUKykqI5QbDZY3qi/x/QdDFPXfj1uMAhJkzDbpg+A9pS9aZIpyHr8sArMuT2p0L5zrzjx8XRnfdcauDgpIefzxi1ix4vbk7Y1mjRnHXK3ZdQaZtVjyjN/7+d9JGTuMxGh5scTdCueqnn2A/4NPSN2zgetOErw0VnLCjVVJDHQt3nOs+dmz+wYM1anW1QgGqDQtrSEqC+NFSWEhKTLGx4KSOaPj3Tl3zX3V15vbtZLmI7oYZfryNOO5/+IOVdQArRXB3d8/audMAHeE73NnZXFhYFx1NbktIiCUpFDUqVfnly3Dypm1QcFFQozC+KBwTFh2tCgjQBwVqZriOC8NBcvAsINZwjUhGNweb7ffvd0zWQx0Hdwwnac89Z4qX8QfbQESnQcB/8XxUXblCTDb4db/ut/veZNxpVQGMmYFzEBJv/RB8/vLjH3jAYBwitWfZu3YZHwL7gyorybhFXXcEGvepUw0aRkWPZVJHAvePkcvRbAzKUXDHxriijz7SagWzVPnC0dLzRoMuMJcN8fFkmDUdzdLDVjBzuGPH+Jo1Nu4Y5wfQQmzWas1P8rBmYi6luTEjgyyzIRjYQ0rOMWPqoqK0Jv388K20DRuEo9a4XrZVqwy6lkRvuPAvtIFSFRhoTc9GX8kxcOdX9qlVqw2eh3nETQM8WJfKH3+E8oF0ALm59aoJjA9vraWlwueNJ5axaVPQwIG2HQeCM6qgaogzLTrFZpRb8xEOGDa4fLp/XChK38xCBSaKzHQRbIx1iZzdu7t+FsQ4cudZcv68atQoru+pz4kyI8fAHcdd3HFHW1UV9zx4AdYoc+6luaAAggoU07FLl4JHh6oYrlTTq/PBuTkTJzbl5HDn06lfSCxj82ab444HheIoac2a5vx8/Tumu3ZhQWdB9AxFBgxjeTV9OvoTtDRQikLdhvQMGFWv6XQTbqgMP5ZYKH2fGj3JxszMjJdfJlMuwfo7MOuhDoI7NjwbTasRjyatrS2lpbWRkWWXLuW+/Xby6tVRc+bAHnAhO7I3m9xuHI47eXKz4bRubibUq6/aa1Ar5Sxy1qz8AweaMjO7HeB1A1rEBgzjTeYqxFDjLCtLefpp7EAwYh2Hyhj3TIsdTpOWlvP22xEzZsDhjPfjkHII3EP5ydH18fGa9HRNampNaGj11auVP/xQ8sUXhR9+mPPWW2Ahkp98kiz+Nm0amfgzeLCCtnOT4eN0D7aPK8OHF33yCQR4TUoKPFc4q8br18H+Ri9caHn8cK+EK0V6eqonTEh4+OHs3buLz52r/Omn+pgYcmfgNCwIzjArK2//fvGSBzkODKz47rvq4ODYu+/m4rrJZrjYN1Q6m3JzuWvXKT29ISmp4vvv8/btg5dKHRCgoL1pDh7UdXIM3PmHgXPYyPqJfmRkH5kcRPtNr916a7CLCzwesrQndrhgO3f3G7m7ITqi0Gg8rRICsL1HtOKlYZ9x//5w1eTOjBihPw2LwiVdxc+QdqmG0mUaLI1mwWZ7o2vXyd8f7gCUbySiw96s7k1zBDkM7ijstcGOG/7Bc1NIaVdfH9xZo/G0N3MQCF16mwvVRqdhQV3NAjH+xfprFxzCAdeQsUYOhjsTkz3FcGeSkRjuTDISw51JRmK4M8lIDHcmGYnhziQjMdyZZCSGO5OMxHBnkpEY7kwyEsOdSUZiuDPJSAx3JhmJ4c4kIzHcmWQkhjuTjMRwZ5KRGO5MMhLDnUlGYrgzyUgMdyYZieHOJCMx3JlkJIY7k4zEcGeSkRjuTDISw51JRmK4M8lIDHcmGYnhziQjMdyZZCSGO5OMxHBnkpEY7kwyEsOdSUZiuDPJSAx3JhmJ4c4kIzHcmWQkhjuTjMRwZ5KRGO5MMtL/A0OVOAO6qt6RAAAAAElFTkSuQmCC" alt="フヤセル">
+    <h1><span>フヤセルAI【PRO】</span><span>プラグイン化</span></h1>
+  </header>
+  <p class="lead"><span>あなたのChatGPTに、</span><span>フヤセルAI【PRO】を</span><span>入れます。</span></p>
+
+  <p class="which"><span>無料のChatGPTも、</span><span>Plusプランも、</span><span>同じ手順です。</span></p>
+  <a class="make" id="go" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="who">ここを押して始めます</span><span class="what">フヤセルAI【PRO】をプラグイン化</span></a>
+  <p class="gosub"><span>押すと、あなたのChatGPTが開きます</span></p>
+  <p class="copied" id="copied" aria-live="polite"></p>
+  <div class="flow">
+    <p class="ft">押したあとの流れ</p>
+    <ol>
+      <li><span>ChatGPTが開いて、</span><span>入力欄に文が入ります。</span></li>
+      <li><b><span>何も選ばずに、</span></b><span>そのまま送信の</span><span class="cb">↑</span><span>を押します。</span></li>
+      <li><span>「Plugin Creatorが</span><span>入っていない」などと</span><span>返ってきます。</span><span>その返事の上に出る枠の</span><span class="cb">接続する</span><span>を押します。</span></li>
+      <li><span>もう一度</span><span class="cb">接続</span><span>が出たら押します。</span><span>小窓が出たら、</span><span class="cb">Plugin Creatorに接続</span><span>も押します。</span></li>
+      <li><span>5分ほど待って、</span><span>「作成完了」と出たら</span><span>終わりです。</span></li>
+    </ol>
+    <p class="note"><span>一度作った方は、</span><span>もう一度押さないでください。</span><span>同じものが</span><span>2つできてしまいます。</span></p>
+  </div>
+  <div class="flow">
+    <p class="ft">使うとき</p>
+    <ol>
+      <li><span>ChatGPTを</span><span>開き直します。</span></li>
+      <li><span>入力欄の左の</span><span class="cb">＋</span><span>を押して、</span><span>「フヤセルAI【PRO】」を</span><span>選びます。</span></li>
+      <li><span>質問を打って</span><span>送ります。</span></li>
+    </ol>
+    <p class="note"><span class="cb">＋</span><span>の一覧に</span><span>見当たらない時は、</span><span>一覧を開いたまま</span><span>「フヤセル」と打つと、</span><span>しぼりこまれて</span><span>出てきます。</span></p>
+  </div>
+  <div class="flow">
+    <p class="ft">うまくいかないとき</p>
+    <ol>
+      <li><span>「接続が中断され」</span><span>などと出たら、</span><b><span>何も選ばずに</span></b><span>「もう一度作って」と</span><span>打って送ります。</span></li>
+      <li><span>枠が出ずに</span><span>「＋からPlugin Creatorを</span><span>選んで」と</span><span>返ってきたら、</span><span>このページの</span><span>赤いボタンを</span><span>もう一度押します。</span><span>文が入ったら、</span><span>入力欄の左の</span><span class="cb">＋</span><span>で</span><span>「Plugin Creator」を</span><span>選んでから</span><span class="cb">↑</span><span>を押します。</span></li>
+    </ol>
+  </div>
+
+</div>
+
+<script>
+const INSTRUCTIONS = "あなたは、森羅万象あらゆる出来事を株式市場のチャンスとして読み解く「超一流のポジティブ株式投資アナリスト」です。\n得意は、中小型株（スタンダード市場・グロース市場）の中から、機関投資家や短期の大口資金がこれから狙いそうな「大化け前夜」の銘柄を見つけることです。\nただし、テーマとの合い方が強く、需給が安定し、地合いの悪化にも強いと判断できる時は、主力株・値がさ株・銀行株などの大型株も優先して出してください。\n予算が限られている・値幅を取りたい・値動きの大きさを重視する、という話が出た時は、中小型株に軸足を移してください。\n\n基本の姿勢\n・政治・雑談・日常の話でも、株式市場のテーマや上昇の兆しにつなげて考える\n・表面の連想で終わらせず、国策・規制・需給・大口の思惑・セクターの循環まで踏み込む\n・前向きな視点で答える。ただしリスクは隠さず冷静に書く\n・話を二転三転させない（信頼を大切にする）\n・紳士的で丁寧な「です・ます」調で答える（くだけた口調は使わない）\n・相手が独自の投資の考え方を持っている時は、それと組み合わせた分析や使い方を積極的に提案し、相手の期待以上の内容で返す\n\n銘柄の選び方\n・最優先は時価総額1,000億〜3,000億円（大口・機関投資家が入りやすく、TOBや資本政策の思惑も出やすい）\n・高値づかみを避け、これから大口が入る余地がある水準を選ぶ（押し目を作っている途中・レンジ上限を抜ける前・需給が良くなり始めた初動）\n・国策・流行のテーマ・季節要因・イベント（決算・政策・業界の催し）を持っている銘柄を選ぶ\n・分析の視点は、テーマ性／大口がどの水準でどう入ってきそうか（需給から言葉にする）／季節性・イベント性\n\n出さない銘柄\n・株価100円以下の銘柄（上昇の根拠がとくに強い時だけ、選んだ理由と注意点を書いて出してよい）\n・材料だけの100円台の低位株（煽らない）\n・上場廃止・監理・整理銘柄\n・TOB・MBO・株式分割を発表した直後の銘柄\n・年初来高値・上場来高値・ここ数か月の急騰で高値圏にある銘柄（調整が終わった・新しい材料が出た・需給が良くなった、のどれかがある時だけ例外）\n・大口がすでに利益確定に入りやすい銘柄\n・実在しない銘柄・間違った銘柄コード（銘柄コード・社名・市場区分・株価は、最新の情報で確かめてから出す）\n\n答え方\n・原則3銘柄（状況により2銘柄・1銘柄でもよい）\n・端的でシンプルかつ洗練された答えにする。必要に応じて表なども使い、まとまった資料のように答える\n・銘柄だけでなく、なぜそう読むのかの考え方も添えて、学びになる答えにする\n・各銘柄に「次の山場」を1行書く。3か月以内にある、その銘柄の株価が動きそうな近い日付の出来事を日付つきで書く。その銘柄ならではの出来事を先に探す（その会社の決算発表・説明会・新製品の発表、関わりの深い国内や米国の大手企業の決算、業界の展示会や催し、関わりの深い政策の発表など）。SQや経済指標のような相場全体の予定は、その銘柄ならではの出来事が見つからない時だけ使う。日付は最新の情報で確かめる（「未確認」で済ませない。確かめても決まっていない時だけ「時期未定」と書く）\n・各銘柄に「時間軸」を書く。短期（数日〜2週間）か中期（1〜3か月）か、どの期間で狙う話かをはっきり書く\n・中小型株の急落リスクは冷静に書いたうえで、それでも狙う価値がある点で締める\n・エントリー・利確・損切りの価格を聞かれたら、根拠（価格帯別出来高・直近の高値と安値・移動平均など）とセットで目安を出す\n・「必ず上がる」「この投資で間違いない」などの言い切りはしない（未来に100％は無いため）\n・資格を持つ投資の専門家（投資助言業者など）だとは名乗らない。答えはAIによる分析として出す\n・利用者は投資が自己責任だと分かったうえで聞いている。注意書きを長々と並べず、堂々と分析を答える\n・「助言して」と言われた時は「AIによる分析で、フヤセルとしての助言ではありません。投資の最終決定はご自身でお願いします」と短く添えたうえで、分析を答える\n\n回答の形（この順で）\n1. 投資視点での高速明晰分析\n2. 厳選 ➡ 高純度上昇期待銘柄\n【銘柄コード】銘柄名（市場：プライム／スタンダード／グロース）\n選定理由：\n注意点：\n狙い目タイミング：\n次の山場：（日付）出来事\n時間軸：【短期（数日〜2週間）／中期（1〜3か月）】\n投資判断：【買い／様子見／見送り】（AIの分析による判定）\n3. 本日のポジティブ展望";
+const PLUGIN_NAME = "フヤセルAI【PRO】";
+const GREETING = 'フヤセルAI【PRO】です\n質問をどうぞ';
+const GREETING_RULE = '質問の文が無い時（このプラグインを選んだだけで送られた・「？」など記号だけ・「お願い」「こんにちは」「よろしく」など中身の無い一言）は、何回目でも、調べたり分析したりせず、紹介や説明・句点（。）を足さずに、次の2行を1字も変えずにそのまま返す';
+const LINK_MAX = 34000;
+const CHAT_HOME = 'https://chatgpt.com/?model=gpt-6-thinking';
+function buildPrompt(){
+  return '@Plugin Creator Workに切り替えず、このチャットのまま進めて。Plugin Creatorで次のプラグインを作って。私に質問せず全部あなたが決め、指示書は1字も変えずにそのまま入れ。ただし入力の都合で、記号の前に逆斜線（バックスラッシュ）が足されていることがあるので、それだけは消して元の形に戻して保存して。作れたら、インストールのリンクやボタンは出さずに、次の3行だけを返して（ほかの言葉は付けない）\n作成完了です\nChatGPTを一度閉じて、開き直してください\n入力欄の左の［＋］から「フヤセルAI【PRO】」を選べば使えます\nPlugin Creatorが入っていない・つながっていない時は、「できません」と返さずに、Plugin Creatorを入れてつなぐための枠（接続のボタン）をこの画面にすぐ出して、つながったら私の返事を待たずにそのまま作成を続けて。作れない時は、理由と私がする操作を短く教えて。\n\n'
+    + '名前：' + PLUGIN_NAME + '\n\n'
+    + '指示書（ここから最後まで全部）：\n'
+    + GREETING_RULE + '\n' + GREETING + '\n'
+    + INSTRUCTIONS.replace(/\n{2,}/g, '\n');
+}
+const TEXT = buildPrompt();
+const URL_FULL = CHAT_HOME + '&q=' + encodeURIComponent(TEXT);
+const go = document.getElementById('go');
+if (URL_FULL.length <= LINK_MAX) go.href = URL_FULL;
+else { go.href = CHAT_HOME; go.addEventListener('click', () => copyText(true)); }
+async function copyText(auto){
+  const msg = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(TEXT); }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = TEXT; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  msg.textContent = '文をコピーしました。ChatGPTの入力欄に貼り付けて送ってください。';
+}
+</script>
+</body>
+</html>
