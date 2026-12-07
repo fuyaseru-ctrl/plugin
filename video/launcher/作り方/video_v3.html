@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>フヤセルAI【ランチャー】でできること v3（説明動画の絵）</title>
+<!-- v3（2026-12-07）＝video_v2.html の写しを、打つ形（原稿_案4・12/7 本人の選び）に作り替えた
+     render(t) で t 秒目の絵を作る（時間で決まる）。時間割＝timeline_v3.json（声 Hanano＝案3 の通し読み＋案4 の新しい場面＋「覚えました」の1番）
+     ★新しい場面＝「最初に1回だけ」（開き直す → 入れた時の返事のいちばん下の「打つだけで開けるようにする」を押す → 入力欄に入った文を送る → 「覚えました」 → 準備おしまい）
+                  「使い方」（「ランチャー」と打って送る → 答えのボタン「フヤセルAIの一覧を開く」→ 押す → 待つ）＝絵はスマホ（案2 の本人の頼み＝操作はスマホで見せる）
+     ★使い方（パソコン）の場面・☆・リンクの絵は無くした（打つ形はスマホもパソコンも同じ）。パソコンの絵は「スマホでもパソコンでも」の一覧だけ
+     ★ボタンの形＝一覧の「使う」と同じ（白い丸い枠・太字＝12/4 の本物の写し 試し\絵\3_ランチャーの一覧_スマホ幅.png）
+     ★字幕は全体の最高位の決まり（CLAUDE.md の🎬）＝字幕の帯の下の端は画面の下から18%以上（bottom:195px）。
+       字幕の帯の上の端は 777 ＝ 絵（スマホ・パソコン・カード・札）は 760 より上に収める
+     ★描かない物＝リンクの番号・入れた時の返事と覚えの文の中身（灰色の行）・一覧の最後の1行・PRO の段 -->
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#e9e6e3}
+*{box-sizing:border-box}
+body{font-family:"BIZ UDPGothic","Yu Gothic",sans-serif;color:#222;-webkit-font-smoothing:antialiased}
+.L{position:absolute;opacity:0;will-change:opacity,transform}
+.h{opacity:0}
+#lab{left:60px;top:30px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:bold}
+#lab .pill{background:#c41818;color:#fff;border-radius:8px;padding:6px 16px;font-size:26px}
+#sub{left:0;right:0;bottom:195px;text-align:center;z-index:20}/* ★字幕の帯の下の端は画面の下から18%以上（CLAUDE.md の🎬） */
+#sub span{display:inline-block;background:#fff;border-radius:16px;padding:12px 44px;font-size:62px;font-weight:bold;line-height:1.35;box-shadow:0 6px 22px rgba(0,0,0,.13);letter-spacing:.02em;white-space:nowrap}
+/* ランチャーの印（ピンクの「フ」＝本物の入力欄の写真の色） */
+.fi{display:inline-block;width:28px;height:28px;border-radius:7px;background:#c8379f;color:#fff;font-size:17px;text-align:center;line-height:28px;font-weight:bold;flex:none}
+/* はじめに */
+#introCard{left:240px;top:120px;width:1440px;height:504px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);text-align:center;padding-top:56px}
+#introCard img{width:120px;height:120px;border-radius:24px}
+#introCard .t1{font-size:78px;font-weight:bold;margin-top:44px;white-space:nowrap}
+#introCard .t2{font-size:54px;margin-top:34px}
+#introCard .bar{width:90px;height:6px;background:#c41818;margin:44px auto 0;border-radius:3px}
+.tag{left:0;top:0;background:#fff;border:2px solid #e2dbd3;border-radius:18px;padding:10px 24px;font-size:34px;font-weight:bold;white-space:nowrap;line-height:1.3;box-shadow:0 8px 22px rgba(0,0,0,.10);transform-origin:50% 50%;z-index:2}
+.bub{background:#fff;border-radius:40px;padding:26px 56px;font-size:64px;font-weight:bold;white-space:nowrap;line-height:1.3;box-shadow:0 16px 44px rgba(0,0,0,.16);z-index:5}
+.bub:after{content:"";position:absolute;bottom:-30px;width:0;height:0;border-style:solid}
+#bq1{left:300px;top:226px;transform-origin:20% 100%}
+#bq1:after{left:96px;border-width:32px 0 0 46px;border-color:#fff transparent transparent transparent}
+#bq2{left:880px;top:452px;transform-origin:80% 100%}
+#bq2:after{right:96px;border-width:32px 46px 0 0;border-color:#fff transparent transparent transparent}
+.bub .q{color:#2c5aa0}
+#lPill{left:0;right:0;top:340px;text-align:center;z-index:6}
+#lPill span{display:inline-flex;align-items:center;gap:24px;background:#0d0d0d;color:#fff;border-radius:70px;padding:18px 60px 18px 22px;font-size:58px;font-weight:bold;white-space:nowrap}
+#lPill .fi{width:78px;height:78px;border-radius:20px;font-size:46px;line-height:78px}
+#listCard{left:530px;top:62px;width:860px;height:694px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);padding:26px 46px;z-index:1}
+#listCard .hd{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:bold;height:76px;white-space:nowrap}
+#listCard .hd .fi{width:52px;height:52px;border-radius:13px;font-size:30px;line-height:52px}
+.lrow{display:flex;align-items:center;justify-content:space-between;height:94px;border-top:1px solid #eee}
+.use{font-size:30px;font-weight:bold;border:2px solid #cfcfcf;border-radius:14px;padding:8px 26px;background:#fff;white-space:nowrap;opacity:0}
+#lMore{font-size:40px;color:#aaa;letter-spacing:.25em;height:62px;border-top:1px solid #eee;padding:8px 0 0 6px}
+#listCard .note{position:absolute;right:28px;bottom:16px;font-size:20px;color:#8a817a}
+/* パソコンの画面の絵（スマホでもパソコンでも＝一覧だけ・下の端 756＝字幕の帯の上の端 777 より上） */
+#br{left:100px;top:96px;width:1110px;height:660px;background:#fff;border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.14);overflow:hidden}
+#br .top{position:relative;height:52px;background:#e8e4e0;display:flex;align-items:flex-end;padding:0 18px 0 22px;gap:10px}
+#br .dot{width:15px;height:15px;border-radius:50%;background:#cfcac5;margin-bottom:17px}
+.tab{height:44px;width:262px;margin-left:12px;border-radius:13px 13px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;font-size:21px;background:#fff;color:#222;font-weight:bold}
+.tab .ti{width:24px;height:24px;border-radius:50%;background:#222;flex:none}
+.tab .tn{flex:1;white-space:nowrap}
+#br .addr{position:relative;height:54px;background:#fff;border-bottom:1px solid #e6e3e0;display:flex;align-items:center;gap:16px;padding:0 18px 0 20px}
+#br .addr svg{display:block;flex:none}
+.url{flex:1;height:38px;border-radius:19px;background:#f1efed;display:flex;align-items:center;padding:0 8px 0 22px;font-size:21px;color:#333;white-space:nowrap}
+.url .ut{flex:1;overflow:hidden}
+#star{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%}
+.prof{width:30px;height:30px;border-radius:50%;background:#d9d3cd;flex:none}
+#br .body{position:absolute;left:0;top:106px;width:1110px;height:554px;overflow:hidden}
+.scr{position:absolute;inset:0;overflow:hidden;background:#fcfcfc}
+.gside{position:absolute;left:0;top:0;bottom:0;width:240px;background:#f7f7f8;border-right:1px solid #e6e6e6;padding:22px 14px}
+.gside .ttl{font-size:27px;font-weight:bold;margin:0 0 18px 10px}
+.gside .it{display:flex;align-items:center;gap:10px;font-size:23px;padding:11px 12px;border-radius:12px;color:#222;white-space:nowrap}
+.gside .it svg{display:block;flex:none}
+.gside .rl{font-size:19px;color:#999;margin:24px 0 6px 12px}
+.gside i{display:block;height:12px;border-radius:6px;background:#e4e4e4;margin:17px 12px}
+.gmain{position:absolute;left:240px;right:0;top:0;bottom:0;overflow:hidden}
+.gpill{position:absolute;left:40px;width:790px;height:92px;border:1px solid #e3e3e3;border-radius:46px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 16px 0 30px;gap:18px}
+.gpill .tx{flex:1;font-size:30px;color:#222;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.gpill .ph{color:#aaa}
+.gpill .pl{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;color:#333;flex:none;margin-left:-14px}
+.gpill .md{font-size:24px;color:#999;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.gpill .md svg{display:block}
+.gpill .mic{display:block;flex:none}
+.send{width:62px;height:62px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.send svg{display:block}
+#gInL{top:448px}
+.chipL{display:inline-flex;align-items:center;gap:10px;color:#222;font-weight:bold;white-space:nowrap}
+.chipL .fi{width:36px;height:36px;border-radius:9px;font-size:21px;line-height:36px}
+.gfoot{position:absolute;left:0;right:0;top:410px;bottom:0;background:linear-gradient(to bottom,rgba(252,252,252,0),#fcfcfc 24px)}
+#imgNote{position:absolute;right:22px;bottom:13px;font-size:19px;color:#6b6460}
+.cv{position:absolute;left:40px;top:0;width:790px;padding-top:24px}
+.ub{display:flex;width:fit-content;margin:0 0 22px auto;background:#ece5fb;border-radius:26px;align-items:center;gap:12px;font-size:28px;padding:12px 26px;white-space:nowrap}
+.ln{white-space:nowrap;display:block}
+#lL1{font-size:26px;line-height:1.5;margin-bottom:10px}
+.lr{display:flex;align-items:center;justify-content:space-between;height:58px;border-bottom:1px solid #ececec;font-size:26px;font-weight:bold;white-space:nowrap}
+.luse{font-size:22px;font-weight:bold;border:1.5px solid #cfcfcf;border-radius:10px;padding:4px 16px;background:#fff}
+#lMoreP{font-size:28px;color:#aaa;letter-spacing:.25em;height:40px;padding:4px 0 0 4px}
+/* 右の説明のカード */
+.co{left:1262px;top:230px;width:590px;background:#fff;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.10);border-left:12px solid #c41818;padding:30px 34px}
+.co .k{font-size:28px;color:#c41818;font-weight:bold;margin-bottom:6px;white-space:nowrap}
+.co .b{font-size:50px;font-weight:bold;line-height:1.4;white-space:nowrap}
+.co .s{font-size:30px;color:#555;margin-top:12px;line-height:1.5;white-space:nowrap}
+/* 準備おしまい */
+#okB{left:1290px;top:236px;width:520px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);text-align:center;padding:40px 0 44px}
+#okB svg{display:block;margin:0 auto}
+#okB .t{font-size:60px;font-weight:bold;margin-top:24px;white-space:nowrap}
+/* スマホの画面（下の端 756＝字幕の帯より上） */
+#ph{left:768px;top:56px;width:384px;height:700px;background:#1b1b1b;border-radius:50px;padding:12px;box-shadow:0 22px 60px rgba(0,0,0,.22)}
+#ph .scrn{position:relative;width:100%;height:100%;background:#fcfcfc;border-radius:39px;overflow:hidden}
+.pla{position:absolute;inset:0;opacity:0}
+.pnotch{position:absolute;left:50%;top:10px;width:90px;height:22px;margin-left:-45px;background:#1b1b1b;border-radius:11px;z-index:5}
+.phd{position:absolute;left:0;right:0;top:42px;text-align:center;font-size:24px;font-weight:bold;z-index:3}
+.pnote{position:absolute;right:18px;top:76px;font-size:14px;color:#6b6460;z-index:3}
+.pmid{position:absolute;left:0;right:0;top:270px;text-align:center;font-size:24px;color:#333}
+.ppill{position:absolute;left:12px;right:12px;bottom:20px;height:62px;border:1px solid #e3e3e3;border-radius:31px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 9px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ppl{width:44px;height:44px;border-radius:50%;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:30px;color:#333;flex:none}
+.ptx{flex:1;font-size:18px;color:#aaa;white-space:nowrap;overflow:hidden}
+.psend{width:42px;height:42px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;flex:none}
+/* 開き直す（スマホの画面にかぶせる） */
+#pRe{position:absolute;inset:0;background:rgba(27,27,27,.88);z-index:4;opacity:0;text-align:center;color:#fff}
+#pRe svg{display:block;margin:232px auto 0}
+#pRe .t{font-size:30px;font-weight:bold;margin-top:18px}
+/* 入れた時の返事（スマホ） */
+#pcvI{position:absolute;left:14px;right:14px;top:104px}
+.pubB{display:block;width:230px;margin:0 0 18px auto;background:#ece5fb;border-radius:18px;padding:10px 16px}
+.pubB i{display:block;height:11px;border-radius:6px;background:#d3c6f1;margin:7px 0}
+#iA1{font-size:19px;font-weight:bold;margin-bottom:4px}
+.pgl2 i{display:block;height:12px;border-radius:6px;background:#e4e4e4;margin:13px 0}
+#pLinkW{margin-top:12px}
+#pLink{display:inline-block;font-size:20px;font-weight:bold;color:#2a62c9;text-decoration:underline;text-underline-offset:4px;padding:4px 8px;margin-left:-8px;border-radius:10px;white-space:nowrap}
+/* 覚えの文を送る（スマホ） */
+#mUb{position:absolute;right:14px;top:110px;width:236px;background:#ece5fb;border-radius:18px;padding:10px 16px}
+#mUb i{display:block;height:11px;border-radius:6px;background:#d3c6f1;margin:7px 0}
+#mAns{position:absolute;left:24px;top:226px;font-size:26px;padding:6px 12px;margin-left:-12px;border-radius:12px;white-space:nowrap}
+.ppill.tall{height:128px;align-items:flex-end;padding:10px 9px;border-radius:28px}
+.mtx{flex:1;align-self:stretch;padding:6px 4px 0}
+.mtx i{display:block;height:11px;border-radius:6px;background:#d6d6d6;margin:9px 0}
+/* 待ちの点 */
+.dots{position:absolute;display:flex;gap:7px;opacity:0}
+.dots i{display:block;width:11px;height:11px;border-radius:50%;background:#9a9a9a}
+#mDots{left:24px;top:240px}
+/* スマホの会話（使い方 → 一覧 → 使う → 答え） */
+#pClip{position:absolute;left:0;right:0;top:96px;bottom:92px;overflow:hidden}
+#pcv{position:absolute;left:14px;right:14px;top:0;padding-top:6px}
+.pub{display:flex;width:fit-content;margin:0 0 14px auto;background:#ece5fb;border-radius:18px;align-items:center;gap:8px;font-size:16px;font-weight:bold;padding:8px 14px;white-space:nowrap}
+.pub .fi{width:22px;height:22px;border-radius:6px;font-size:13px;line-height:22px}
+#pUbT{font-size:18px}
+#pBA{margin:0 0 16px;height:44px}
+.pbtn{display:inline-block;font-size:18px;font-weight:bold;border:1.5px solid #cfcfcf;border-radius:20px;padding:8px 18px;background:#fff;color:#222;white-space:nowrap}
+#pDotsT,#pDots{left:6px;top:0}
+#pL1{font-size:18px;line-height:1.5;margin-bottom:12px}
+.ptop{position:absolute;left:0;right:0;top:96px;height:22px;background:linear-gradient(to bottom,#fcfcfc,rgba(252,252,252,0));z-index:2}
+.prw{display:flex;align-items:center;gap:8px;height:62px;border-bottom:1px solid #ececec}
+.prw .nm{flex:1;min-width:0;white-space:nowrap}
+.nm small{display:block;font-size:14px;color:#888;line-height:1.25}
+.nm b{display:block;font-size:19px;line-height:1.35}
+.puse{flex:none;font-size:17px;font-weight:bold;border:1.5px solid #cfcfcf;border-radius:10px;padding:5px 13px;background:#fff;color:#222}
+#pMore{font-size:22px;color:#aaa;letter-spacing:.2em;height:32px;padding:2px 0 0 4px}
+#pUb2{margin-top:14px}
+#pAnsW{position:relative}
+#pSpin{position:absolute;left:22px;top:10px;width:36px;height:36px;opacity:0}
+.pans{border:1px solid #ddd;border-radius:14px;background:#fff;padding:10px 14px 12px}
+#pAnsNm{display:inline-block;padding-right:6px}
+.pgl i{display:block;height:12px;border-radius:6px;background:#e6e6e6;margin-top:10px;width:0}
+.ptb{margin-top:10px;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden}
+.ptr{display:flex;align-items:center;gap:10px;height:34px;border-top:1px solid #eee;font-size:15px;padding:0 10px;white-space:nowrap}
+.ptr:first-child{border-top:none}
+.ptr span{width:84px;font-weight:bold;color:#444;flex:none}
+.ptr i{display:block;height:11px;border-radius:6px;background:#e2e2e2}
+.pfoot{position:absolute;left:0;right:0;bottom:84px;height:26px;background:linear-gradient(to bottom,rgba(252,252,252,0),#fcfcfc)}
+/* スマホの順番を大きな字で（押す所に合わせて赤くなる） */
+#pSteps{left:290px;top:176px;width:440px}
+#uSteps{left:262px;top:232px;width:490px}
+.psr{display:flex;align-items:center;gap:14px;height:76px;font-size:40px;font-weight:bold;color:#b9b0a8;white-space:nowrap}
+.psr b{width:56px;height:56px;border-radius:50%;background:#d3cbc3;color:#fff;font-size:30px;line-height:56px;text-align:center;flex:none}
+.psr.cur{color:#c41818}.psr.cur b{background:#c41818}
+.psr.done{color:#333}.psr.done b{background:#333}
+.psa{height:34px;padding-left:16px}
+/* 時計（30秒〜1分）・キーボードに✕ */
+#clk{left:190px;top:196px;width:460px;text-align:center}
+#clk svg{display:block;margin:0 auto}
+#clk .a{font-size:68px;font-weight:bold;color:#c41818;margin-top:22px;white-space:nowrap}
+#clk .b{font-size:36px;color:#555;margin-top:8px;white-space:nowrap}
+#kbd{left:170px;top:206px;width:500px;text-align:center}
+#kbd svg{display:block;margin:0 auto}
+#kbd .a{font-size:56px;font-weight:bold;margin-top:26px;white-space:nowrap}
+.same{left:0;top:0;background:#c41818;color:#fff;border-radius:16px;padding:6px 26px 8px;font-size:40px;font-weight:bold;white-space:nowrap;box-shadow:0 8px 20px rgba(196,24,24,.28);transform-origin:50% 100%;z-index:8}
+.ring{left:0;top:0;border:7px solid #c41818;border-radius:24px;box-shadow:0 0 0 8px rgba(196,24,24,.18);z-index:9}
+#cur{left:0;top:0;width:54px;height:54px;z-index:10}
+#fing{left:0;top:0;width:58px;height:72px;z-index:10}
+.rip{left:0;top:0;width:90px;height:90px;border-radius:50%;border:6px solid #c41818;z-index:9}
+/* まとめ＝手順の札3つ・終わり */
+.ss{top:170px;width:520px;height:420px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);text-align:center;padding-top:44px}
+#ss1{left:110px}#ss2{left:700px}#ss3{left:1290px}
+.ss .n{width:88px;height:88px;border-radius:50%;background:#c41818;color:#fff;font-size:50px;font-weight:bold;line-height:88px;margin:0 auto}
+.ss .t{font-size:54px;font-weight:bold;margin-top:32px;white-space:nowrap}
+#ss1 .t{font-size:48px}
+.ss .s{font-size:37px;color:#444;margin-top:22px;line-height:1.5;white-space:nowrap}
+.sa{top:344px;width:60px;height:72px}
+#sa1{left:640px}#sa2{left:1230px}
+#end{left:0;top:0;width:1920px;height:1080px;background:#e9e6e3;text-align:center;z-index:15}
+#end img{width:150px;height:150px;border-radius:30px;margin-top:200px}
+#end .t{font-size:84px;font-weight:bold;margin-top:30px;white-space:nowrap}
+#end .s{font-size:46px;color:#555;margin-top:20px;white-space:nowrap}
+#end .bar{width:90px;height:6px;background:#c41818;margin:28px auto 0;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- はじめに -->
+<div class="L" id="introCard"><img src="assets/huya.png" alt=""><div class="t1">フヤセルAI【ランチャー】</div><div class="t2">で、できること</div><div class="bar"></div></div>
+<div id="tags"></div>
+<div class="L bub" id="bq1">どれを使えばいいの<span class="q">？</span></div>
+<div class="L bub" id="bq2">名前を探すのが大変</div>
+<div class="L" id="lPill"><span><b class="fi">フ</b>フヤセルAI【ランチャー】</span></div>
+<div class="L" id="listCard"><div class="hd"><span class="fi">フ</span>フヤセルAI【ランチャー】</div>
+  <div id="lRowsC"></div>
+  <div id="lMore">…</div>
+  <div class="note">図はイメージです</div>
+</div>
+
+<!-- パソコンの画面の絵（スマホでもパソコンでも＝一覧） -->
+<div class="L" id="br">
+  <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <div class="tab" id="tab1"><span class="ti"></span><span class="tn">ChatGPT</span></div>
+    <div id="imgNote">画面はイメージです</div></div>
+  <div class="addr">
+    <svg width="26" height="26" viewBox="0 0 26 26"><path d="M16 5 L8 13 L16 21" fill="none" stroke="#666" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="26" height="26" viewBox="0 0 26 26"><path d="M10 5 L18 13 L10 21" fill="none" stroke="#bbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="26" height="26" viewBox="0 0 26 26"><path d="M20.5 13 A7.5 7.5 0 1 1 18.3 7.7" fill="none" stroke="#666" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 6.5 L19 7.6 L18.4 3" fill="none" stroke="#666" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="url"><span class="ut">chatgpt.com</span><span id="star"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3.2 L18.6 10.7 L26.8 11.7 L20.8 17.4 L22.4 25.5 L15 21.5 L7.6 25.5 L9.2 17.4 L3.2 11.7 L11.4 10.7 Z" fill="none" stroke="#555" stroke-width="2.2" stroke-linejoin="round"/></svg></span></div>
+    <span class="prof"></span>
+  </div>
+  <div class="body">
+    <div class="scr" id="sList">
+      <div class="gside"><div class="ttl">ChatGPT</div>
+        <div class="it"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 21 L4 17 L16 5 L20 9 L8 21 Z M14 7 L18 11" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></svg><span>新しいチャット</span></div>
+        <div class="rl">最近</div><i style="width:66%"></i><i style="width:80%"></i><i style="width:62%"></i><i style="width:74%"></i></div>
+      <div class="gmain">
+        <div class="cv" id="cvL">
+          <div class="ub"><span class="chipL"><span class="fi">フ</span>フヤセルAI【ランチャー】</span></div>
+          <div id="lL1"><span class="ln">入っているフヤセルAIです。</span><span class="ln">使いたい物の「使う」を押してください。</span></div>
+          <div id="lRowsP"></div>
+          <div id="lMoreP">…</div>
+        </div>
+        <div class="gfoot"></div>
+        <div class="gpill" id="gInL"><span class="pl">＋</span><span class="tx"><span class="ph">質問してみましょう</span></span><span class="md">Instant<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="mic" width="30" height="30" viewBox="0 0 30 30"><rect x="10" y="3" width="10" height="16" rx="5" fill="none" stroke="#333" stroke-width="2.4"/><path d="M6 14 a9 9 0 0 0 18 0 M15 23 V27" fill="none" stroke="#333" stroke-width="2.4" stroke-linecap="round"/></svg><span class="send"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 右の説明（data-a〜data-b＝出している字幕の番号・0から） -->
+<div class="L co" data-a="9" data-b="13"><div class="k">使う前に</div><div class="b">最初に<br>1回だけ</div><div class="s">準備をします</div></div>
+<div class="L co" data-a="19" data-b="20"><div class="k">ボタンが出ない時は</div><div class="b">案内ページに<br>書いてあります</div></div>
+<div class="L co" data-a="22" data-b="24"><div class="k">一覧が出る</div><div class="b">ずらっと<br>並ぶ</div><div class="s">それぞれに、<br>「使う」のボタン</div></div>
+<div class="L co" data-a="25" data-b="26"><div class="k">並ぶのは</div><div class="b">入っている<br>物だけ</div><div class="s">探さなくて大丈夫</div></div>
+<div class="L co" data-a="27" data-b="30"><div class="k">使いたい物の</div><div class="b">「使う」を<br>押すだけ</div><div class="s">少し待つと、<br>そのフヤセルAIが答える</div></div>
+<div class="L" id="okB"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#c41818"/><path id="okP" d="M42 77 L66 101 L110 53" pathLength="1" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg><div class="t">準備おしまい</div></div>
+
+<!-- 時計・キーボード -->
+<div class="L" id="clk"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="#fff" stroke="#7a6f66" stroke-width="9"/><g id="clkT"></g><path id="clkM" d="M100 100 V34" stroke="#c41818" stroke-width="9" stroke-linecap="round"/><path d="M100 100 L132 100" stroke="#444" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="#444"/></svg>
+  <div class="a">30秒〜1分</div><div class="b">ほどで、一覧が出ます</div></div>
+<div class="L" id="kbd"><svg width="420" height="236" viewBox="0 0 420 236" id="kbdSvg"></svg><div class="a">文字は打たない</div></div>
+
+<!-- スマホの画面 -->
+<div class="L" id="ph"><div class="scrn">
+  <div class="pnotch"></div><div class="phd">ChatGPT</div><div class="pnote">画面はイメージです</div>
+  <!-- 新しいチャット（開き直した後・使い方で「ランチャー」と打つ） -->
+  <div class="pla" id="pNew">
+    <div class="pmid">準備ができたらどうぞ。</div>
+    <div class="ppill" id="pPill"><span class="ppl">＋</span><span class="ptx" id="pTx">質問してみましょう</span><span class="psend" id="pSend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <!-- 入れた時の返事：中身は灰色の行・いちばん下の青い字「打つだけで開けるようにする」を押す -->
+  <div class="pla" id="pInst">
+    <div id="pcvI">
+      <div class="pubB" id="iUb"><i style="width:92%"></i><i style="width:64%"></i></div>
+      <div id="iA1">作成完了です</div>
+      <div class="pgl2" id="iBars"><i style="width:88%"></i><i style="width:96%"></i><i style="width:74%"></i><i style="width:92%"></i><i style="width:66%"></i></div>
+      <div id="pLinkW"><span id="pLink">打つだけで開けるようにする</span></div>
+    </div>
+    <div class="ppill"><span class="ppl">＋</span><span class="ptx">質問してみましょう</span><span class="psend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <!-- 押すと新しいチャット：入力欄に文が入っている（中身は灰色の行）→ そのまま送る → 「覚えました」 -->
+  <div class="pla" id="pMemo">
+    <div class="pmid" id="mMid">準備ができたらどうぞ。</div>
+    <div class="h" id="mUb"><i style="width:94%"></i><i style="width:86%"></i><i style="width:58%"></i></div>
+    <div class="dots" id="mDots"><i></i><i></i><i></i></div>
+    <div class="h" id="mAns">覚えました</div>
+    <div class="ppill tall" id="mPill"><span class="ppl">＋</span><span class="mtx"><i style="width:96%"></i><i style="width:90%"></i><i style="width:60%"></i></span><span class="psend" id="mSend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="ppill" id="mPill0" style="opacity:0"><span class="ppl">＋</span><span class="ptx">質問してみましょう</span><span class="psend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <!-- 会話：「ランチャー」→ 答えのボタン → 押した印 → 一覧（1行目・5段・…）→「使う」→ 待ち → 答え -->
+  <div class="pla" id="pConv">
+    <div id="pClip"><div id="pcv">
+      <div class="pub h" id="pUbT">ランチャー</div>
+      <div class="dots" id="pDotsT"><i></i><i></i><i></i></div>
+      <div id="pBA" class="h"><span class="pbtn" id="pBtn">フヤセルAIの一覧を開く</span></div>
+      <div class="pub h" id="pUb"><span class="fi">フ</span>フヤセルAI【ランチャー】</div>
+      <div class="dots" id="pDots"><i></i><i></i><i></i></div>
+      <div id="pL1" class="h">入っているフヤセルAIです。<br>使いたい物の「使う」を<br>押してください。</div>
+      <div id="pRows"></div>
+      <div id="pMore" class="h">…</div>
+      <div class="pub h" id="pUb2">フヤセルAI【株のイベント予定表】</div>
+      <div id="pAnsW"><svg id="pSpin" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e2e2e2" stroke-width="5"/><path d="M18 4 A14 14 0 0 1 32 18" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="pans h" id="pAns"><div class="nm" id="pAnsNm"><small>フヤセルAI</small><b>【株のイベント予定表】</b></div>
+          <div class="pgl" id="pgA"><i data-w="96"></i><i data-w="70"></i></div>
+          <div class="ptb"><div class="ptr"><span>〇/〇（〇）</span><i style="width:128px"></i></div><div class="ptr"><span>〇/〇（〇）</span><i style="width:96px"></i></div><div class="ptr"><span>〇/〇（〇）</span><i style="width:140px"></i></div></div>
+          <div class="pgl" id="pgB"><i data-w="88"></i></div>
+        </div></div>
+    </div></div>
+    <div class="ptop"></div>
+    <div class="pfoot"></div>
+    <div class="ppill"><span class="ppl">＋</span><span class="ptx">質問してみましょう</span><span class="psend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <!-- 開き直す -->
+  <div id="pRe"><svg id="pReS" width="110" height="110" viewBox="0 0 110 110"><path d="M86 55 A31 31 0 1 1 76.9 33.1" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M62 30 L80 30 L80 12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">開き直す</div></div>
+</div></div>
+<!-- 最初に1回だけ＝4つの順番 -->
+<div class="L" id="pSteps">
+  <div class="psr" id="ps1"><b>1</b>開き直す</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps2"><b>2</b>いちばん下を押す</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps3"><b>3</b>そのまま送る</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps4"><b>4</b>「覚えました」</div>
+</div>
+<!-- 使い方＝3つの順番 -->
+<div class="L" id="uSteps">
+  <div class="psr" id="us1"><b>1</b>「ランチャー」と打つ</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="us2"><b>2</b>送る</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="us3"><b>3</b>ボタンを押す</div>
+</div>
+<div class="L same" id="same0">同じ</div>
+<div class="L same" id="same1">同じ</div>
+
+<!-- まとめ -->
+<div class="L ss" id="ss1"><div class="n">1</div><div class="t">「ランチャー」と打つ</div><div class="s">入力欄に打って<br>送るだけ</div></div>
+<div class="L ss" id="ss2"><div class="n">2</div><div class="t">ボタンを押す</div><div class="s">「一覧を開く」を<br>押すだけ</div></div>
+<div class="L ss" id="ss3"><div class="n">3</div><div class="t">「使う」を押す</div><div class="s">そのフヤセルAIが<br>答えます</div></div>
+<div class="L sa" id="sa1"><svg width="60" height="72" viewBox="0 0 60 72"><path d="M16 10 L42 36 L16 62" stroke="#c9bfb4" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="L sa" id="sa2"><svg width="60" height="72" viewBox="0 0 60 72"><path d="M16 10 L42 36 L16 62" stroke="#c9bfb4" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="L" id="end"><img src="assets/huya.png" alt=""><div class="t">フヤセルAI【ランチャー】</div><div class="bar"></div><div class="s" id="endS">毎日の入り口に</div></div>
+
+<div class="L ring" id="ring0"></div>
+<div class="L ring" id="ring1"></div>
+<div class="L rip" id="rip"></div>
+<div class="L rip" id="ripF"></div>
+<div class="L" id="cur"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M8 4 L8 44 L18 34 L26 50 L34 46 L26 31 L41 31 Z" fill="#111" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+<div class="L" id="fing"><svg width="58" height="72" viewBox="0 0 64 80"><path d="M18 9 C18 2 30 2 30 9 L30 33 C31 29 41 29 41 35 C42 31 51 32 51 38 C52 34 61 36 61 42 L61 58 C61 70 52 78 41 78 L33 78 C26 78 21 75 17 69 L5 51 C2 46 8 40 13 44 L18 49 Z" fill="#fff" stroke="#111" stroke-width="3.4" stroke-linejoin="round"/><path d="M41 35 V47 M51 38 V48" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+<div class="L" id="lab"><span class="pill">フヤセルAI【ランチャー】</span><span id="labT"></span></div>
+<div class="L" id="sub"><span id="subT"></span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const win = (t, a, b, fi = .35, fo = .35) => Math.max(0, Math.min(eo((t - a) / fi), eo((b - t) / fo)));
+const lerp = (a, b, k) => a + (b - a) * k;
+function S(el, o, x = 0, y = 0, s = 1) { el.style.opacity = o.toFixed(3); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; }
+function up(sel, a, d = 14, dur = .35) { const k = eo((T0 - a) / dur); S($(sel), k, 0, (1 - k) * d); return k; }
+function drawLine(sel, a, dur) { const k = eio((T0 - a) / dur); const e = $(sel); e.style.strokeDashoffset = (1 - k).toFixed(4); e.style.opacity = k > 0 ? 1 : 0; }
+function grow(sel, a, step = .3, dur = .6) { $$(sel + ' i').forEach((e, i) => { const w = +e.dataset.w; e.style.width = (w * eio((T0 - a - i * step) / dur)).toFixed(1) + '%'; }); }
+// スマホの画面の入れ替え（a から出す・b から消す＝null は「ずっと」）
+const lay = (t, a, b) => (a === null ? 1 : eo((t - a) / .18)) * (b === null ? 1 : 1 - eo((t - b) / .18));
+let TL, CAP, CH, M, T0 = 0;
+const cs = i => CAP[i].start, ce = i => CAP[i].end;
+function rectOf(sel) {
+  const els = Array.isArray(sel) ? sel.map(s => $(s)) : [$(sel)];
+  let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+  for (const e of els) { const r = e.getBoundingClientRect(); x1 = Math.min(x1, r.left); y1 = Math.min(y1, r.top); x2 = Math.max(x2, r.right); y2 = Math.max(y2, r.bottom); }
+  return { x: x1, y: y1, w: x2 - x1, h: y2 - y1, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2 };
+}
+const N0 = 'はじめに', N1 = '最初に1回だけ', N2 = '使い方', N3 = '一覧が出る', N4 = '押すだけで使える', N5 = 'スマホでもパソコンでも', N6 = 'まとめ';
+const FIVE = ['干支銘柄', '株のイベント予定表', '塩漬け株の対処法', '新NISA枠の相談室', '会話引継ぎ'];
+const TAGS = [['干支銘柄', 330, 120, -5], ['株のイベント予定表', 1450, 112, 4], ['塩漬け株の対処法', 420, 686, 3], ['新NISA枠の相談室', 1450, 686, -3], ['会話引継ぎ', 930, 214, -2],
+              ['踏み上げ狙い', 330, 412, 6], ['逆指値かんたん設定', 1556, 404, -5], ['大株主の動き', 960, 636, 2], ['今日の相場環境', 700, 330, -6], ['上ヒゲ銘柄', 1236, 520, 6]];
+const PUSE = FIVE.map((_, i) => '#pu' + i), LUSE = FIVE.map((_, i) => '#lx' + i);
+let cA, cB, cC, cD, cE, cF, cG, P, Q, G1, G7, A1, A7, TW, TH, SLOT, MORE, SCRP, RINGS, FING, CURS, CLICKF, CLICKC;
+function draw() {
+  $('#tags').innerHTML = TAGS.map((x, i) => `<div class="L tag" id="tg${i}">フヤセルAI【${x[0]}】</div>`).join('');
+  $('#lRowsC').innerHTML = FIVE.map((n, i) => `<div class="lrow"><div class="lslot" id="ls${i}"></div><span class="use" id="lu${i}">使う</span></div>`).join('');
+  $('#pRows').innerHTML = FIVE.map((n, i) => `<div class="prw h" id="pr${i}"><div class="nm"><small>フヤセルAI</small><b>【${n}】</b></div><span class="puse" id="pu${i}">使う</span></div>`).join('');
+  $('#lRowsP').innerHTML = FIVE.map((n, i) => `<div class="lr"><span>フヤセルAI【${n}】</span><span class="luse" id="lx${i}">使う</span></div>`).join('');
+  let tk = ''; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; tk += `<path d="M${(100 + 70 * Math.sin(a)).toFixed(1)} ${(100 - 70 * Math.cos(a)).toFixed(1)} L${(100 + 78 * Math.sin(a)).toFixed(1)} ${(100 - 78 * Math.cos(a)).toFixed(1)}" stroke="#b9b0a8" stroke-width="${i % 3 ? 4 : 7}" stroke-linecap="round"/>`; }
+  $('#clkT').innerHTML = tk;
+  let k = `<rect x="6" y="6" width="408" height="224" rx="26" fill="#fff" stroke="#7a6f66" stroke-width="8"/>`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 10 - r; c++) k += `<rect x="${32 + r * 18 + c * 36}" y="${30 + r * 46}" width="28" height="34" rx="7" fill="#efebe6"/>`;
+  k += `<rect x="104" y="172" width="212" height="34" rx="9" fill="#efebe6"/>`;
+  k += `<path id="kx1" d="M70 24 L350 212" pathLength="1" stroke="#c41818" stroke-width="22" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+  k += `<path id="kx2" d="M350 24 L70 212" pathLength="1" stroke="#c41818" stroke-width="22" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+  $('#kbdSvg').innerHTML = k;
+}
+function setup() {
+  CAP = {}; TL.captions.forEach(c => CAP[c.i] = c);
+  CH = {}; TL.chapters.forEach(c => CH[c.name] = c);
+  M = TL.marks;
+  [cA, cB, cC, cD, cE, cF, cG] = [N0, N1, N2, N3, N4, N5, N6].map(n => { if (!CH[n]) throw new Error('場面が無い ' + n); return CH[n]; });
+  // スマホで押す時刻（最初に1回だけ＝開き直す → 返事 → いちばん下を押す → 送る／使い方＝打つ → 送る → ボタン）
+  P = { a: cB.gap_start + .2, re: M.hirakinao - .15, sw1: M.henji - .35, tap1: M.oshite + .25, send1: M.okuri1 + .35,
+        sw3: cC.gap_start + .1, type0: M.launcher - .05, tstep: .13, send2: M.okuri2 + .4, tap2: M.oshimasu + .3 };
+  P.sw2 = P.tap1 + .15; P.type1 = P.type0 + 5 * P.tstep; P.sw4 = P.send2 + .15;
+  if (!(P.a + .8 < P.re && P.re + 1.5 < P.sw1 && P.sw1 < M.shita && M.shita < P.tap1 && P.tap1 + .3 < M.detekita && M.detekita < P.send1 && P.send1 + .4 < M.oboe && M.oboe < M.oshimai && M.oshimai + .3 < cC.gap_start))
+    throw new Error('最初に1回だけの時刻の順が崩れている ' + JSON.stringify(P));
+  if (!(P.sw3 + .8 < M.nyuryoku && M.nyuryoku < P.type0 && P.type1 < P.send2 && P.send2 + .8 < M.botan && M.botan + .6 < M.hiraku && P.tap2 + .4 < cs(19)))
+    throw new Error('使い方の時刻の順が崩れている ' + JSON.stringify(P));
+  // スマホの一覧（1行目 → 段が1つずつ → …）と、「使う」→ 待ち → 答え
+  Q = { l1: M.ichiran - .1, r0: cs(22) + .3, step: .38, tap: M.tsukau2 + .3, ub2: M.tsukau2 + .65, ans: cs(30) + .1, b: cG.gap_start + .1 };
+  if (!(P.tap2 + 2 < Q.l1 && Q.l1 < Q.r0 && Q.r0 + 5 * Q.step < M.zura && Q.tap < M.moji && Q.ub2 + .5 < Q.ans && Q.ans < cE.end - .8)) throw new Error('一覧の時刻の順が崩れている ' + JSON.stringify(Q));
+  A1 = [0, 1, 2, 3, 4, 5].map(i => cs(2) + .03 + i * .27).concat([M.q1 + .7, M.q1 + 1.05, M.q2 + .55, M.q2 + .9]);
+  G1 = M.ichiran0 - .75;
+  A7 = TAGS.map((_, i) => cs(35) - .4 + i * .17);
+  G7 = M.mayowa - .7;
+  if (!(A1[9] + .4 < cs(5) && M.omakase < G1 - 1 && G1 + 1.6 < M.osu0)) throw new Error('はじめの時刻の順が崩れている');
+  if (!(A7[9] + .5 < G7 && G7 + 1.4 < M.utte && M.utte + .5 < M.osudake && M.osudake + .9 < cs(39))) throw new Error('まとめの時刻の順が崩れている');
+  TW = []; TH = [];
+  TAGS.forEach((_, i) => { const e = $('#tg' + i); TW[i] = e.offsetWidth; TH[i] = e.offsetHeight; });
+  FIVE.forEach((_, i) => { const s = $('#ls' + i); s.style.width = TW[i] + 'px'; s.style.height = TH[i] + 'px'; });
+  SLOT = FIVE.map((_, i) => { const r = $('#ls' + i).getBoundingClientRect(); return { x: r.left, y: r.top }; });
+  MORE = rectOf('#lMore');
+  // スマホの会話を上へ送る（その時刻に、その位置へ・かける秒）＝部品の位置から決める
+  const pT = $('#pcv').getBoundingClientRect().top, clipH = $('#pClip').getBoundingClientRect().height;
+  const rT = s => $(s).getBoundingClientRect().top - pT, rB = s => $(s).getBoundingClientRect().bottom - pT;
+  $('#pDotsT').style.top = (rT('#pBA') + 14) + 'px';
+  $('#pDots').style.top = (rT('#pL1') + 8) + 'px';
+  const s4 = Math.max(0, rB('#pMore') - clipH + 8);
+  if (rB('#pr1') > clipH) throw new Error('一覧の2段目が送る前に切れる ' + rB('#pr1') + ' / ' + clipH);
+  if (rT('#pL1') < s4) throw new Error('一覧の1行目が送った後に切れる ' + rT('#pL1') + ' / ' + s4);
+  const s5a = Math.max(s4, rB('#pSpin') - clipH + 18);
+  const s5b = Math.max(s5a, Math.min(rB('#pAns') - clipH + 14, rT('#pUb2') - 8));
+  SCRP = [[Q.r0 + Q.step, s4, .6], [Q.ub2 - .05, s5a, .5], [Q.ans - .2, s5b, .55], [cF.gap_start + .05, s4, .75]];
+  if (SCRP.some((x, i) => i && x[0] <= SCRP[i - 1][0] + SCRP[i - 1][2])) throw new Error('スマホの会話を送る順が崩れている ' + JSON.stringify(SCRP));
+  // パソコンの一覧＝1行目が上に来るように止めて置く
+  const lT = $('#cvL').getBoundingClientRect().top;
+  $('#cvL').style.transform = `translateY(${-Math.round($('#lL1').getBoundingClientRect().top - lT - 18)}px)`;
+  // 赤い枠＝[組, 部品, 出す, 消す, 余白, 切る所（P＝スマホの会話・B＝パソコンの会話）, 透け具合を合わせる親]
+  RINGS = [
+    [0, '#lu1', M.osu0 - .15, cB.gap_start - .2, [8, 6], null, '#listCard'],
+    [0, '#pLink', M.shita - .1, P.tap1 + .25, [10, 8], null, '#ph'],
+    [0, '#mPill', M.detekita - .1, M.okuri1 - .2, [8, 8], null, '#ph'], [0, '#mSend', M.okuri1 - .15, P.send1 + .25, [8, 8], null, '#ph'],
+    [0, '#mAns', M.oboe + .1, ce(13) + .2, [12, 10], null, '#ph'],
+    [0, '#pPill', M.nyuryoku - .15, P.type1 + .2, [8, 8], null, '#ph'], [0, '#pSend', P.type1 + .1, P.send2 + .25, [8, 8], null, '#ph'],
+    [0, '#pBtn', M.botan + .35, P.tap2 + .3, [10, 8], 'P', '#ph'],
+    [0, '#pRows', M.zura - .1, cs(24) - .25, [8, 6], 'P', '#ph'], [0, PUSE, M.tsukau - .2, cs(25) - .2, [8, 8], 'P', '#ph'],
+    [0, '#pu1', M.tsukau2 - .55, Q.tap + .3, [8, 8], 'P', '#ph'], [0, '#pSpin', M.matsu - .1, Q.ans + .05, [12, 12], 'P', '#ph'], [0, '#pAnsNm', Q.ans + .35, cE.end - .1, [16, 12], 'P', '#ph'],
+    [1, PUSE, M.sumaho2 - .15, M.namae + 1.4, [8, 8], 'P', '#ph'], [0, LUSE, M.pc2 - .15, M.namae + 1.4, [8, 8], 'B', '#br'],
+    [0, '#lx1', M.erabu2 - .8, cF.end - .1, [8, 8], 'B', '#br'], [1, '#pu1', M.erabu2 - .8, cF.end - .1, [8, 8], 'P', '#ph']];
+  // 指＝{w:[出す, 消す], p:[[時刻, 部品か[x,y], 横の割合, 縦の割合]]}
+  FING = [{ w: [M.osu0 - .45, cB.gap_start - .1], p: [[M.osu0 - .45, [1330, 620]], [M.osu0 + .2, '#lu1', .5, .86], [M.osu0 + .6, '#lu1', .5, .86]] },
+          { w: [M.utsudake - .5, P.tap1 + .5], p: [[M.utsudake - .5, [1190, 640]], [P.tap1 - .45, '#pLink', .5, .85], [P.tap1 + .1, '#pLink', .5, .85]] },
+          { w: [M.okuri1 - .7, P.send1 + .45], p: [[M.okuri1 - .7, [1190, 640]], [P.send1 - .45, '#mSend'], [P.send1 + .1, '#mSend']] },
+          { w: [P.type1 - .3, P.send2 + .45], p: [[P.type1 - .3, [1190, 640]], [P.send2 - .45, '#pSend'], [P.send2 + .1, '#pSend']] },
+          { w: [M.hiraku - .3, P.tap2 + .5], p: [[M.hiraku - .3, [1190, 640]], [P.tap2 - .5, '#pBtn', .5, .85], [P.tap2 + .1, '#pBtn', .5, .85]] },
+          { w: [M.tsukau2 - 1.0, Q.tap + .5], p: [[M.tsukau2 - 1.0, [1190, 640]], [Q.tap - .45, '#pu1', .5, .9], [Q.tap + .1, '#pu1', .5, .9]] },
+          { w: [M.erabu2 - .9, cF.end - .05], p: [[M.erabu2 - .9, [1860, 640]], [M.erabu2 + .05, '#pu1', .5, .9], [M.erabu2 + .6, '#pu1', .5, .9]] }];
+  CLICKF = [[M.osu0 + .45, '#lu1'], [P.tap1, '#pLink'], [P.send1, '#mSend'], [P.send2, '#pSend'], [P.tap2, '#pBtn'], [Q.tap, '#pu1'], [M.erabu2 + .35, '#pu1']];
+  CURS = [{ w: [M.erabu2 - .9, cF.end - .05], p: [[M.erabu2 - .9, [760, 640]], [M.erabu2 + .05, '#lx1', .62, .8], [M.erabu2 + .6, '#lx1', .62, .8]] }];
+  CLICKC = [[M.erabu2 + .3, '#lx1']];
+}
+function chapterAt(t) { let c = TL.chapters[0]; for (const x of TL.chapters) if (t >= x.gap_start) c = x; return c; }
+function scroll(list, t) { let y = 0, prev = 0; for (const [a, to, d] of list) { if (t < a) break; y = prev + (to - prev) * eio((t - a) / d); prev = to; } return y; }
+function clipY(c) {
+  if (c === 'P') { const r = $('#pClip').getBoundingClientRect(); return [r.top + 2, r.bottom - 2]; }
+  if (c === 'B') { const r = $('#br .body').getBoundingClientRect(); return [r.top + 4, r.top + 440]; }
+  return null;
+}
+function drawRings() {
+  const best = [null, null];
+  for (const [slot, tg, a, b, pd, clip, ctx] of RINGS) {
+    let o = win(T0, a, b, .3, .25); if (o <= 0) continue;
+    if (ctx) o *= parseFloat($(ctx).style.opacity || '0');
+    if (o <= 0 || (best[slot] && best[slot].o >= o)) continue;
+    let r = rectOf(tg);
+    if (clip) { const [c1, c2] = clipY(clip), y1 = Math.max(r.y, c1), y2 = Math.min(r.y + r.h, c2); if (y2 - y1 < 16) continue; r = { x: r.x, y: y1, w: r.w, h: y2 - y1 }; }
+    best[slot] = { o, r, pd };
+  }
+  [0, 1].forEach(s => {
+    const R = $('#ring' + s), b = best[s];
+    if (!b) { R.style.opacity = 0; return; }
+    const [px, py] = b.pd, p = 1 + .015 * Math.sin(T0 * 6);
+    R.style.width = (b.r.w + px * 2) + 'px'; R.style.height = (b.r.h + py * 2) + 'px';
+    S(R, b.o, b.r.x - px, b.r.y - py, p);
+  });
+}
+function drawPointer(el, rip, segs, clicks, tip) {
+  let best = null, bo = 0;
+  for (const sg of segs) { const o = win(T0, sg.w[0], sg.w[1], .25, .25); if (o > bo) { bo = o; best = sg; } }
+  if (!best) { el.style.opacity = 0; rip.style.opacity = 0; return; }
+  const pts = best.p.map(([tt, at, fx = .5, fy = .5]) => { if (Array.isArray(at)) return [tt, at[0], at[1]]; const r = rectOf(at); return [tt, r.x + r.w * fx, r.y + r.h * fy]; });
+  let x = pts[0][1], y = pts[0][2];
+  for (let i = 0; i < pts.length; i++) {
+    if (T0 >= pts[i][0]) { x = pts[i][1]; y = pts[i][2]; }
+    if (i + 1 < pts.length && T0 >= pts[i][0] && T0 < pts[i + 1][0]) { const k = eio((T0 - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); x = lerp(pts[i][1], pts[i + 1][1], k); y = lerp(pts[i][2], pts[i + 1][2], k); break; }
+  }
+  S(el, bo, x - tip[0], y - tip[1]);
+  let rp = 0; for (const [ct] of clicks) { const k = (T0 - ct) / .55; if (k >= 0 && k <= 1) rp = k; }
+  if (rp > 0) S(rip, (1 - rp) * bo, x - 45, y - 45, .3 + rp * 1.2); else rip.style.opacity = 0;
+}
+// 札＝散らばる → 一覧のカードにまとまる（1〜5枚目は段へ・6〜10枚目は「…」へ吸い込まれる）
+function drawTags(t, dim) {
+  const B = t < 60 ? { A: A1, G: G1, out: cB.gap_start - .1 } : { A: A7, G: G7, out: M.utte - .9 };
+  const outK = eo((B.out + .3 - t) / .3);
+  TAGS.forEach(([, cx, cy, r0], i) => {
+    const e = $('#tg' + i), a = eo((t - B.A[i]) / .3);
+    if (a <= 0 || outK <= 0) { e.style.opacity = 0; return; }
+    const k = eio((t - B.G - i * .05) / .9);
+    const x0 = cx - TW[i] / 2, y0 = cy - TH[i] / 2 + Math.sin(t * 1.4 + i * 1.7) * 4;
+    const [x1, y1, s1] = i < 5 ? [SLOT[i].x, SLOT[i].y, 1] : [MORE.cx - TW[i] / 2, MORE.cy - TH[i] / 2, .3];
+    const x = lerp(x0, x1, k), y = lerp(y0, y1, k), rr = r0 * (1 - k), s = k > 0 ? lerp(1, s1, k) : .7 + .3 * eo((t - B.A[i]) / .35);
+    let o = a * outK * lerp(dim, 1, k);
+    if (i >= 5) o *= 1 - eo((k - .55) / .4);
+    e.style.opacity = o.toFixed(3);
+    e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rr.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+  });
+  return B;
+}
+function steps(ids, st, allDone) {
+  ids.forEach((id, i) => { $(id).className = 'psr' + (allDone ? ' done' : (T0 >= st[i] ? (T0 < st[i + 1] ? ' cur' : ' done') : '')); });
+}
+function render(t) {
+  T0 = t;
+  const now = chapterAt(t);
+  // ---- はじめに（題のカード → 札が増えていく → 問いの吹き出し2つ → ランチャーにおまかせ → 一覧のカードにまとまる → 「使う」を押す）
+  const iOut = cs(2) - .55;
+  S($('#introCard'), win(t, .15, iOut + .4, .6, .4), 0, (1 - eo((t - .15) / .7)) * 40 - eo((t - iOut) / .4) * 60);
+  const bEnd = cs(5) - .1;
+  const b1 = win(t, M.q1 - .25, bEnd, .3, .3), b2 = win(t, M.q2 - .25, bEnd, .3, .3);
+  S($('#bq1'), b1, 0, 0, .82 + .18 * eo((t - M.q1 + .25) / .35));
+  S($('#bq2'), b2, 0, 0, .82 + .18 * eo((t - M.q2 + .25) / .35));
+  const po = win(t, M.omakase - .35, G1 + .25, .4, .35);
+  S($('#lPill'), po, 0, (1 - eo((t - M.omakase + .35) / .45)) * 26);
+  const B = drawTags(t, 1 - .62 * Math.max(b1, b2, po));
+  const lc = Math.max(win(t, G1 + .25, cB.gap_start + .2, .45, .3), win(t, G7 + .25, M.utte - .6, .45, .3));
+  $('#listCard').style.opacity = lc.toFixed(3);
+  FIVE.forEach((_, i) => { $('#lu' + i).style.opacity = eo((t - (B.G + 1.0 + i * .1)) / .25).toFixed(3); });
+  // ---- スマホの画面（最初に1回だけ〜押すだけで使えるは真ん中・「スマホでもパソコンでも」で右へ）
+  const pO = win(t, P.a, Q.b, .45, .35);
+  const pdx = t < cF.gap_start ? (1 - eo((t - P.a) / .5)) * 40 : 602 * eio((t - cF.gap_start - .05) / .75);
+  S($('#ph'), pO, pdx, 0);
+  $('#pNew').style.opacity = Math.max(lay(t, null, P.sw1), lay(t, P.sw3, P.sw4)).toFixed(3);
+  $('#pInst').style.opacity = lay(t, P.sw1, P.sw2).toFixed(3);
+  $('#pMemo').style.opacity = lay(t, P.sw2, P.sw3).toFixed(3);
+  $('#pConv').style.opacity = lay(t, P.sw4, null).toFixed(3);
+  // 開き直す（画面が暗くなって↻が回る）
+  { const o = win(t, P.re, P.re + 1.6, .25, .35); $('#pRe').style.opacity = o.toFixed(3); $('#pReS').style.transform = `rotate(${((t - P.re) * 300).toFixed(1)}deg)`; }
+  // 入れた時の返事：上の行を薄く・いちばん下の青い字を目立たせる
+  { const k = eo((t - M.shita + .1) / .4); ['#iUb', '#iA1', '#iBars'].forEach(s => { $(s).style.opacity = (1 - .68 * k).toFixed(3); }); $('#pLink').style.background = `rgba(255,232,150,${(.75 * k).toFixed(3)})`; }
+  // 覚えの文：入力欄に入っている → 送る → 送った文 → 待ち → 「覚えました」
+  { const sent = t >= P.send1 + .05;
+    $('#mPill').style.opacity = sent ? 0 : 1; $('#mPill0').style.opacity = sent ? 1 : 0;
+    $('#mMid').style.opacity = (1 - eo((t - P.send1) / .2)).toFixed(3);
+    up('#mUb', P.send1 + .15, 10, .3);
+    $('#mDots').style.opacity = win(t, P.send1 + .45, M.oboe - .1, .2, .15).toFixed(3);
+    up('#mAns', M.oboe - .1, 10, .3); }
+  // 使い方：「ランチャー」と1字ずつ打つ
+  { const n = t < P.type0 ? 0 : Math.min(5, Math.floor((t - P.type0) / P.tstep) + 1), tx = $('#pTx');
+    if (n && t < P.sw4 + .3) { tx.textContent = 'ランチャー'.slice(0, n); tx.style.color = '#222'; tx.style.fontSize = '20px'; tx.style.fontWeight = 'bold'; }
+    else { tx.textContent = '質問してみましょう'; tx.style.color = ''; tx.style.fontSize = ''; tx.style.fontWeight = ''; } }
+  // 会話：「ランチャー」→ 待ち → 答えのボタン → 押した印 → 待ち → 一覧（1行目 → 段が1つずつ → …）
+  up('#pUbT', P.send2 + .25, 10, .3);
+  $('#pDotsT').style.opacity = win(t, P.send2 + .6, M.botan - .15, .2, .15).toFixed(3);
+  up('#pBA', M.botan - .1, 10, .3);
+  up('#pUb', P.tap2 + .3, 10, .3);
+  $('#pDots').style.opacity = win(t, P.tap2 + .65, Q.l1 + .1, .25, .2).toFixed(3);
+  $$('.dots i').forEach((e, i) => { e.style.opacity = (.35 + .65 * Math.max(0, Math.sin(t * 5 - (i % 3) * .9))).toFixed(3); });
+  up('#pL1', Q.l1, 10);
+  FIVE.forEach((_, i) => up('#pr' + i, Q.r0 + i * Q.step, 12, .3));
+  up('#pMore', Q.r0 + 5 * Q.step, 8, .3);
+  up('#pUb2', Q.ub2, 10, .3);
+  { const o = win(t, Q.ub2 + .35, Q.ans + .05, .25, .2); const e = $('#pSpin'); e.style.opacity = o.toFixed(3); e.style.transform = `rotate(${(t * 300 % 360).toFixed(1)}deg)`; }
+  up('#pAns', Q.ans, 12, .35); grow('#pgA', Q.ans + .25, .25, .5); grow('#pgB', Q.ans + .7, .25, .5);
+  { const y = scroll(SCRP, t); $('#pcv').style.transform = `translateY(${(-y).toFixed(1)}px)`; $('.ptop').style.opacity = cl((y - 16) / 24).toFixed(3); }
+  // スマホの順番（大きな字）＝最初に1回だけの4つ・使い方の3つ
+  S($('#pSteps'), win(t, P.a, P.sw3, .4, .35), (1 - eo((t - P.a) / .5)) * -30, 0);
+  steps(['#ps1', '#ps2', '#ps3', '#ps4'], [P.a + .35, M.henji - .2, P.tap1 + .3, M.oboe - .2, 1e9], t >= M.oshimai - .2);
+  S($('#uSteps'), win(t, P.sw3 + .2, cD.gap_start + .05, .4, .35), (1 - eo((t - P.sw3 - .2) / .5)) * -30, 0);
+  steps(['#us1', '#us2', '#us3'], [M.nyuryoku - .3, P.type1 + .1, M.botan - .1, 1e9], t >= P.tap2 + .1);
+  // 準備おしまい
+  S($('#okB'), win(t, M.oshimai - .35, P.sw3 + .1, .35, .3), 0, (1 - eo((t - M.oshimai + .35) / .4)) * 30);
+  drawLine('#okP', M.oshimai - .1, .45);
+  // ---- パソコンの画面（スマホでもパソコンでも＝一覧）
+  const brC = cF.gap_start + .35, brD = cG.gap_start + .1;
+  S($('#br'), win(t, brC, brD, .5, .4), 0, (1 - eo((t - brC) / .6)) * 30);
+  // ---- 右の説明
+  for (const el of $$('.co')) {
+    const a = cs(+el.dataset.a) - .05, b = ce(+el.dataset.b) - .05;
+    S(el, win(t, a, b, .35, .3), (1 - eo((t - a) / .4)) * 40, 0);
+  }
+  // ---- 時計（30秒〜1分）・キーボードに✕（文字は打たない）
+  S($('#clk'), win(t, M.byo - .2, cD.end - .05, .35, .3), (1 - eo((t - M.byo + .2) / .4)) * -30, 0);
+  $('#clkM').setAttribute('transform', `rotate(${((Math.min(t, Q.l1) - M.byo) * 140).toFixed(1)} 100 100)`);
+  S($('#kbd'), win(t, M.moji - .2, cE.end - .05, .35, .3), (1 - eo((t - M.moji + .2) / .4)) * -30, 0);
+  drawLine('#kx1', M.moji + .15, .3); drawLine('#kx2', M.moji + .35, .3);
+  // ---- 同じの札（両方の「使う」の上）
+  { const o = win(t, M.onaji - .1, cF.end - .1, .3, .3), k = eo((t - M.onaji + .1) / .3);
+    [['#same0', LUSE], ['#same1', PUSE]].forEach(([s, col]) => {
+      const e = $(s); if (o <= 0) { e.style.opacity = 0; return; }
+      const r = rectOf(col); S(e, o, r.cx - e.offsetWidth / 2, r.y - e.offsetHeight - 24, .6 + .4 * k);
+    }); }
+  // ---- まとめ（手順の札3つ → 終わりの画面）
+  const ea = cs(39) - .15;
+  [['#ss1', M.utte - .55], ['#ss2', M.osudake - .45], ['#ss3', M.osudake + .3]].forEach(([s, a]) => S($(s), win(t, a, ea + .5, .4, .3), 0, (1 - eo((t - a) / .45)) * 34));
+  [['#sa1', M.osudake - .7], ['#sa2', M.osudake + .1]].forEach(([s, a]) => S($(s), win(t, a, ea + .5, .3, .3), (1 - eo((t - a) / .3)) * -14, 0));
+  $('#end').style.opacity = eo((t - ea) / .5).toFixed(3);
+  $('#endS').style.opacity = eo((t - M.iriguchi + .3) / .45).toFixed(3);
+  // ---- 赤い枠・指・矢印
+  drawRings();
+  drawPointer($('#fing'), $('#ripF'), FING, CLICKF, [21, 3]);
+  drawPointer($('#cur'), $('#rip'), CURS, CLICKC, [8, 4]);
+  { const pressed = new Set(); for (const [ct, s] of CLICKF.concat(CLICKC)) if (t - ct >= 0 && t - ct < .25) pressed.add(s);
+    for (const [, s] of CLICKF.concat(CLICKC)) $(s).style.filter = pressed.has(s) ? 'brightness(.82)' : ''; }
+  // ---- 上の札
+  const labName = { [N1]: N1, [N2]: N2, [N3]: N3, [N4]: N4, [N5]: N5 }[now.name];
+  $('#labT').textContent = labName || '';
+  S($('#lab'), labName ? win(t, now.gap_start + .3, now.end, .3, .2) : 0);
+  // ---- 字幕
+  let capT = '';
+  for (const c of TL.captions) { const ch = chapterAt(c.start); const b = Math.min(c.end, ch.end); if (t >= c.start && t < b) capT = c.text; }
+  $('#subT').textContent = capT; $('#sub').style.opacity = capT ? 1 : 0;
+}
+window.render = render;
+(async () => {
+  TL = await (await fetch('timeline_v3.json?v=' + Date.now())).json();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  draw();
+  await document.fonts.ready;
+  setup();   // ★字体が読めてから＝札の大きさ・会話の部品の位置を測る
+  render(0);
+  window.TL = TL; window.READY = true;
+})();
+</script>
+</body>
+</html>
