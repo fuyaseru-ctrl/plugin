@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フヤセルAI【暴落リバウンド】でできること v1（説明動画の絵）</title>
+<!-- v1（2026-12-07）＝モック_v1\mock_v1.html（23コマ・12/7 本人の決めで OK）の部品と並びを、干支の video_v1.html の動き（render(t)）で動く絵にした
+     render(t) で t 秒目の絵を作る（時間で決まる）。時間割＝timeline_v1.json（build_timeline_v1.py が作る・声 Hanano＝声_Hanano_案1＋差し替え_v1 の4か所）
+     ★字幕＝この動画だけ16%（bottom:173px・12/7 本人の決め・見張りの例外は本人が入れた）。下書き_v1 は18%のままで作った物
+       絵（ChatGPT の画面・大きなカード・右のカード）は 760 より上に収める（16% の帯の上の端 799・18% の 777 のどちらにもかからない）
+     ★値は見本（〇〇〇〇・〇月〇日）か灰色の帯・銘柄と証券会社とサイトの名前は出さない・判断の言葉と値・利確の目標・100株の試算・断り書きは出さない・隅に「画面はイメージです」
+     ★中身は本人の ChatGPT で［＋］から文なし5回・銘柄2回・続き1回（試し_5回\5回の共通の表.md）＝答えの並びは rebound_plus_1・rebound_stock_1 をなぞった
+     ★「必ず上がる」に見える大きな上向きの矢印は描かない（途中の反発で安値を割ることも多い、と正直に）
+     ★モックから足した所＝スマホで選んだ後の入力欄の上の札・番号の「1」を送った後の続き（干支と同じ形・中身は灰色の行）・「そして3つの関所で」の右のカード -->
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#e9e6e3}
+*{box-sizing:border-box}
+body{font-family:"BIZ UDPGothic","Yu Gothic",sans-serif;color:#222;-webkit-font-smoothing:antialiased}
+.L{position:absolute;opacity:0;will-change:opacity,transform}
+.min{font-family:"BIZ UDPMincho","Yu Mincho",serif}
+#lab{left:60px;top:30px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:bold}
+#lab .pill{background:#c41818;color:#fff;border-radius:8px;padding:6px 16px;font-size:26px}
+#sub{left:0;right:0;bottom:173px;text-align:center}/* ★この動画だけ16%（2026-12-07 本人の決め＝見比べを見て、この動画だけ16%・決まりは18%のまま・見張りの例外はこの1ファイルだけ）。ほかの動画は18%以上（CLAUDE.md の🎬） */
+#sub span{display:inline-block;background:#fff;border-radius:16px;padding:12px 44px;font-size:62px;font-weight:bold;line-height:1.35;box-shadow:0 6px 22px rgba(0,0,0,.13);letter-spacing:.02em;white-space:nowrap}
+/* はじめに */
+#introCard{left:240px;top:120px;width:1440px;height:504px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10);text-align:center;padding-top:56px}
+#introCard img{width:120px;height:120px;border-radius:24px}
+#introCard .t1{font-size:78px;font-weight:bold;margin-top:44px;white-space:nowrap}
+#introCard .t2{font-size:54px;margin-top:34px}
+#introCard .bar{width:90px;height:6px;background:#c41818;margin:44px auto 0;border-radius:3px}
+.qc{left:160px;top:110px;width:1600px;height:440px;background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.10)}
+.qc svg{position:absolute;left:70px;top:112px}
+.qc .k{position:absolute;left:320px;top:56px;font-size:40px;color:#c41818;font-weight:bold;opacity:0}
+.qc .q{position:absolute;left:320px;font-size:60px;font-weight:bold;line-height:1.38;white-space:nowrap;opacity:0}
+#q1{top:136px}#q2{top:252px}
+#sq{top:170px;font-size:72px}
+.pillA{left:0;right:0;top:600px;text-align:center}
+.pillA span{display:inline-flex;align-items:center;gap:22px;background:#0d0d0d;color:#fff;border-radius:70px;padding:18px 56px 18px 26px;font-size:54px;font-weight:bold;white-space:nowrap}
+.pillA i{display:block;width:70px;height:70px;border-radius:50%;background:#fff;position:relative}
+.pillA i:after{content:"";position:absolute;left:17px;top:17px;width:36px;height:36px;border:7px solid #0d0d0d;border-radius:50%;box-sizing:border-box}
+/* パソコンの画面の絵（下の端 756） */
+#br{left:100px;top:96px;width:1110px;height:660px;background:#fff;border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.14);overflow:hidden}
+#br .top{position:relative;height:58px;background:#e8e4e0;display:flex;align-items:flex-end;padding:0 18px 0 22px;gap:10px;border-bottom:1px solid #e2dfdc}
+#br .dot{width:15px;height:15px;border-radius:50%;background:#cfcac5;margin-bottom:21px}
+.tab{height:50px;width:300px;margin-left:16px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;font-size:21px;background:#fff;color:#222;font-weight:bold}
+.tab .ti{width:26px;height:26px;border-radius:50%;background:#222;flex:none}
+.tab .tn{flex:1}
+#br .body{position:absolute;left:0;top:58px;width:1110px;height:602px;overflow:hidden}
+.scr{position:absolute;inset:0;opacity:0;overflow:hidden;background:#fcfcfc}
+.gside{position:absolute;left:0;top:0;bottom:0;width:240px;background:#f7f7f8;border-right:1px solid #e6e6e6;padding:24px 14px}
+.gside .ttl{font-size:27px;font-weight:bold;margin:0 0 20px 10px}
+.gside .it{display:flex;align-items:center;gap:10px;font-size:23px;padding:11px 12px;border-radius:12px;color:#222}
+.gside .it svg{display:block;flex:none}
+.gside .rl{font-size:19px;color:#999;margin:26px 0 6px 12px}
+.gside i{display:block;height:12px;border-radius:6px;background:#e4e4e4;margin:17px 12px}
+.gmain{position:absolute;left:240px;right:0;top:0;bottom:0;overflow:hidden}
+.gtog{position:absolute;left:295px;top:24px;width:280px;height:58px;border-radius:29px;background:#efefef;display:flex;padding:4px}
+.gtog div{flex:1;border-radius:25px;text-align:center;font-size:24px;line-height:50px;color:#666}
+.gtog .on{background:#fff;color:#111;font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ghead{position:absolute;left:0;right:0;text-align:center;font-size:38px}
+.gpill{position:absolute;height:92px;border:1px solid #e3e3e3;border-radius:46px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 16px 0 30px;gap:18px}
+.gpill .tx{flex:1;font-size:30px;color:#222;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.gpill .pl{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;color:#333;flex:none;margin-left:-14px}
+.send{width:62px;height:62px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.send svg{display:block}
+.caret{display:inline-block;width:3px;height:36px;background:#222;vertical-align:middle;margin-left:2px}
+#gInN{left:40px;top:250px;width:790px}
+#gInA{left:40px;top:500px;width:790px}
+.pmenu{position:absolute;left:40px;width:790px;border:1px solid #e3e3e3;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:10px;opacity:0}
+#pMenuN{top:352px}
+.pmi{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:12px;font-size:25px;color:#222;white-space:nowrap}
+.pmi svg{display:block;flex:none}
+.pmi .d{font-size:20px;color:#8a8a8a}
+.pmi .ic{width:28px;height:28px;border-radius:6px;background:#31be2d;color:#fff;font-size:17px;text-align:center;line-height:28px;font-weight:bold;flex:none}
+.chip3{display:inline-flex;align-items:center;gap:10px;color:#3d63d6;font-weight:bold;vertical-align:middle}
+.chip3 b{width:36px;height:36px;border-radius:8px;background:#31be2d;color:#fff;font-size:20px;text-align:center;line-height:36px;flex:none}
+.gfoot{position:absolute;left:0;right:0;top:480px;bottom:0;background:linear-gradient(to bottom,rgba(252,252,252,0),#fcfcfc 22px)}
+#imgNote{position:absolute;right:22px;bottom:15px;font-size:19px;color:#6b6460;opacity:0}
+/* 会話＝上から順に積む（出す時刻まで透明） */
+.cv{position:absolute;left:40px;top:0;width:790px;padding-top:24px}
+.cv>*{opacity:0}
+.ub{display:flex;width:fit-content;margin:0 0 22px auto;background:#ece5fb;border-radius:26px;align-items:center;gap:12px;font-size:30px;padding:12px 28px;white-space:nowrap}
+.at{font-size:28px;line-height:1.5;margin-bottom:16px}
+.ah{font-size:28px;font-weight:bold;margin-bottom:8px;white-space:nowrap}
+.gl{margin-bottom:12px}
+.gl i{display:block;height:22px;border-radius:11px;background:#e6e6e6;margin-bottom:16px;width:0}
+.gb{display:inline-block;width:170px;height:18px;border-radius:9px;background:#d8d8d8;vertical-align:middle;margin:0 8px}
+#ansA1,#ansC1{white-space:nowrap}
+/* 表 */
+.tb{border:1px solid #dedede;border-radius:14px;overflow:hidden;background:#fff}
+.tb .th{background:#f3f3f3;font-size:24px;font-weight:bold;height:44px;padding:0 18px;display:flex;align-items:center;white-space:nowrap}
+.tb .tbr{display:grid;grid-template-columns:330px 1fr;height:44px;align-items:center;border-top:1px solid #ececec;font-size:25px;padding:0 18px;white-space:nowrap}
+.tb .tbr span{font-weight:bold;color:#444}
+.tb .tbr i{display:block;height:16px;border-radius:8px;background:#e2e2e2}
+.tb .tbr i.g{background:#d0d0d0}
+.tb .tbr em{font-style:normal;font-weight:bold;color:#222}
+.tbK .tbr{grid-template-columns:300px 1fr 170px}
+.tbK .tbr.hd{background:#f3f3f3;border-top:none}
+.tbK .tbr.hd span{color:#666;font-size:22px}
+.tbK .tbr i{width:120px}
+.tbK .tbr.ft{background:#fbf8f4}
+#k2R .tbr,#k2F{opacity:0}
+.tg{font-style:normal;display:inline-block;font-size:21px;font-weight:bold;border-radius:16px;padding:0 16px;line-height:30px}
+.tgP{background:#efe7dc;color:#7a5a34}
+.tg2{display:inline-block;font-size:23px;font-weight:bold;border-radius:18px;padding:0 16px;line-height:36px;background:#efe7dc;color:#7a5a34;margin-right:10px;white-space:nowrap}
+#buyE .tg2,#rcvC .tg2{opacity:0}
+/* 数字の札・関所のカード */
+.crd2{border:1px solid #dedede;border-radius:16px;background:#fff;padding:14px 22px}
+.crd2 .row1{font-size:22px;color:#666;font-weight:bold;white-space:nowrap}
+.pr{display:flex;align-items:baseline;gap:14px;white-space:nowrap;margin-top:2px}
+.pr b{font-size:40px}
+.pr span{font-size:22px;color:#777}
+.row{height:44px;display:flex;align-items:center;font-size:25px;white-space:nowrap}
+.lb,.lb2{font-weight:bold;color:#444;margin-right:4px}
+.tiles{display:flex;gap:16px;margin-top:10px}
+.tile{width:240px;border:1px solid #dedede;border-radius:14px;padding:10px 18px 12px;background:#fff}
+.tile .lb{font-size:22px;color:#666;font-weight:bold;white-space:nowrap}
+.tile i{display:block;height:24px;width:150px;border-radius:12px;background:#d8d8d8;margin-top:10px}
+.tile .tv{font-size:28px;font-weight:bold;color:#c41818;margin-top:2px;white-space:nowrap}
+#gauge{display:block;margin-top:12px}
+.kcard{border:1px solid #dedede;border-radius:16px;background:#fff;padding:12px 22px 14px}
+.kh{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:bold;height:46px;white-space:nowrap}
+.kh b{background:#c41818;color:#fff;border-radius:10px;padding:0 14px;font-size:24px;line-height:38px}
+.kcard .tb{margin-top:6px}
+.sig{display:inline-block;border:3px solid #e08a1e;color:#8a4b00;background:#fff8ee;border-radius:12px;font-size:25px;font-weight:bold;padding:0 14px;line-height:38px;white-space:nowrap}
+#jA2{opacity:0}
+.boxes3{display:flex;gap:14px}
+.b3{flex:1;border:1px solid #dedede;border-radius:14px;background:#fff;padding:10px 16px 14px}
+.b3 .n{font-size:21px;color:#777;font-weight:bold;white-space:nowrap}
+.b3 .w{font-size:26px;font-weight:bold;white-space:nowrap}
+.b3 i{display:block;height:20px;width:130px;border-radius:10px;background:#d8d8d8;margin-top:10px}
+.drow{display:flex;align-items:center;gap:12px;height:46px;font-size:25px;white-space:nowrap}
+.drow .tg{min-width:96px;text-align:center}
+.nq{display:flex;align-items:center;gap:16px;font-size:27px;height:58px;white-space:nowrap}
+.nq b{width:44px;height:44px;border-radius:50%;background:#c41818;color:#fff;font-size:24px;text-align:center;line-height:44px;flex:none}
+.nqf{font-size:24px;color:#555;margin-top:20px;white-space:nowrap}
+/* 大きなカード（下の端 750） */
+.big{left:310px;top:36px;width:1300px;height:714px;background:#fff;border-radius:30px;box-shadow:0 18px 50px rgba(0,0,0,.10);padding:34px 90px}
+.big .k{font-size:34px;color:#c41818;font-weight:bold;text-align:center}
+.big .t{font-size:62px;text-align:center;margin-top:14px;white-space:nowrap}
+.big .bar{width:90px;height:6px;background:#c41818;margin:16px auto 24px;border-radius:3px}
+.big .note{position:absolute;right:30px;bottom:16px;font-size:20px;color:#8a817a}
+.big svg{position:absolute}
+.big svg g{opacity:0}
+.mk{background:linear-gradient(transparent 55%,#ffe27a 55%)}
+#ideaSvg,#zoomSvg{left:90px;top:214px}
+/* お金を3つに・降りる所・取り組むなら（同じ高さの箱を並べる） */
+.bxs{position:absolute;left:90px;right:90px;top:236px;display:flex;gap:40px}
+.bx{flex:1;height:360px;border:3px solid #e3ddd6;border-radius:24px;background:#fbf8f4;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.bx .n{display:block;flex:none;width:76px;height:76px;border-radius:50%;background:#c41818;color:#fff;font-size:42px;font-weight:bold;line-height:76px}
+.bx svg{position:static;display:block;margin:6px auto 0}
+.bx .t{font-size:44px;font-weight:bold;margin-top:26px;white-space:nowrap;text-align:center}
+.bx .s{font-size:30px;color:#6b625b;margin-top:16px;white-space:nowrap}
+.bx .v{display:block;width:200px;height:28px;border-radius:14px;background:#d8d8d8;margin:20px auto 0}
+/* 右の説明のカード */
+.co{left:1262px;top:230px;width:590px;background:#fff;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.10);border-left:12px solid #c41818;padding:30px 34px}
+.co .k{font-size:28px;color:#c41818;font-weight:bold;margin-bottom:6px}
+.co .b{font-size:50px;font-weight:bold;line-height:1.4;white-space:nowrap}
+.co .s{font-size:30px;color:#555;margin-top:12px;line-height:1.5;white-space:nowrap}
+/* スマホの画面（干支の部品・右に出す。下の端 756） */
+#ph{left:1544px;top:92px;width:360px;height:664px;background:#1b1b1b;border-radius:48px;padding:12px;box-shadow:0 22px 60px rgba(0,0,0,.22)}
+#ph .scrn{position:relative;width:100%;height:100%;background:#fcfcfc;border-radius:38px;overflow:hidden}
+.pnotch{position:absolute;left:50%;top:10px;width:90px;height:22px;margin-left:-45px;background:#1b1b1b;border-radius:11px}
+.phd{position:absolute;left:0;right:0;top:46px;text-align:center;font-size:24px;font-weight:bold}
+.pnote{position:absolute;right:18px;top:84px;font-size:14px;color:#6b6460}
+.pmid{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:24px;color:#333}
+.ppill{position:absolute;left:12px;right:12px;bottom:20px;height:62px;border:1px solid #e3e3e3;border-radius:31px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 9px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ppl{width:44px;height:44px;border-radius:50%;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:30px;color:#333;flex:none}
+.ptx{flex:1;font-size:18px;color:#aaa;white-space:nowrap;overflow:hidden}
+.psend{width:42px;height:42px;border-radius:50%;background:#8d5cf6;display:flex;align-items:center;justify-content:center;flex:none}
+#pChip{position:absolute;left:12px;bottom:94px;display:flex;align-items:center;gap:7px;background:#eef3ff;color:#3d63d6;font-weight:bold;font-size:15px;border-radius:16px;padding:6px 10px;white-space:nowrap;opacity:0}/* 名前が長い＝15px で画面の幅に収める */
+.psheet{position:absolute;left:0;right:0;bottom:0;height:330px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.14);padding:14px 16px;opacity:0}
+.phandle{width:56px;height:6px;border-radius:3px;background:#ddd;margin:0 auto}
+.pv{position:absolute;left:14px;right:14px;top:38px}
+.prow{display:flex;align-items:center;gap:12px;height:56px;padding:0 10px;border-radius:12px;font-size:21px;white-space:nowrap}
+.pic{display:block;width:30px;height:30px;border-radius:8px;background:#e6e6e6;flex:none}
+.pbar{display:block;height:16px;border-radius:8px;background:#e4e4e4}
+.pgt{margin-left:auto;font-size:28px;color:#999}
+.ptl{font-size:22px;font-weight:bold;margin:0 0 6px 10px;height:34px}
+#pV2{opacity:0}
+#pV2 .prow{font-size:17px;gap:8px}/* 名前が長い（フヤセルAI【暴落リバウンド】）＝17px で画面の幅に収める */
+#ph .ic,#pChip b{width:28px;height:28px;border-radius:7px;background:#31be2d;color:#fff;font-size:17px;text-align:center;line-height:28px;font-weight:bold;flex:none}
+#pChip b{width:24px;height:24px;font-size:15px;line-height:24px}
+#ripP{left:0;top:0;width:70px;height:70px;border-radius:50%;border:5px solid #c41818}
+/* スマホの順番を大きな字で（スマホで動画を見ると、スマホの絵の中の字は小さすぎるため）＝押す所に合わせて赤くなる */
+#pSteps{left:1222px;top:236px;width:310px}
+.psr{display:flex;align-items:center;gap:14px;height:76px;font-size:40px;font-weight:bold;color:#b9b0a8;white-space:nowrap}
+.psr b{width:56px;height:56px;border-radius:50%;background:#d3cbc3;color:#fff;font-size:30px;line-height:56px;text-align:center;flex:none}
+#ps3{font-size:34px}/* 「暴落リバウンド」は7字＝少し小さく */
+.psr.cur{color:#c41818}.psr.cur b{background:#c41818}
+.psr.done{color:#333}.psr.done b{background:#333}
+.psa{height:34px;padding-left:16px}
+/* 赤い枠・指 */
+#ring{left:0;top:0;border:7px solid #c41818;border-radius:24px;box-shadow:0 0 0 8px rgba(196,24,24,.18)}
+#cur{left:0;top:0;width:54px;height:54px}
+#rip{left:0;top:0;width:90px;height:90px;border-radius:50%;border:6px solid #c41818}
+/* まとめ・終わり */
+#end{left:0;top:0;width:1920px;height:1080px;background:#e9e6e3;text-align:center}
+#end img{width:150px;height:150px;border-radius:30px;margin-top:220px}
+#end .t{font-size:84px;font-weight:bold;margin-top:30px;white-space:nowrap}
+#end .s{font-size:44px;color:#555;margin-top:18px}
+</style>
+</head>
+<body>
+<!-- はじめに -->
+<div class="L" id="introCard"><img src="assets/huya.png" alt=""><div class="t1">フヤセルAI【暴落リバウンド】</div><div class="t2">で、できること</div><div class="bar"></div></div>
+<div class="L qc" id="qCard">
+  <svg class="qic" width="200" height="210" viewBox="0 0 200 210"></svg>
+  <div class="k" id="qK">そんな疑問、ありませんか</div>
+  <div class="q" id="q1">「今の下げは、拾っていい暴落？」</div>
+  <div class="q" id="q2">「いつ拾って、いつ降りる？」</div>
+</div>
+<div class="L pillA" id="ansPill"><span><i></i>暴落リバウンドの考え方で、ChatGPTが答えます</span></div>
+
+<!-- パソコンの画面の絵 -->
+<div class="L" id="br">
+  <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="tab"><span class="ti"></span><span class="tn">ChatGPT</span></div><div id="imgNote">画面はイメージです</div></div>
+  <div class="body">
+    <!-- 新しいチャット：＋から選んで、何も打たずに送る -->
+    <div class="scr" id="sNew">
+      <div class="gside"><div class="ttl">ChatGPT</div>
+        <div class="it"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 21 L4 17 L16 5 L20 9 L8 21 Z M14 7 L18 11" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></svg><span>新しいチャット</span></div>
+        <div class="rl">最近</div><i style="width:80%"></i><i style="width:62%"></i><i style="width:74%"></i><i style="width:55%"></i></div>
+      <div class="gmain">
+        <div class="gtog"><div class="on">Chat</div><div>Work</div></div>
+        <div class="ghead" style="top:150px">準備ができたらどうぞ。</div>
+        <div class="gpill" id="gInN"><span class="pl" id="gPlusN">＋</span><span class="tx" id="inN"></span><span class="send" id="gSendN"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="pmenu" id="pMenuN">
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M17 8 L9.5 15.5 a2.5 2.5 0 0 0 3.5 3.5 L20.5 11.5 a5 5 0 0 0 -7 -7 L6 12 a7 7 0 0 0 10 10 L22 16" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg><span>写真やファイルを追加</span><span class="d">コンピューターからアップロード</span></div>
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="5" fill="#5ab0f0"/><circle cx="17" cy="9" r="3.5" fill="#ffd34d"/><path d="M2 20 L10 12 L18 20 L24 15 L24 24 L2 24 Z" fill="#3a8fd6"/></svg><span>画像を作成</span><span class="d">何でも視覚化</span></div>
+          <div class="pmi"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#22a6d8" stroke-width="2.2"/><ellipse cx="13" cy="13" rx="4.5" ry="10" fill="none" stroke="#22a6d8" stroke-width="2"/><path d="M3 13 H23" stroke="#22a6d8" stroke-width="2"/></svg><span>ウェブ検索</span><span class="d">リアルタイムのニュースや情報を検索</span></div>
+          <div class="pmi"><span class="ic">フ</span><span>フヤセルAI【PRO】</span></div>
+          <div class="pmi" id="pItemN"><span class="ic">フ</span><span>フヤセルAI【暴落リバウンド】</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- 会話：1行目の判断 → 下げの深さ → 関所1〜3 → 判断と合図 → お金を3つに → 買う物 → 降りる → 取り組むなら → 確かめた所 → 次に聞くと良いこと → 銘柄を送る → 銘柄の答え → 番号で続き -->
+    <div class="scr" id="sConv">
+      <div class="gside"><div class="ttl">ChatGPT</div>
+        <div class="it"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 21 L4 17 L16 5 L20 9 L8 21 Z M14 7 L18 11" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></svg><span>新しいチャット</span></div>
+        <div class="rl">最近</div><i style="width:70%"></i><i style="width:80%"></i><i style="width:62%"></i><i style="width:74%"></i></div>
+      <div class="gmain">
+        <div class="cv" id="cvA">
+          <div class="ub" id="ubA1"><span class="chip3"><b>フ</b>フヤセルAI【暴落リバウンド】</span></div>
+          <div class="at" id="ansA1"><b>今の日経平均は【<span class="gb" style="width:250px"></span>】と判断します。</b></div>
+          <div class="gl" id="glA"><i data-w="94"></i></div>
+          <div class="at" id="depE"><div class="ah">リバウンド作戦メモ</div>
+            <div class="crd2" id="depC">
+              <div class="row1">日経平均株価　〇月〇日 終値</div>
+              <div class="pr"><b>〇〇,〇〇〇円</b><span>前日比</span><span class="gb" style="width:120px"></span></div>
+              <div class="tiles"><div class="tile"><div class="lb">高値からの下げ</div><i></i></div><div class="tile"><div class="lb">暴落の目安</div><div class="tv">−20%</div></div></div>
+              <svg id="gauge" width="740" height="92" viewBox="0 0 740 92"></svg>
+            </div>
+          </div>
+          <div class="at" id="k1E"><div class="kcard">
+            <div class="kh"><b>関所①</b>原因の型</div>
+            <div class="row" id="k1T"><span class="lb">型：</span><span class="gb" style="width:300px"></span></div>
+            <div class="gl" id="k1G"><i data-w="92"></i><i data-w="58"></i></div></div></div>
+          <div class="at" id="k2E"><div class="kcard">
+            <div class="kh" id="k2H"><b>関所②</b>恐怖の温度</div>
+            <div class="tb tbK" id="k2T">
+              <div class="tbr hd"><span>物差し</span><span>今</span><span>目安</span></div>
+              <div id="k2R">
+                <div class="tbr"><span>日経VI</span><i></i><em>50超</em></div>
+                <div class="tbr"><span>信用評価損益率</span><i></i><em>−20%以下</em></div>
+                <div class="tbr"><span>25日線からの下げ</span><i></i><em>−15%以下</em></div>
+                <div class="tbr"><span>騰落レシオ</span><i></i><em>70以下</em></div>
+              </div>
+              <div class="tbr ft" id="k2F"><span>そろった数</span><em>〇／4</em><span></span></div>
+            </div></div></div>
+          <div class="at" id="k3E"><div class="kcard">
+            <div class="kh"><b>関所③</b>止まった印</div>
+            <div class="gl" id="k3G"><i data-w="90"></i><i data-w="64"></i></div>
+            <div class="row"><span class="lb">底打ち：</span><span class="gb" style="width:220px"></span></div></div></div>
+          <div class="at" id="jA">
+            <div class="row" id="jA1"><span class="lb">判断：</span>【<span class="gb" style="width:380px"></span>】</div>
+            <div class="row" id="jA2"><span class="lb">動き出す合図：</span><span class="sig" id="jSig">日経VIが〇〇を超えたら</span></div></div>
+          <div class="at" id="planE"><div class="ah">リバウンド作戦</div>
+            <div class="boxes3" id="planB">
+              <div class="b3"><div class="n">第1弾</div><div class="w">恐怖のピーク</div><i></i></div>
+              <div class="b3"><div class="n">第2弾</div><div class="w">底打ちの確認</div><i></i></div>
+              <div class="b3"><div class="n">第3弾</div><div class="w">二番底への備え</div><i></i></div>
+            </div></div>
+          <div class="at" id="buyE"><div class="row"><span class="lb">買う物：</span><span class="tg2" id="bt1">日経平均のETF</span><span class="tg2" id="bt2">暴落前の主役株</span><span class="tg2" id="bt3">自社株買いの株</span></div></div>
+          <div class="at" id="exitE"><div class="row"><span class="lb">降りる：</span><span class="tg2">半分売る目安</span><span class="gb" style="width:100px"></span><span class="tg2">損切りの線</span><span class="gb" style="width:100px"></span></div></div>
+          <div class="at" id="doE"><div class="ah">取り組むなら</div>
+            <div class="drow"><em class="tg tgP">今日</em><span class="gb" style="width:260px;margin:0"></span></div>
+            <div class="drow"><em class="tg tgP">準備</em>暴落したら買う10銘柄と、使うお金の上限</div>
+            <div class="drow"><em class="tg tgP">やらない</em>一度に全部、入れない</div></div>
+          <div class="at" id="kakE"><div class="ah">確かめた所</div><div class="gl"><i data-w="92"></i><i data-w="66"></i></div></div>
+          <div class="at" id="nextE"><div class="ah">次に聞くと良いこと</div>
+            <div id="nqsE">
+              <div class="nq"><b>1</b>暴落したら買う、10銘柄</div>
+              <div class="nq"><b>2</b>二番底の、見極め方</div>
+              <div class="nq"><b>3</b>次の暴落が起きる、見込み</div></div>
+            <div class="nqf">番号を送るか、ボタンをタップで続きを答えます</div></div>
+          <div class="ub" id="ubA2">〇〇〇〇</div>
+          <div class="at" id="ansC1"><b>〇〇〇〇 〇〇｜暴落リバウンド分析</b></div>
+          <div class="at" id="jC"><div class="row"><span class="lb2">判断：</span>【<span class="gb" style="width:380px"></span>】</div></div>
+          <div class="at" id="stkC"><div class="crd2">
+            <div class="pr"><b>〇,〇〇〇円</b><span>〇月〇日 終値</span></div>
+            <div class="tiles"><div class="tile"><div class="lb">高値からの下げ</div><i></i></div><div class="tile"><div class="lb">信用買い残</div><i></i></div><div class="tile"><div class="lb">信用倍率</div><i></i></div></div></div></div>
+          <div class="at" id="rcvC"><div class="row"><span class="lb">戻りやすさ：</span><span class="tg2">暴落前の主役か</span><span class="tg2">信用買い残</span><span class="tg2">自社株買い</span></div></div>
+          <div class="at" id="trC"><div class="tb"><div class="th">〇〇の売買作戦</div>
+            <div class="tbr"><span>買い検討ライン</span><i class="g" style="width:260px"></i></div>
+            <div class="tbr"><span>反発確認ライン</span><i class="g" style="width:200px"></i></div>
+            <div class="tbr"><span>逆指値の参考</span><i class="g" style="width:220px"></i></div></div></div>
+          <div class="gl" id="glC2"><i data-w="86"></i><i data-w="58"></i></div>
+          <div class="at" id="nextD"><div class="ah">次に聞くと良いこと</div>
+            <div id="nqsD">
+              <div class="nq"><b>1</b>暴落したら買う、10銘柄</div>
+              <div class="nq"><b>2</b>二番底の、見極め方</div>
+              <div class="nq"><b>3</b>次の暴落が起きる、見込み</div></div>
+            <div class="nqf">番号を送るか、ボタンをタップで続きを答えます</div></div>
+          <div class="ub" id="ubA4">1</div>
+          <div class="at" id="ansE"><div class="ah">暴落したら買う、10銘柄</div><div class="gl"><i data-w="95"></i><i data-w="87"></i><i data-w="66"></i></div></div>
+        </div>
+        <div class="gfoot"></div>
+        <div class="gpill" id="gInA"><span class="pl">＋</span><span class="tx" id="inA"></span><span class="md" style="font-size:24px;color:#999">Medium ⌄</span><span class="send" id="gSendA"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 右の説明（data-a〜data-b＝出している字幕の番号・0から） -->
+<div class="L co" data-a="8" data-b="9"><div class="k">使い方</div><div class="b">「＋」から選んで</div><div class="s">何も打たずに、<br>送信の↑を押すだけ</div></div>
+<div class="L co" data-a="12" data-b="13"><div class="k">答えるのは</div><div class="b">拾ってよい<br>暴落か</div><div class="s">結論を、最初の1行に</div></div>
+<div class="L co" data-a="21" data-b="21"><div class="k">まず</div><div class="b">下げの深さ</div><div class="s">本物の暴落かを測る</div></div>
+<div class="L co" data-a="22" data-b="22"><div class="k">そして</div><div class="b">3つの関所</div><div class="s">1つずつ、確かめる</div></div>
+<div class="L co" data-a="23" data-b="23"><div class="k">関所1</div><div class="b">下げの<br>原因の型</div><div class="s">出来事・景気・構造の<br>3つの型で見る</div></div>
+<div class="L co" data-a="24" data-b="26"><div class="k">関所2</div><div class="b">恐怖の温度</div><div class="s">4つの物差しが、<br>いくつそろったか</div></div>
+<div class="L co" data-a="27" data-b="27"><div class="k">関所3</div><div class="b">下げが<br>止まった印</div><div class="s">底打ちを確かめる</div></div>
+<div class="L co" data-a="28" data-b="29"><div class="k">判断は</div><div class="b">3つの段階</div><div class="s">動き出す合図も、<br>数字で</div></div>
+<div class="L co" data-a="30" data-b="31"><div class="k">いちばん大事な</div><div class="b">一度に全部<br>入れない</div><div class="s">お金を3つに分ける</div></div>
+<div class="L co" data-a="35" data-b="37"><div class="k">買う物は</div><div class="b">3つ</div><div class="s">ETF・主役株・<br>自社株買い</div></div>
+<div class="L co" data-a="40" data-b="41"><div class="k">銘柄も聞ける</div><div class="b">銘柄名か<br>コードを送る</div><div class="s">打って送るだけ</div></div>
+<div class="L co" data-a="42" data-b="42"><div class="k">答えるのは</div><div class="b">高値からの<br>下げ</div><div class="s">戻りやすさも</div></div>
+<div class="L co" data-a="43" data-b="44"><div class="k">答えるのは</div><div class="b">買う所と<br>降りる所の表</div><div class="s">損切りの線まで</div></div>
+<div class="L co" data-a="45" data-b="46"><div class="k">続きは番号で</div><div class="b">番号を<br>送るだけ</div><div class="s">答えの最後の<br>3つから</div></div>
+
+<!-- 暴落リバウンドとは（ふだんは休む・本物の暴落の時だけ） -->
+<div class="L big" id="ideaCard"><div class="k">暴落リバウンドとは</div><div class="t min"><span id="ideaTT">本物の暴落の時だけ、戻りを拾う</span></div><div class="bar"></div>
+  <svg id="ideaSvg" width="1120" height="470" viewBox="0 0 1120 470"></svg>
+  <div class="note">図はイメージです</div>
+</div>
+<!-- 途中の反発 → また安値を割る → 物差しで確かめる -->
+<div class="L big" id="zoomCard"><div class="k">暴落リバウンドとは</div><div class="t min"><span id="zoomTT">拾う合図は、物差しで確かめる</span></div><div class="bar"></div>
+  <svg id="zoomSvg" width="1120" height="470" viewBox="0 0 1120 470"></svg>
+  <div class="note">図はイメージです</div>
+</div>
+<!-- お金を3つに分ける（同じ高さ・金額なし） -->
+<div class="L big" id="splitCard"><div class="k">お金を3つに分ける</div><div class="t min"><span id="splitTT">一度に全部、入れない</span></div><div class="bar"></div>
+  <div class="bxs">
+    <div class="bx" id="sx1"><span class="n">1</span><div class="t">恐怖のピーク</div><div class="s">3分の1</div><i class="v"></i></div>
+    <div class="bx" id="sx2"><span class="n">2</span><div class="t">底打ちの確認</div><div class="s">3分の1</div><i class="v"></i></div>
+    <div class="bx" id="sx3"><span class="n">3</span><div class="t">二番底への備え</div><div class="s">3分の1</div><i class="v"></i></div>
+  </div>
+  <div class="note">金額は、答えのたびに出ます・図はイメージです</div>
+</div>
+<!-- 降りる所 -->
+<div class="L big" id="exitCard"><div class="k">降りる所</div><div class="t min"><span id="exitTT">買う前に、決めておく</span></div><div class="bar"></div>
+  <div class="bxs">
+    <div class="bx" id="ex1"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#7a6f66" stroke-width="6"/><path d="M60 10 A50 50 0 0 1 60 110 Z" fill="#c41818"/></svg><div class="t">半分売る目安</div><div class="s">値は、答えのたびに</div><i class="v"></i></div>
+    <div class="bx" id="ex2"><svg width="120" height="120" viewBox="0 0 120 120"><path d="M10 40 H110" stroke="#555" stroke-width="6"/><path d="M10 92 H110" stroke="#c41818" stroke-width="6" stroke-dasharray="16 10"/><path d="M84 50 V80 M72 68 L84 82 L96 68" stroke="#c41818" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">損切りの線</div><div class="s">値は、答えのたびに</div><i class="v"></i></div>
+  </div>
+  <div class="note">図はイメージです</div>
+</div>
+<!-- 取り組むなら（ふだんの準備） -->
+<div class="L big" id="doCard"><div class="k">取り組むなら</div><div class="t min"><span id="doTT">ふだんから、決めておく</span></div><div class="bar"></div>
+  <div class="bxs">
+    <div class="bx" id="dx1"><svg width="120" height="120" viewBox="0 0 120 120"><rect x="18" y="8" width="84" height="104" rx="10" fill="#fff" stroke="#7a6f66" stroke-width="6"/><path d="M34 34 H86 M34 56 H86 M34 78 H70" stroke="#7a6f66" stroke-width="6" stroke-linecap="round"/></svg><div class="t">暴落したら買う10銘柄</div></div>
+    <div class="bx" id="dx2"><svg width="120" height="120" viewBox="0 0 120 120"><rect x="10" y="28" width="100" height="72" rx="12" fill="#fff" stroke="#7a6f66" stroke-width="6"/><path d="M10 48 H110" stroke="#7a6f66" stroke-width="6"/><rect x="74" y="60" width="26" height="20" rx="6" fill="#c41818"/></svg><div class="t">使うお金の上限</div></div>
+  </div>
+  <div class="note">図はイメージです</div>
+</div>
+
+<!-- まとめ -->
+<div class="L qc" id="sumCard">
+  <svg class="qic" width="200" height="210" viewBox="0 0 200 210"></svg>
+  <div class="k" id="sK">まとめ</div>
+  <div class="q" id="sq">いつ拾って、いつ降りるか。</div>
+</div>
+<div class="L pillA" id="sumPill"><span><i></i>本物の暴落が来たら、物差しで</span></div>
+<div class="L" id="end"><img src="assets/huya.png" alt=""><div class="t">フヤセルAI【暴落リバウンド】</div><div class="s">暴落の時の味方に</div></div>
+
+<!-- スマホの画面：＋ → プラグイン → 暴落リバウンド -->
+<div class="L" id="ph"><div class="scrn">
+  <div class="pnotch"></div><div class="phd">ChatGPT</div><div class="pnote">画面はイメージです</div>
+  <div class="pmid">準備ができたらどうぞ。</div>
+  <div id="pChip"><b>フ</b>フヤセルAI【暴落リバウンド】</div>
+  <div class="ppill"><span class="ppl" id="pPlus">＋</span><span class="ptx">質問してみましょう</span><span class="psend"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 26 V5 M6 13 L15 4 L24 13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  <div class="psheet" id="pSheet"><div class="phandle"></div>
+    <div class="pv" id="pV1">
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:120px"></b></div>
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:92px"></b></div>
+      <div class="prow"><i class="pic"></i><b class="pbar" style="width:140px"></b></div>
+      <div class="prow" id="pRowPlug"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 9 h6 a3 3 0 1 1 6 0 h6 v6 a3 3 0 1 0 0 6 v6 h-18 Z" fill="none" stroke="#444" stroke-width="2.2" stroke-linejoin="round"/></svg><span>プラグイン</span><span class="pgt">›</span></div>
+    </div>
+    <div class="pv" id="pV2">
+      <div class="ptl">プラグイン</div>
+      <div class="prow"><span class="ic">フ</span><span>フヤセルAI【PRO】</span></div>
+      <div class="prow" id="pRowU"><span class="ic">フ</span><span>フヤセルAI【暴落リバウンド】</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="L" id="ripP"></div>
+<div class="L" id="pSteps">
+  <div class="psr" id="ps1"><b>1</b>「＋」</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps2"><b>2</b>プラグイン</div>
+  <div class="psa"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 V28 M4 20 L12 30 L20 20" stroke="#c9bfb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="psr" id="ps3"><b>3</b>暴落リバウンド</div>
+</div>
+
+<div class="L" id="ring"></div>
+<div class="L" id="rip"></div>
+<div class="L" id="cur"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M8 4 L8 44 L18 34 L26 50 L34 46 L26 31 L41 31 Z" fill="#111" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+<div class="L" id="lab"><span class="pill">フヤセルAI【暴落リバウンド】</span><span id="labT"></span></div>
+<div class="L" id="sub"><span id="subT"></span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const win = (t, a, b, fi = .35, fo = .35) => Math.max(0, Math.min(eo((t - a) / fi), eo((b - t) / fo)));
+function S(el, o, x = 0, y = 0, s = 1) { el.style.opacity = o.toFixed(3); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; }
+function up(sel, a, d = 14, dur = .35) { const k = eo((T0 - a) / dur); S($(sel), k, 0, (1 - k) * d); return k; }
+// SVG の中の部品＝透け具合だけ（transform は SVG の属性と混ぜない）
+function fade(sel, a, dur = .35) { const k = eo((T0 - a) / dur); $(sel).style.opacity = k.toFixed(3); return k; }
+// 線を引く（pathLength=1 の線を、a から dur 秒かけて描く）
+function drawLine(sel, a, dur) { const k = eio((T0 - a) / dur); const e = $(sel); e.style.strokeDashoffset = (1 - k).toFixed(4); e.style.opacity = k > 0 ? 1 : 0; }
+// 灰色の行が伸びる（書いている所）
+function grow(sel, a, step = .45, dur = .8) { $$(sel + ' i').forEach((e, i) => { const w = +e.dataset.w; e.style.width = (w * eio((T0 - a - i * step) / dur)).toFixed(1) + '%'; }); }
+let TL, CAP, CH, M, T0 = 0;
+const cs = i => CAP[i].start, ce = i => CAP[i].end;
+function rectOf(sel) { const r = $(sel).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }
+// 会話の中の部品の、会話の頭からの高さ（送る位置を部品の位置から決める＝絵を直しても送る先がずれない）
+function Y(sel, m = 24) { return Math.round($(sel).getBoundingClientRect().top - $('#cvA').getBoundingClientRect().top - m); }
+let RINGS, INRINGS, CURP, CURV, CLICKS, T, SCRA, P, CARD;
+const N0 = 'はじめに', N1 = '使い方', N2 = '暴落リバウンドとは', N3 = '3つの関所', N4 = '買い方と降りる所', N5 = '銘柄も聞ける', N6 = 'まとめ';
+const RED = '#c41818', BLUE = '#2c5aa0', GR = '#8a817a';
+const FG = 'font-family="BIZ UDPGothic,Yu Gothic,sans-serif"';
+const PL = 'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"';
+function draw() {
+  // 問いのカードの絵＝下がる線（途中で小さく戻る）＋「？」（モックと同じ）
+  const qi = `<rect x="8" y="8" width="184" height="190" rx="18" fill="#fbf8f4" stroke="#d9cfc4" stroke-width="5"/>` +
+    `<path d="M88 44 L118 92 L132 80 L170 156" stroke="${RED}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M88 170 H178" stroke="#c9bfb4" stroke-width="4"/>` +
+    `<text x="26" y="150" font-size="80" font-weight="bold" fill="${BLUE}" ${FG}>?</text>`;
+  $$('.qic').forEach(e => { e.innerHTML = qi; });
+  // 下げの目盛り（通常 → 準備 −10% → 暴落本番 −20%）・今の位置は答えのたびに出る＝印は置かない（モックと同じ）
+  let g = '';
+  [['通常', 0, 240, '#ece8e3', '#6b625b'], ['準備', 240, 240, '#f6e3c8', '#8a4b00'], ['暴落本番', 480, 260, '#f6d0d0', RED]].forEach(([t, x, w, f, c]) => {
+    g += `<rect x="${x}" y="4" width="${w}" height="44" fill="${f}"/><text x="${x + w / 2}" y="35" text-anchor="middle" font-size="23" font-weight="bold" fill="${c}" ${FG}>${t}</text>`;
+  });
+  g += `<rect x="0.5" y="4.5" width="739" height="43" rx="8" fill="none" stroke="#d9cfc4" stroke-width="1.5"/>`;
+  g += `<path d="M240 0 V54 M480 0 V54" stroke="#9a8f86" stroke-width="3"/>`;
+  g += `<text x="240" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#6b625b" ${FG}>高値から −10%</text>`;
+  g += `<text x="480" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="${RED}" ${FG}>−20%</text>`;
+  $('#gauge').innerHTML = g;
+  // 暴落リバウンドとは＝ふだん（休む）と、本物の暴落（拾う）の2つの区切り。線は形だけ・値は無し
+  //   線はモックの1本を3つに分けた（ふだんの横ばい → 本物の暴落の下げ → 戻り）＝言葉に合わせて順に引く
+  let a = '';
+  a += `<g id="iA"><rect x="0" y="40" width="560" height="380" rx="20" fill="#f3f0ec"/>` +
+    `<text x="280" y="100" text-anchor="middle" font-size="40" font-weight="bold" fill="#6b625b" ${FG}>ふだんは、株を休む</text></g>`;
+  a += `<g id="iB"><rect x="580" y="40" width="540" height="380" rx="20" fill="#fbecec"/>` +
+    `<text x="850" y="100" text-anchor="middle" font-size="40" font-weight="bold" fill="${RED}" ${FG}>本物の暴落の時だけ</text></g>`;
+  a += `<g id="iW"><text x="280" y="392" text-anchor="middle" font-size="30" fill="${GR}" ${FG}>数年に1度を、待つ</text></g>`;
+  a += `<g id="iL" style="opacity:1">` +
+    `<path id="iL1" d="M30 230 C 90 210, 140 250, 200 226 S 300 200, 360 222 S 470 206, 560 196" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    `<path id="iL2" d="M560 196 C 600 192, 640 200, 680 270 S 740 380, 790 372" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    `<path id="iL3" d="M790 372 C 840 366, 900 300, 960 286 S 1060 270, 1100 262" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+  a += `<g id="iD"><circle cx="790" cy="372" r="16" fill="${RED}"/>` +
+    `<rect x="830" y="356" width="200" height="50" rx="25" fill="${RED}"/><text x="930" y="391" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff" ${FG}>戻りを拾う</text></g>`;
+  $('#ideaSvg').innerHTML = a;
+  // 途中の反発（また安値を割ることも）→ 底 → 物差しで確かめる＝線はモックの1本を4つに分けた
+  let z = '';
+  z += `<g id="zL" style="opacity:1">` +
+    `<path id="zL1" d="M20 40 C 120 60, 200 150, 300 250 C 330 278, 360 300, 390 296" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    `<path id="zL2" d="M390 296 C 420 290, 440 236, 470 232" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    `<path id="zL3" d="M470 232 C 500 230, 520 270, 560 320 S 660 420, 710 418" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    `<path id="zL4" d="M710 418 C 760 414, 820 360, 880 340 S 1010 310, 1100 300" ${PL} stroke="#444" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+  z += `<g id="zLow"><path d="M390 296 H800" stroke="#9a8f86" stroke-width="3" stroke-dasharray="10 8"/><text x="808" y="305" font-size="26" font-weight="bold" fill="${GR}" ${FG}>安値</text></g>`;
+  z += `<g id="zB"><circle cx="470" cy="232" r="46" fill="none" stroke="${BLUE}" stroke-width="5" stroke-dasharray="12 9"/>` +
+    `<text x="470" y="176" text-anchor="middle" font-size="26" fill="${GR}" ${FG}>途中の反発</text></g>`;
+  z += `<g id="zW"><path d="M512 210 L560 150" stroke="${BLUE}" stroke-width="4"/>` +
+    `<rect x="560" y="104" width="380" height="56" rx="28" fill="#eef3fb" stroke="${BLUE}" stroke-width="3"/><text x="750" y="143" text-anchor="middle" font-size="32" font-weight="bold" fill="${BLUE}" ${FG}>また安値を割ることも</text></g>`;
+  z += `<g id="zD"><circle cx="710" cy="418" r="16" fill="${RED}"/></g>`;
+  z += `<g id="zM"><rect x="760" y="396" width="330" height="56" rx="28" fill="${RED}"/><text x="925" y="435" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff" ${FG}>物差しで確かめる</text></g>`;
+  $('#zoomSvg').innerHTML = z;
+}
+function setup() {
+  CAP = {}; TL.captions.forEach(c => CAP[c.i] = c);
+  CH = {}; TL.chapters.forEach(c => CH[c.name] = c);
+  M = TL.marks;
+  const c2 = CH[N2], c3 = CH[N3], c4 = CH[N4], c5 = CH[N5], c6 = CH[N6];
+  // 押す時刻
+  T = { plus: M.plus + .25, pick: M.pick + .45, push: M.push + .1, typeC: cs(41) - .1, sendC: M.okuru + .3, type1: M.bango - .1, send1: M.okureba + .35 };
+  // スマホの画面＝出す・消す・＋を押す・プラグインを押す・暴落リバウンドを押す
+  P = { a: cs(10) + .2, b: cs(12) - .25, plus: M.plus2 + .15, plug: M.plugin + .45, pick: M.erabi + .35 };
+  if (!(T.push + .5 < P.a && P.a < P.plus && P.plus < P.plug && P.plug < P.pick && P.pick + .6 < P.b)) throw new Error('スマホの画面の時刻の順が崩れている ' + JSON.stringify(P));
+  // 大きなカード＝[出す, 消す]（暴落リバウンドとは＝2枚つづく。前のカードが消えるのと同時に次が出る）
+  CARD = { idea: [c2.gap_start + .2, cs(17) - .25], zoom: [cs(17) - .25, c3.gap_start + .35], split: [cs(32) - .25, cs(35) - .25],
+           exit: [cs(38) - .25, c5.gap_start + .35], do: [c6.gap_start + .1, cs(49) - .25] };
+  // [部品, 出す, 消す, 会話の中の部品＝見えている所で切る, 余白（無ければ16・[横, 縦]も可）]
+  RINGS = [['#gInN', cs(8) - .2, M.plus - .3], ['#gPlusN', M.plus - .35, T.plus + .3], ['#pItemN', T.plus + .3, T.pick + .15, 0, [12, 2]],
+           ['#gInN', M.nani - .1, M.arrow - .2], ['#gSendN', M.arrow - .1, T.push + .1],
+           ['#pPlus', P.a + .35, P.plus + .25, 0, [8, 8]], ['#pRowPlug', P.plus + .45, P.plug + .15, 0, [6, 4]], ['#pRowU', P.plug + .35, P.pick + .15, 0, [6, 4]], ['#pChip', P.pick + .45, P.b, 0, [8, 6]],
+           ['#ansA1', cs(12) + .05, ce(13), 1, [16, 4]],
+           // 3つの関所
+           ['#depC', cs(21) - .1, M.sekisho - .35, 1, [10, 6]], ['#k1E', M.hitotsume - .05, cs(24) - .35, 1, [10, 6]],
+           ['#k2H', M.futatsume - .05, M.nikkei - .35, 1, [12, 4]],   // ★撮って見た＝カードごと囲むと、まだ出ていない行の空きまで囲む＝見出しだけ ['#k2R', M.nikkei - .3, M.ikutsu - .35, 1, [10, 4]], ['#k2F', M.ikutsu - .3, ce(26), 1, [10, 4]],
+           ['#k3E', M.mittsume - .05, cs(28) - .35, 1, [10, 6]], ['#jA1', M.handan - .05, M.ugoki - .35, 1, [14, 2]], ['#jSig', M.ugoki - .05, ce(29), 1, [10, 6]],
+           // 買い方と降りる所
+           ['#planB', cs(31) - .1, CARD.split[0] + .2, 1, [10, 6]],
+           ['#bt1', M.nikkei2 - .05, M.shuyaku - .35, 1, [8, 6]], ['#bt2', M.shuyaku - .05, M.jisha - .35, 1, [8, 6]], ['#bt3', M.jisha - .05, CARD.exit[0] + .2, 1, [8, 6]],
+           // 銘柄も聞ける
+           ['#gInA', cs(40) + .2, T.sendC - .3], ['#gSendA', T.sendC - .35, T.sendC + .35],
+           ['#stkC', M.takane - .1, M.modoriyasu - .35, 1, [10, 4]], ['#rcvC', M.modoriyasu - .3, cs(43) - .2, 1, [14, 6]], ['#trC', M.kautokoro - .1, ce(44), 1, [10, 4]],
+           ['#nqsD', cs(45) - .1, T.type1 - .15, 1, [22, 6]], ['#gInA', T.type1 - .1, T.send1 - .3], ['#gSendA', T.send1 - .35, T.send1 + .35],
+           ['#ansE', T.send1 + .7, ce(46), 1, [22, 12]]];
+  for (const r of RINGS) if (!(r[1] < r[2])) throw new Error('赤い枠の時刻が逆 ' + JSON.stringify(r));
+  // 大きなカードの中の枠＝[カード, 部品, 出す, 消す, 横の余白, 縦の余白]＝中身が出始めてから枠を付ける（干支の下書き v1 の直しと同じ）
+  INRINGS = [['split', '#sx1', M.kyoufu2 - .05, M.sokouchi - .3, 10, 10], ['split', '#sx2', M.sokouchi - .05, M.nibanzoko - .3, 10, 10], ['split', '#sx3', M.nibanzoko - .05, CARD.split[1], 10, 10],
+             ['exit', '#ex1', M.hanbun - .05, M.songiri - .3, 10, 10], ['exit', '#ex2', M.songiri - .05, CARD.exit[1], 10, 10],
+             ['do', '#dx1', M.juumeigara - .05, M.jougen - .3, 10, 10], ['do', '#dx2', M.jougen - .05, CARD.do[1], 10, 10]];
+  for (const r of INRINGS) if (!(r[2] < r[3])) throw new Error('カードの中の枠の時刻が逆 ' + JSON.stringify(r));
+  CURP = [[cs(8) - .3, [700, 560]], [T.plus - .5, '#gPlusN'], [T.plus + .1, '#gPlusN'], [T.pick - .45, '#pItemN'], [T.pick + .15, '#pItemN'],
+          [M.arrow - .6, '#gSendN'], [T.push + .3, '#gSendN'],
+          [M.okuru - .9, [760, 640]], [T.sendC - .45, '#gSendA'], [T.sendC + .3, '#gSendA'],
+          [T.type1 - .3, [900, 640]], [T.send1 - .45, '#gSendA'], [T.send1 + .3, '#gSendA']];
+  CURV = [[cs(8) - .3, T.push + .15],   // ★押した後すぐ画面が会話に変わる＝枠と指はその時に消す（上ヒゲ・干支と同じ）
+          [M.okuru - .9, T.sendC + .6], [T.type1 - .3, T.send1 + .6]];
+  CLICKS = [[T.plus, '#gPlusN'], [T.pick, '#pItemN'], [T.push, '#gSendN'], [T.sendC, '#gSendA'], [T.send1, '#gSendA']];
+  // 会話を上へ送る（その時刻に、その位置へ・かける秒）＝大きなカードが出ている間に動かす所は、かける秒を短く
+  SCRA = [[c3.gap_start - .4, Y('#depE', 60), .1],       // 暴落リバウンドとはのカードの間に＝下げの深さを見せる位置へ（★撮って見た＝1行目を上に置くと目盛りの字が枠の下で切れた・84 だと1行目が上の端で半分に切れた）
+          [cs(23) - .45, Y('#k1E') - 200, .5], [cs(24) - .45, Y('#k2E'), .5], [cs(27) - .45, Y('#k3E') - 200, .5], [cs(28) - .45, Y('#k3E'), .5],
+          [cs(30) - .45, Y('#jA'), .5],
+          [cs(35) - .9, Y('#planE', 12), .1],              // お金を3つにのカードの間に（★撮って見た＝24 だと上の端に合図の橙の枠が少しのぞいた）
+          [cs(39) + .2, Y('#kakE'), .1],                   // 降りる所のカードの間に
+          [T.sendC + .1, Y('#ubA2'), .55], [cs(43) - .45, Y('#stkC'), .55], [cs(45) - .4, Y('#nextD') - 120, .6], [T.send1 + .1, Y('#ubA4'), .55]];
+  // ★送る順は時刻の順・12（上ヒゲ 12/1 の踏み上げ＝二重になって絵が前の場面のまま残った）
+  if (SCRA.length !== 12 || SCRA.some((x, i) => i && x[0] <= SCRA[i - 1][0] + SCRA[i - 1][2])) throw new Error('会話を送る順が崩れている ' + JSON.stringify(SCRA));
+  // ★カードで画面が隠れている間に送る所は、カードが出きっている間に終わる
+  for (const [i, k] of [[0, 'zoom'], [6, 'split'], [7, 'exit']]) {
+    const [a, b] = CARD[k], s = SCRA[i];
+    if (!(s[0] > a + .45 && s[0] + s[2] < b - .05)) throw new Error('カードの外で会話を送っている ' + k + ' ' + JSON.stringify(s));
+  }
+}
+function chapterAt(t) { let c = TL.chapters[0]; for (const x of TL.chapters) if (t >= x.gap_start) c = x; return c; }
+function typed(s, t, a, cps = 9) { const n = Math.floor(cl((t - a) * cps, 0, [...s].length)); return [...s].slice(0, n).join(''); }
+const caret = t => (Math.floor(t * 2) % 2 ? '<span class="caret"></span>' : '');
+const ph = t => (caret(t) || '<span style="color:#aaa">質問してみましょう</span>');
+function scroll(list, t) { let y = 0, prev = 0; for (const [a, to, d] of list) { if (t < a) break; y = prev + (to - prev) * eio((t - a) / d); prev = to; } return y; }
+function render(t) {
+  T0 = t;
+  const c1 = CH[N1], c2 = CH[N2], c3 = CH[N3], c4 = CH[N4], c5 = CH[N5], c6 = CH[N6];
+  const now = chapterAt(t);
+  // ---- はじめに
+  const iOut = cs(2) - .55;
+  S($('#introCard'), win(t, .15, iOut + .4, .6, .4), 0, (1 - eo((t - .15) / .7)) * 40 - eo((t - iOut) / .4) * 60);
+  const qa = cs(2) - .12, qb = c1.gap_start + .25;
+  S($('#qCard'), win(t, qa, qb, .45, .4), 0, (1 - eo((t - qa) / .5)) * 40);
+  { const k1 = eo((t - qa - .05) / .4), k2 = eo((t - cs(3) + .1) / .4);
+    S($('#q1'), k1, (1 - k1) * 20, 0); S($('#q2'), k2, (1 - k2) * 20, 0); }
+  $('#qK').style.opacity = eo((t - M.gimon + .1) / .4).toFixed(3);
+  S($('#ansPill'), win(t, cs(5) - .1, qb, .45, .4), 0, (1 - eo((t - cs(5) + .1) / .45)) * 26);
+  // ---- 大きなカード（出ている間は後ろの画面を隠す）
+  const cO = {}; for (const k in CARD) cO[k] = win(t, CARD[k][0], CARD[k][1], .45, .3);
+  const jo = Math.max(win(t, CARD.idea[0], CARD.zoom[1], .45, .35), win(t, CARD.split[0], CARD.split[1], .45, .35),
+                      win(t, CARD.exit[0], CARD.exit[1], .45, .35), win(t, CARD.do[0], CARD.do[1], .45, .35));
+  // ---- パソコンの画面
+  const brA = c1.gap_start + .15, brB = c6.gap_start + .1;
+  const pO = win(t, P.a, P.b, .4, .35);   // スマホの画面
+  S($('#br'), win(t, brA, brB, .5, .5) * (1 - jo) * (1 - .45 * pO), 0, (1 - eo((t - brA) / .6)) * 30);
+  const sw = T.push + .15;   // 新しいチャット → 会話
+  $('#sNew').style.opacity = (t < sw ? 1 : 1 - eo((t - sw) / .16)).toFixed(3);
+  $('#sConv').style.opacity = (t < sw - .05 ? 0 : eo((t - sw + .05) / .16)).toFixed(3);
+  // 新しいチャット：＋ → 一覧 → 選ぶ → 何も打たずに↑
+  S($('#pMenuN'), win(t, T.plus + .1, T.pick + .15, .25, .2), 0, (1 - eo((t - T.plus - .1) / .25)) * -10);
+  $('#pItemN').style.background = (t >= T.pick - .55 && t < T.pick + .15) ? '#f1f1f1' : 'transparent';
+  $('#inN').innerHTML = (t >= T.pick + .15 && t < T.push + .05) ? '<span class="chip3"><b>フ</b>フヤセルAI【暴落リバウンド】</span>' + caret(t) : ph(t);
+  // 会話：1行目の判断 → 書いている所（灰色の行が伸びる）→ リバウンド作戦メモ（下げの深さ）
+  up('#ubA1', T.push + .25, 0, .3);
+  up('#ansA1', T.push + .6);
+  up('#glA', T.push + 1.0, 0, .3); grow('#glA', T.push + 1.1, .45, 1.2);
+  up('#depE', cs(12) - .15);
+  // 3つの関所（言葉に合わせて1つずつ）
+  up('#k1E', M.hitotsume - .15); grow('#k1G', M.hitotsume + .1, .3, .6);
+  up('#k2E', M.futatsume - .15);
+  $$('#k2R .tbr').forEach((e, i) => { const k = eo((t - M.nikkei + .1 - i * .15) / .3); S(e, k, (1 - k) * 16, 0); });
+  { const k = eo((t - M.ikutsu + .1) / .3); S($('#k2F'), k, (1 - k) * 16, 0); }
+  up('#k3E', M.mittsume - .15); grow('#k3G', M.mittsume + .1, .3, .6);
+  up('#jA', M.handan - .15);
+  { const k = eo((t - M.ugoki + .15) / .35); S($('#jA2'), k, (1 - k) * 16, 0); }
+  // 買い方と降りる所（作戦の3つの箱 → 買う物を1つずつ）
+  up('#planE', cs(30) - .1);
+  up('#buyE', CARD.split[1] + .05);
+  [['#bt1', M.nikkei2], ['#bt2', M.shuyaku], ['#bt3', M.jisha]].forEach(([s, a]) => { const k = eo((t - a + .15) / .3); S($(s), k, (1 - k) * 16, 0); });
+  // 答えの残り（降りる・取り組むなら・確かめた所・次に聞くと良いこと）＝降りる所のカードで画面が隠れている間に出す
+  const swap = CARD.exit[0] + .6;
+  for (const s of ['#exitE', '#doE', '#kakE', '#nextE']) $(s).style.opacity = t >= swap ? '1' : '0';
+  grow('#kakE', swap, 0, .01);
+  // 銘柄を送る → 答え（1行目 → 判断 → 数字の札 → 戻りやすさ → 売買作戦 → 次に聞くと良いこと）
+  up('#ubA2', T.sendC + .2, 0, .3);
+  up('#ansC1', T.sendC + .6);
+  [['#jC', .8], ['#stkC', 1.0], ['#rcvC', 1.2], ['#trC', 1.4], ['#glC2', 1.6], ['#nextD', 1.8]].forEach(([s, a]) => up(s, T.sendC + a, 10));
+  grow('#glC2', T.sendC + 1.65, .3, .6);
+  // 戻りやすさの3つの札＝「もどりやすさ」の言葉で並ぶ
+  $$('#rcvC .tg2').forEach((e, i) => { const k = eo((t - M.modoriyasu + .2 - i * .15) / .3); S(e, k, (1 - k) * 16, 0); });
+  // 番号を送る → 続き
+  up('#ubA4', T.send1 + .2, 0, .3);
+  up('#ansE', T.send1 + .55); grow('#ansE', T.send1 + .7, .5, .9);
+  // 入力欄
+  $('#inA').innerHTML = (t >= T.typeC && t < T.sendC + .05) ? typed('〇〇〇〇', t, T.typeC, 6) + caret(t)
+                      : (t >= T.type1 && t < T.send1 + .05) ? typed('1', t, T.type1, 5) + caret(t) : ph(t);
+  $('#cvA').style.transform = `translateY(${(-scroll(SCRA, t)).toFixed(1)}px)`;
+  $('#imgNote').style.opacity = win(t, brA + .3, brB, .3, .3).toFixed(3);
+  // ---- スマホの画面（＋ → 下から一覧 → プラグイン → 暴落リバウンド → 入力欄の上に出る）
+  S($('#ph'), pO, (1 - eo((t - P.a) / .5)) * 40, 0);
+  S($('#pSteps'), pO, (1 - eo((t - P.a) / .5)) * 30, 0);
+  { const st = [P.a + .35, P.plus + .45, P.plug + .35, 1e9];
+    [1, 2, 3].forEach(i => { $('#ps' + i).className = 'psr' + (t >= st[i - 1] ? (t < st[i] ? ' cur' : ' done') : ''); });
+    if (t >= P.pick + .2) $('#ps3').className = 'psr cur'; }
+  S($('#pSheet'), win(t, P.plus + .12, P.pick + .2, .25, .2), 0, (1 - eo((t - P.plus - .12) / .3)) * 120);
+  $('#pV1').style.opacity = (t < P.plug + .12 ? 1 : 1 - eo((t - P.plug - .12) / .15)).toFixed(3);
+  $('#pV2').style.opacity = eo((t - P.plug - .12) / .2).toFixed(3);
+  $('#pRowPlug').style.background = (t >= P.plug - .45 && t < P.plug + .12) ? '#f1f1f1' : 'transparent';
+  $('#pRowU').style.background = (t >= P.pick - .45 && t < P.pick + .2) ? '#f1f1f1' : 'transparent';
+  { const k = eo((t - P.pick - .3) / .3); S($('#pChip'), k, 0, (1 - k) * 10); }
+  $('#pPlus').style.filter = (t >= P.plus && t < P.plus + .25) ? 'brightness(.82)' : '';
+  { let rp = -1, at = null; for (const [ct, s] of [[P.plus, '#pPlus'], [P.plug, '#pRowPlug'], [P.pick, '#pRowU']]) { const k = (t - ct) / .5; if (k >= 0 && k <= 1) { rp = k; at = s; } }
+    if (at && pO > 0) { const r = rectOf(at), cx = at === '#pPlus' ? r.cx : r.x + 60; S($('#ripP'), (1 - rp) * pO, cx - 35, r.cy - 35, .3 + rp * 1.1); } else $('#ripP').style.opacity = 0; }
+  // ---- 右の説明
+  for (const el of $$('.co')) {
+    const a = cs(+el.dataset.a) - .05, b = ce(+el.dataset.b) - .05;
+    S(el, win(t, a, b, .35, .3) * (1 - jo), (1 - eo((t - a) / .4)) * 40, 0);
+  }
+  // ---- 暴落リバウンドとは 1枚目（ふだんは休む → 数年に1度 → 本物の暴落 → 戻りを拾う）
+  { const [a] = CARD.idea; S($('#ideaCard'), cO.idea, 0, (1 - eo((t - a) / .5)) * 30);
+    fade('#iA', Math.max(a + .3, M.fudan - .15), .35); drawLine('#iL1', Math.max(a + .5, M.fudan), 1.6);
+    fade('#iW', M.sunen - .1);
+    fade('#iB', M.honmono - .2, .35); drawLine('#iL2', M.honmono - .05, 1.1);
+    fade('#iD', M.modori - .1, .35); drawLine('#iL3', M.modori + .05, 1.2);
+    $('#ideaTT').classList.toggle('mk', t >= M.kangae2 - .1); }
+  // ---- 暴落リバウンドとは 2枚目（下げ → 途中の反発 → また安値を割る → 底 → 物差しで確かめる）
+  { const [a] = CARD.zoom; S($('#zoomCard'), cO.zoom, 0, (1 - eo((t - a) / .5)) * 30);
+    drawLine('#zL1', a + .45, 1.2);
+    drawLine('#zL2', M.hanpatsu - .25, .6); fade('#zB', M.hanpatsu, .35);
+    fade('#zLow', cs(18) - .15, .35); drawLine('#zL3', M.yasune - .4, 1.0); fade('#zW', M.yasune + .2, .35);
+    fade('#zD', M.aizu - .2, .3); drawLine('#zL4', M.aizu, 1.0);
+    fade('#zM', M.monosashi - .1, .35);
+    $('#zoomTT').classList.toggle('mk', t >= M.monosashi - .1); }
+  // ---- お金を3つに分ける（3つの箱がうすく並ぶ → 言葉に合わせて1つずつ灯る）
+  { const [a] = CARD.split; S($('#splitCard'), cO.split, 0, (1 - eo((t - a) / .5)) * 30);
+    [['#sx1', M.kyoufu2], ['#sx2', M.sokouchi], ['#sx3', M.nibanzoko]].forEach(([s, w], i) => {
+      const sh = eo((t - M.wakete + .3 - i * .12) / .35), lit = eo((t - w + .1) / .35);
+      S($(s), .28 * sh + .72 * lit, 0, (1 - sh) * 20); });
+    $('#splitTT').classList.toggle('mk', t >= M.okane - .1); }
+  // ---- 降りる所（半分売る目安 → 損切りの線 → 買う前に、決めておく）
+  { const [a] = CARD.exit; S($('#exitCard'), cO.exit, 0, (1 - eo((t - a) / .5)) * 30);
+    [['#ex1', M.hanbun], ['#ex2', M.songiri]].forEach(([s, w]) => { const k = eo((t - w + .15) / .35); S($(s), k, 0, (1 - k) * 20); });
+    $('#exitTT').classList.toggle('mk', t >= M.kaumae - .1); }
+  // ---- 取り組むなら（2つの箱がうすく並ぶ → 10銘柄 → 使うお金の上限 → ふだんから、決めておく）
+  //   ★撮って見た＝箱を言葉の時だけ出すと、カードが3秒ほど空っぽ＝お金を3つにと同じく、うすく並べてから灯す
+  { const [a] = CARD.do; S($('#doCard'), cO.do, 0, (1 - eo((t - a) / .5)) * 30);
+    [['#dx1', M.juumeigara], ['#dx2', M.jougen]].forEach(([s, w], i) => {
+      const sh = eo((t - cs(47) + .2 - i * .12) / .35), lit = eo((t - w + .15) / .35);
+      S($(s), .28 * sh + .72 * lit, 0, (1 - sh) * 20); });
+    $('#doTT').classList.toggle('mk', t >= M.kimete - .1); }
+  // ---- 赤い枠
+  let ro = 0, rr = null, rp = [16, 16];
+  for (const [s, a, b, clip, pd] of RINGS) {
+    const o = win(t, a, b, .3, .25);
+    if (o > ro) {
+      let r = rectOf(s);
+      if (clip) {   // 会話の中の部品＝見えている所（画面の絵の中・下のぼかしより上）で切る
+        const bd = $('#br .body').getBoundingClientRect(), top = bd.top + 8, bot = bd.top + 470;
+        const y1 = Math.max(r.y, top), y2 = Math.min(r.y + r.h, bot);
+        if (y2 - y1 < 20) continue;
+        r = { x: r.x, y: y1, w: r.w, h: y2 - y1 };
+      }
+      ro = o; rr = r; rp = Array.isArray(pd) ? pd : [pd ?? 16, pd ?? 16];
+    }
+  }
+  ro *= (1 - jo);
+  if (rr && ro > 0) {
+    const [px, py] = rp, p = 1 + .015 * Math.sin(t * 6);
+    const R = $('#ring'); R.style.width = (rr.w + px * 2) + 'px'; R.style.height = (rr.h + py * 2) + 'px';
+    S(R, ro, rr.x - px, rr.y - py, p);
+  } else $('#ring').style.opacity = 0;
+  // ---- 大きなカードの中の枠
+  for (const [k, s, a, b, px, py] of INRINGS) {
+    if (cO[k] > 0 && t >= a && t < b) {
+      const r = rectOf(s), o = win(t, a, b, .3, .3) * cO[k];
+      const R = $('#ring'); R.style.width = (r.w + px * 2) + 'px'; R.style.height = (r.h + py * 2) + 'px';
+      S(R, o, r.x - px, r.y - py, 1 + .006 * Math.sin(t * 6));
+    }
+  }
+  // ---- 指
+  let cv = 0; for (const [a, b] of CURV) cv = Math.max(cv, win(t, a, b, .25, .25));
+  cv *= (1 - jo);
+  if (cv > 0) {
+    const pts = CURP.map(([tt, at]) => { if (Array.isArray(at)) return [tt, at[0], at[1]]; const r = rectOf(at); return [tt, r.cx - 6, r.cy - 4]; });
+    let x = pts[0][1], y = pts[0][2];
+    for (let i = 0; i < pts.length; i++) {
+      if (t >= pts[i][0]) { x = pts[i][1]; y = pts[i][2]; }
+      if (i + 1 < pts.length && t >= pts[i][0] && t < pts[i + 1][0]) { const k = eio((t - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); x = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k; y = pts[i][2] + (pts[i + 1][2] - pts[i][2]) * k; break; }
+    }
+    S($('#cur'), cv, x, y);
+    let rp2 = 0;
+    for (const [ct] of CLICKS) { const k = (t - ct) / .55; if (k >= 0 && k <= 1) rp2 = k; }
+    if (rp2 > 0) S($('#rip'), (1 - rp2) * cv, x - 45 + 8, y - 45 + 6, .3 + rp2 * 1.2); else $('#rip').style.opacity = 0;
+  } else { $('#cur').style.opacity = 0; $('#rip').style.opacity = 0; }
+  { const pressed = new Set(); for (const [ct, s] of CLICKS) if (t - ct >= 0 && t - ct < .25) pressed.add(s);
+    for (const [, s] of CLICKS) $(s).style.filter = pressed.has(s) ? 'brightness(.82)' : ''; }
+  // ---- まとめ（取り組むなら → はじめの問いに戻る → 本物の暴落が来たら、物差しで → 終わりの画面）
+  const sa = CARD.do[1], ea = cs(51) - .15;
+  S($('#sumCard'), win(t, sa, ea + .5, .5, .35), 0, (1 - eo((t - sa) / .6)) * 30);
+  $('#sK').style.opacity = eo((t - sa - .2) / .4).toFixed(3);
+  { const k = eo((t - sa - .35) / .45); S($('#sq'), k, (1 - k) * 20, 0); }
+  S($('#sumPill'), win(t, cs(50) - .1, ea + .5, .45, .35), 0, (1 - eo((t - cs(50) + .1) / .45)) * 26);
+  $('#end').style.opacity = eo((t - ea) / .5).toFixed(3);
+  // ---- 上の札
+  const labName = { [N1]: '使い方', [N3]: '3つの関所', [N4]: '買い方と降りる所', [N5]: '銘柄も聞ける' }[now.name];
+  $('#labT').textContent = labName || '';
+  S($('#lab'), labName ? win(t, now.gap_start + .3, now.end, .3, .2) * (1 - jo) : 0);
+  // ---- 字幕
+  let capT = '';
+  for (const c of TL.captions) { const ch = chapterAt(c.start); const b = Math.min(c.end, ch.end); if (t >= c.start && t < b) capT = c.text; }
+  $('#subT').textContent = capT; $('#sub').style.opacity = capT ? 1 : 0;
+}
+window.render = render;
+(async () => {
+  TL = await (await fetch('timeline_v1.json?v=' + Date.now())).json();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  draw();
+  setup();   // ★字体が読めてから＝会話の部品の位置（送る先）を測る
+  render(0);
+  window.TL = TL; window.READY = true;
+})();
+</script>
+</body>
+</html>

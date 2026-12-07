@@ -1,0 +1,61 @@
+{
+ "captions": [
+  {
+   "text": "自社株買いを出した会社",
+   "start": 0.0,
+   "end": 2.08
+  }
+ ],
+ "text": "自社株買いを出した会社。",
+ "model_id": "eleven_v4",
+ "voice_id": "ITF8fTyktGfOvtmgRv8y",
+ "voice_name": "Hanano",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "alignment": {
+  "characters": [
+   "自",
+   "社",
+   "株",
+   "買",
+   "い",
+   "を",
+   "出",
+   "し",
+   "た",
+   "会",
+   "社",
+   "。"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.24,
+   0.32,
+   0.64,
+   0.76,
+   0.88,
+   0.96,
+   1.12,
+   1.28,
+   1.44,
+   1.6,
+   1.84
+  ],
+  "character_end_times_seconds": [
+   0.24,
+   0.32,
+   0.64,
+   0.76,
+   0.88,
+   0.96,
+   1.12,
+   1.28,
+   1.44,
+   1.6,
+   1.84,
+   2.08
+  ]
+ }
+}
